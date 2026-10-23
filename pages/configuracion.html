@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Configuración | CORO</title>
+
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    C
+                </div>
+
+                <div>
+                    <h1>CORO</h1>
+                    <span>Global Community</span>
+                </div>
+
+            </div>
+
+
+            <nav class="nav">
+
+                <a href="feed.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="explorar.html" class="nav-item">
+                    <span class="nav-icon">🔎</span>
+                    <span>Explorar</span>
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+                <a href="pensamientos.html" class="nav-item">
+                <span class="nav-icon">💭</span>
+                <span>Pensamientos</span>
+                <span class="nav-badge live-badge">EN VIVO</span>
+            </a>
+                <a href="comunidades.html" class="nav-item">
+                    <span class="nav-icon">🌎</span>
+                    <span>Comunidades</span>
+                </a>
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a href="mensajes.html" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span>Mensajes</span>
+                </a>
+
+                <a href="guardados.html" class="nav-item">
+                    <span class="nav-icon">🔖</span>
+                    <span>Guardados</span>
+                </a>
+
+                <a href="perfil.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span>Perfil</span>
+                </a>
+
+                <a href="configuracion.html" class="nav-item active">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button class="language-btn" id="languageBtn">
+                    <span>◎</span>
+                    <span>Idioma</span>
+                </button>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <span>↪</span>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==============================
+             MAIN
+        =============================== -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+
+                    <span class="small-label">
+                        CUENTA CORO
+                    </span>
+
+                    <h2>
+                        Configuración
+                    </h2>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="top-action"
+                        id="searchButton">
+                        ⌕
+                    </button>
+
+                    <button
+                        class="profile-mini"
+                        id="profileButton">
+
+                        <span id="profileInitial">
+                            U
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==============================
+                 SETTINGS CONTENT
+            =============================== -->
+
+            <section class="settings-section">
+
+
+                <!-- INTRO -->
+
+                <div class="settings-intro">
+
+                    <span class="section-label">
+                        PREFERENCIAS
+                    </span>
+
+                    <h1>
+                        Configura tu experiencia
+                        <span>en CORO.</span>
+                    </h1>
+
+                    <p>
+                        Administra las preferencias de tu cuenta,
+                        comunicación, privacidad y apariencia.
+                    </p>
+
+                </div>
+
+
+                <!-- LAYOUT -->
+
+                <div class="settings-layout">
+
+
+                    <!-- SETTINGS NAV -->
+
+                    <aside class="settings-nav">
+
+                        <button
+                            class="settings-tab active"
+                            data-section="account">
+
+                            <span>♙</span>
+
+                            <div>
+                                <strong>
+                                    Cuenta
+                                </strong>
+
+                                <small>
+                                    Información personal
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
+                            data-section="notifications">
+
+                            <span>♢</span>
+
+                            <div>
+                                <strong>
+                                    Notificaciones
+                                </strong>
+
+                                <small>
+                                    Alertas y actividad
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
+                            data-section="privacy">
+
+                            <span>◈</span>
+
+                            <div>
+                                <strong>
+                                    Privacidad
+                                </strong>
+
+                                <small>
+                                    Control de tu información
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
+                            data-section="appearance">
+
+                            <span>◐</span>
+
+                            <div>
+                                <strong>
+                                    Apariencia
+                                </strong>
+
+                                <small>
+                                    Visualización de CORO
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
+                            data-section="language">
+
+                            <span>◎</span>
+
+                            <div>
+                                <strong>
+                                    Idioma
+                                </strong>
+
+                                <small>
+                                    Preferencia lingüística
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab danger-tab"
+                            data-section="security">
+
+                            <span>!</span>
+
+                            <div>
+                                <strong>
+                                    Seguridad
+                                </strong>
+
+                                <small>
+                                    Sesión y datos locales
+                                </small>
+                            </div>
+
+                        </button>
+
+                    </aside>
+
+
+                    <!-- SETTINGS PANEL -->
+
+                    <div class="settings-panel">
+
+
+                        <!-- =========================
+                             CUENTA
+                        ========================== -->
+
+                        <div
+                            class="settings-content active"
+                            id="account">
+
+                            <div class="content-header">
+
+                                <div>
+                                    <span class="section-label">
+                                        CUENTA
+                                    </span>
+
+                                    <h2>
+                                        Información personal
+                                    </h2>
+
+                                    <p>
+                                        Estos datos se utilizan para
+                                        personalizar tu experiencia.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="account-card">
+
+                                <div class="account-avatar">
+                                    <span id="accountInitial">
+                                        U
+                                    </span>
+                                </div>
+
+                                <div class="account-info">
+
+                                    <strong id="accountName">
+                                        Usuario CORO
+                                    </strong>
+
+                                    <span id="accountEmail">
+                                        usuario@coro.global
+                                    </span>
+
+                                </div>
+
+                                <a
+                                    href="perfil.html"
+                                    class="edit-profile-btn">
+
+                                    Editar perfil
+
+                                </a>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="field">
+
+                                    <label>
+                                        Nombre
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="nameInput"
+                                        placeholder="Tu nombre">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        País / región
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="countryInput"
+                                        placeholder="Tu ubicación">
+
+                                </div>
+
+
+                                <div class="field full">
+
+                                    <label>
+                                        Idioma principal
+                                    </label>
+
+                                    <select id="languageSelect">
+
+                                        <option value="Español">
+                                            Español
+                                        </option>
+
+                                        <option value="English">
+                                            English
+                                        </option>
+
+                                        <option value="Português">
+                                            Português
+                                        </option>
+
+                                        <option value="Français">
+                                            Français
+                                        </option>
+
+                                        <option value="日本語">
+                                            日本語
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="content-actions">
+
+                                <button
+                                    class="save-btn"
+                                    id="saveAccount">
+
+                                    Guardar cambios
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             NOTIFICACIONES
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="notifications">
+
+                            <div class="content-header">
+
+                                <span class="section-label">
+                                    NOTIFICACIONES
+                                </span>
+
+                                <h2>
+                                    Mantente al día
+                                </h2>
+
+                                <p>
+                                    Selecciona qué actividad quieres
+                                    recibir.
+                                </p>
+
+                            </div>
+
+
+                            <div class="option-list">
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Nuevos mensajes
+                                        </strong>
+
+                                        <span>
+                                            Recibir alertas cuando
+                                            llegue un mensaje.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="messagesNotifications"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Actividad de comunidades
+                                        </strong>
+
+                                        <span>
+                                            Noticias y actividad de
+                                            tus comunidades.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="communityNotifications"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Nuevos seguidores
+                                        </strong>
+
+                                        <span>
+                                            Avisos cuando alguien
+                                            conecte contigo.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="followersNotifications"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Resumen semanal
+                                        </strong>
+
+                                        <span>
+                                            Un resumen de novedades
+                                            de CORO.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="weeklyNotifications">
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             PRIVACIDAD
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="privacy">
+
+                            <div class="content-header">
+
+                                <span class="section-label">
+                                    PRIVACIDAD
+                                </span>
+
+                                <h2>
+                                    Tu información
+                                </h2>
+
+                                <p>
+                                    Controla cómo se muestra tu
+                                    información dentro de CORO.
+                                </p>
+
+                            </div>
+
+
+                            <div class="option-list">
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Perfil visible
+                                        </strong>
+
+                                        <span>
+                                            Permitir que otros usuarios
+                                            encuentren tu perfil.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="profileVisible"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Mostrar país
+                                        </strong>
+
+                                        <span>
+                                            Mostrar tu región en
+                                            tu perfil.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="showCountry"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+
+                                <label class="setting-option">
+
+                                    <div>
+
+                                        <strong>
+                                            Mostrar idioma
+                                        </strong>
+
+                                        <span>
+                                            Mostrar tus idiomas
+                                            en tu perfil.
+                                        </span>
+
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        id="showLanguage"
+                                        checked>
+
+                                    <span class="switch"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             APARIENCIA
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="appearance">
+
+                            <div class="content-header">
+
+                                <span class="section-label">
+                                    APARIENCIA
+                                </span>
+
+                                <h2>
+                                    Apariencia de CORO
+                                </h2>
+
+                                <p>
+                                    Personaliza cómo quieres
+                                    visualizar la plataforma.
+                                </p>
+
+                            </div>
+
+
+                            <div class="appearance-options">
+
+                                <button
+                                    class="theme-card active"
+                                    data-theme="light">
+
+                                    <div class="theme-preview light-preview">
+
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+
+                                    </div>
+
+                                    <strong>
+                                        Claro
+                                    </strong>
+
+                                    <span>
+                                        Recomendado
+                                    </span>
+
+                                </button>
+
+
+                                <button
+                                    class="theme-card"
+                                    data-theme="dark">
+
+                                    <div class="theme-preview dark-preview">
+
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+
+                                    </div>
+
+                                    <strong>
+                                        Oscuro
+                                    </strong>
+
+                                    <span>
+                                        Próximamente
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             IDIOMA
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="language">
+
+                            <div class="content-header">
+
+                                <span class="section-label">
+                                    IDIOMA
+                                </span>
+
+                                <h2>
+                                    Centro lingüístico
+                                </h2>
+
+                                <p>
+                                    CORO está pensado para conectar
+                                    personas de distintas regiones.
+                                </p>
+
+                            </div>
+
+
+                            <div class="language-card">
+
+                                <div class="language-main">
+
+                                    <div class="language-icon">
+                                        ◎
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Idioma de CORO
+                                        </strong>
+
+                                        <span>
+                                            Selecciona el idioma
+                                            principal de la interfaz.
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <select id="interfaceLanguage">
+
+                                    <option value="es">
+                                        Español
+                                    </option>
+
+                                    <option value="en">
+                                        English
+                                    </option>
+
+                                    <option value="pt">
+                                        Português
+                                    </option>
+
+                                    <option value="fr">
+                                        Français
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="language-note">
+
+                                <strong>
+                                    🌎 Diversidad lingüística
+                                </strong>
+
+                                <p>
+                                    CORO puede incorporar diferentes
+                                    idiomas y variantes lingüísticas
+                                    para facilitar la comunicación
+                                    entre comunidades.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             SEGURIDAD
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="security">
+
+                            <div class="content-header">
+
+                                <span class="section-label">
+                                    SEGURIDAD
+                                </span>
+
+                                <h2>
+                                    Sesión y datos
+                                </h2>
+
+                                <p>
+                                    Administra la información guardada
+                                    localmente en este navegador.
+                                </p>
+
+                            </div>
+
+
+                            <div class="security-card">
+
+                                <div>
+
+                                    <strong>
+                                        Sesión actual
+                                    </strong>
+
+                                    <span>
+                                        Tu sesión de CORO está activa
+                                        en este dispositivo.
+                                    </span>
+
+                                </div>
+
+                                <button
+                                    class="secondary-btn"
+                                    id="securityLogout">
+
+                                    Cerrar sesión
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="security-card danger-card">
+
+                                <div>
+
+                                    <strong>
+                                        Datos locales
+                                    </strong>
+
+                                    <span>
+                                        Elimina los datos locales
+                                        utilizados por la demostración
+                                        de CORO.
+                                    </span>
+
+                                </div>
+
+                                <button
+                                    class="delete-btn"
+                                    id="clearData">
+
+                                    Eliminar datos
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast" id="toast">
+
+        <span>✓</span>
+
+        <p id="toastMessage">
+            Cambios guardados
+        </p>
+
+    </div>
+
+
+    <script src="../js/configuracion.js"></script>
+
+</body>
+
+</html>

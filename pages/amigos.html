@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Busca personas, agrégalas como amigas y conversa con ellas.">
+    <title>Amigos | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/amigos.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item active"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>Amigos</span>
+                    <small>Busca personas y conecta con ellas.</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+
+            <section class="page-container friends-page">
+
+                <div class="me-card" id="meCard">
+                    <div class="me-avatar" id="meAvatar" aria-hidden="true">C</div>
+                    <div class="me-info">
+                        <strong id="meName" data-no-i18n>Usuario CORO</strong>
+                        <span class="me-handle" id="meHandle" data-no-i18n>@usuario</span>
+                    </div>
+                    <button type="button" class="btn-ghost" id="copyHandle">Copiar mi usuario</button>
+                    <label class="switch-row">
+                        <input type="checkbox" id="visibleToggle" checked>
+                        <span class="switch-track" aria-hidden="true"></span>
+                        <span>Aparecer en las búsquedas</span>
+                    </label>
+                </div>
+
+                <div class="friend-tabs" role="tablist">
+                    <button type="button" class="friend-tab active" data-tab="find" role="tab">Buscar personas</button>
+                    <button type="button" class="friend-tab" data-tab="friends" role="tab">Mis amigos <b class="count" id="countFriends">0</b></button>
+                    <button type="button" class="friend-tab" data-tab="requests" role="tab">Solicitudes <b class="count hot" id="countRequests">0</b></button>
+                </div>
+
+                <!-- BUSCAR -->
+                <div class="friend-panel" data-panel="find">
+                    <div class="friend-filters">
+                        <input type="search" id="friendSearch" placeholder="Busca por nombre, @usuario, país, idioma o interés…" aria-label="Buscar personas" autocomplete="off">
+                        <select id="filterCountry" aria-label="País"><option value="">Todos los países</option></select>
+                        <select id="filterLang" aria-label="Idioma"><option value="">Todos los idiomas</option></select>
+                    </div>
+                    <h2 class="side-title" id="findTitle">Personas que quizá conozcas</h2>
+                    <div class="people-grid" id="peopleGrid"></div>
+                    <p class="empty-state" id="findEmpty" hidden>No encontramos a nadie con esa búsqueda.</p>
+                </div>
+
+                <!-- AMIGOS -->
+                <div class="friend-panel" data-panel="friends" hidden>
+                    <input type="search" id="friendFilter" placeholder="Buscar entre mis amigos…" aria-label="Buscar entre mis amigos" autocomplete="off">
+                    <div class="people-grid" id="friendsGrid"></div>
+                    <p class="empty-state" id="friendsEmpty" hidden>Aún no tienes amigos. Busca personas y envíales una solicitud.</p>
+                </div>
+
+                <!-- SOLICITUDES -->
+                <div class="friend-panel" data-panel="requests" hidden>
+                    <h2 class="side-title">Solicitudes recibidas</h2>
+                    <div class="people-grid" id="incomingGrid"></div>
+                    <p class="empty-state" id="incomingEmpty" hidden>No tienes solicitudes pendientes.</p>
+                    <h2 class="side-title">Solicitudes enviadas</h2>
+                    <div class="people-grid" id="outgoingGrid"></div>
+                    <p class="empty-state" id="outgoingEmpty" hidden>No has enviado solicitudes.</p>
+                </div>
+
+            </section>
+        </main>
+    </div>
+    <script src="../js/amigos.js"></script>
+</body>
+</html>

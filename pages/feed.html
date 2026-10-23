@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Inicio | CORO</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link
+        rel="stylesheet"
+        href="../css/feed.css"
+    >
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         APP
+    ========================== -->
+
+    <div class="app">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item active"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- =========================
+             CONTENIDO
+        ========================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    aria-label="Abrir menú"
+                >
+                    ☰
+                </button>
+
+
+                <div class="page-title">
+
+                    <span>
+                        Inicio
+                    </span>
+
+                    <small>
+                        Tu comunidad global
+                    </small>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+
+                    <!-- BUSCAR -->
+
+                    <button
+                        class="topbar-button"
+                        id="searchButton"
+                        aria-label="Buscar"
+                    >
+                        🔎
+                    </button>
+
+
+                    <!-- NOTIFICACIONES -->
+
+                    <button
+                        class="topbar-button notification-button"
+                        id="notificationButton"
+                        aria-label="Notificaciones"
+                    >
+
+                        🔔
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <!-- AVATAR -->
+
+                    <a
+                        href="perfil.html"
+                        class="top-avatar"
+                        id="topAvatar"
+                    >
+                        C
+                    </a>
+
+
+                </div>
+
+
+            </header>
+
+
+            <!-- =========================
+                 FEED
+            ========================== -->
+
+            <section class="feed-container">
+
+
+                <!-- SALUDO -->
+
+                <div class="welcome-banner">
+
+
+                    <div>
+
+                        <span class="welcome-label">
+                            BUEN DÍA
+                        </span>
+
+                        <h1>
+                            Comparte lo que piensas.
+                        </h1>
+
+                        <p>
+                            Conecta, descubre y participa
+                            en comunidades de todo el mundo.
+                        </p>
+
+                    </div>
+
+
+                    <div class="welcome-globe">
+                        🌐
+                    </div>
+
+
+                </div>
+
+
+                <!-- CREAR POST -->
+
+                <section class="create-post-card">
+
+
+                    <div class="create-top">
+
+
+                        <div
+                            class="post-avatar"
+                            id="createAvatar"
+                        >
+                            C
+                        </div>
+
+
+                        <button
+                            class="post-placeholder"
+                            id="openPostButton"
+                        >
+
+                            ¿Qué quieres compartir
+                            con la comunidad?
+
+                        </button>
+
+
+                    </div>
+
+
+                    <div class="create-actions">
+
+
+                        <button
+                            type="button"
+                            class="create-action"
+                            id="imagePostButton"
+                        >
+
+                            <span>
+                                🖼️
+                            </span>
+
+                            Imagen
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="create-action"
+                            id="languagePostButton"
+                        >
+
+                            <span>
+                                🌐
+                            </span>
+
+                            Idioma
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="create-action"
+                            id="communityPostButton"
+                        >
+
+                            <span>
+                                🌎
+                            </span>
+
+                            Comunidad
+
+                        </button>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- FILTROS -->
+
+                <div class="feed-filter">
+
+
+                    <button
+                        class="filter active"
+                        data-filter="all"
+                    >
+                        Para ti
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        data-filter="recent"
+                    >
+                        Recientes
+                    </button>
+
+
+                    <button
+                        class="filter"
+                        data-filter="communities"
+                    >
+                        Comunidades
+                    </button>
+
+
+                </div>
+
+
+                <!-- =========================
+                     PUBLICACIONES
+                ========================== -->
+
+                <div
+                    class="posts"
+                    id="posts"
+                >
+
+
+                    <!-- POST 1 -->
+
+                    <article
+                        class="post-card"
+                        data-category="communities"
+                    >
+
+
+                        <div class="post-header">
+
+
+                            <div class="post-user">
+
+
+                                <div class="post-avatar avatar-blue">
+                                    A
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Ana Martínez
+                                    </strong>
+
+                                    <span>
+                                        Comunidad Latinoamérica
+                                        · hace 24 min
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <button class="more-button">
+                                ⋯
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="post-content">
+
+                            <p>
+
+                                Hoy descubrí una nueva comunidad
+                                donde podemos compartir experiencias
+                                sobre educación entre diferentes
+                                países. 🌎
+
+                            </p>
+
+                            <p>
+
+                                Me parece increíble cómo las
+                                experiencias locales pueden conectar
+                                con personas de otras regiones.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="post-tags">
+
+                            <span>
+                                #Educación
+                            </span>
+
+                            <span>
+                                #Comunidad
+                            </span>
+
+                            <span>
+                                #Global
+                            </span>
+
+                        </div>
+
+
+                        <div class="post-actions">
+
+
+                            <button
+                                class="post-action like-button"
+                            >
+
+                                <span>
+                                    ♡
+                                </span>
+
+                                <span class="like-count">
+                                    128
+                                </span>
+
+                            </button>
+
+
+                            <button class="post-action comment-button">
+
+                                <span>
+                                    💬
+                                </span>
+
+                                <span class="comment-count">24</span>
+
+                            </button>
+
+
+                            <button class="post-action share-button">
+
+                                <span>
+                                    ↗
+                                </span>
+
+                                <span>
+                                    Compartir
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                class="post-action save-button"
+                            >
+
+                                <span>
+                                    🔖
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                    <!-- POST 2 -->
+
+                    <article
+                        class="post-card"
+                        data-category="recent"
+                    >
+
+
+                        <div class="post-header">
+
+
+                            <div class="post-user">
+
+
+                                <div class="post-avatar avatar-green">
+                                    L
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Luis Hernández
+                                    </strong>
+
+                                    <span>
+                                        México · hace 1 h
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="more-button">
+                                ⋯
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="post-content">
+
+                            <p>
+
+                                Una de las cosas que más me gusta
+                                de aprender idiomas es descubrir que
+                                una misma idea puede expresarse de
+                                maneras completamente diferentes.
+
+                            </p>
+
+                            <p>
+
+                                ¿Qué idioma estás aprendiendo
+                                actualmente? 🌐
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="post-tags">
+
+                            <span>
+                                #Idiomas
+                            </span>
+
+                            <span>
+                                #Aprendizaje
+                            </span>
+
+                        </div>
+
+
+                        <div class="post-actions">
+
+
+                            <button
+                                class="post-action like-button"
+                            >
+
+                                <span>
+                                    ♡
+                                </span>
+
+                                <span class="like-count">
+                                    74
+                                </span>
+
+                            </button>
+
+
+                            <button class="post-action comment-button">
+
+                                <span>
+                                    💬
+                                </span>
+
+                                <span class="comment-count">16</span>
+
+                            </button>
+
+
+                            <button class="post-action share-button">
+
+                                <span>
+                                    ↗
+                                </span>
+
+                                <span>
+                                    Compartir
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                class="post-action save-button"
+                            >
+
+                                <span>
+                                    🔖
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                    <!-- POST 3 -->
+
+                    <article
+                        class="post-card"
+                        data-category="communities"
+                    >
+
+
+                        <div class="post-header">
+
+
+                            <div class="post-user">
+
+
+                                <div class="post-avatar avatar-purple">
+                                    M
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Maya Torres
+                                    </strong>
+
+                                    <span>
+                                        Comunidad de Lenguas
+                                        · hace 2 h
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button class="more-button">
+                                ⋯
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="post-content">
+
+                            <p>
+
+                                Estamos reuniendo personas interesadas
+                                en preservar y aprender lenguas de
+                                diferentes regiones.
+
+                            </p>
+
+                            <p>
+
+                                La diversidad lingüística forma parte
+                                de la historia y cultura de muchas
+                                comunidades. 🗣️
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="post-tags">
+
+                            <span>
+                                #Lenguas
+                            </span>
+
+                            <span>
+                                #Cultura
+                            </span>
+
+                            <span>
+                                #Diversidad
+                            </span>
+
+                        </div>
+
+
+                        <div class="post-actions">
+
+
+                            <button
+                                class="post-action like-button"
+                            >
+
+                                <span>
+                                    ♡
+                                </span>
+
+                                <span class="like-count">
+                                    203
+                                </span>
+
+                            </button>
+
+
+                            <button class="post-action comment-button">
+
+                                <span>
+                                    💬
+                                </span>
+
+                                <span class="comment-count">31</span>
+
+                            </button>
+
+
+                            <button class="post-action share-button">
+
+                                <span>
+                                    ↗
+                                </span>
+
+                                <span>
+                                    Compartir
+                                </span>
+
+                            </button>
+
+
+                            <button
+                                class="post-action save-button"
+                            >
+
+                                <span>
+                                    🔖
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- =========================
+         MODAL CREAR POST
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="postModal"
+    >
+
+
+        <div class="post-modal">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    Crear publicación
+                </h2>
+
+                <button
+                    id="closePostModal"
+                    class="close-modal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-user">
+
+                <div
+                    class="post-avatar"
+                    id="modalAvatar"
+                >
+                    C
+                </div>
+
+                <div>
+
+                    <strong id="modalName">
+                        Usuario CORO
+                    </strong>
+
+                    <span>
+                        Publicación pública
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <textarea
+                id="postText"
+                maxlength="600"
+                placeholder="Comparte tu opinión o una imagen con la comunidad…"
+            ></textarea>
+
+            <div class="image-previews" id="imagePreviews"></div>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <div class="composer-options">
+                <label class="composer-option">
+                    <span>🌐 Idioma de la publicación</span>
+                    <select id="postLang" data-no-i18n></select>
+                </label>
+                <label class="composer-option">
+                    <span>🌎 Comunidad</span>
+                    <select id="postCommunity"></select>
+                </label>
+            </div>
+
+
+            <div class="modal-footer">
+
+                <div class="modal-tools">
+                    <button
+                        type="button"
+                        class="attach-button"
+                        id="attachImageButton"
+                    >
+                        🖼️ Añadir imagen
+                    </button>
+                    <span id="characterCount">
+                    0 / 500
+                </span>
+                </div>
+
+                <button
+                    id="publishButton"
+                    class="publish-button"
+                >
+                    Publicar
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        Acción realizada
+    </div>
+    <script src="../js/feed.js"></script>
+
+</body>
+
+</html>

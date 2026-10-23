@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guardados | CORO</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/guardados.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">C</div>
+
+                <div>
+                    <h1>CORO</h1>
+                    <span>Global Community</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+
+                <a href="feed.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="explorar.html" class="nav-item">
+                    <span class="nav-icon">🔎</span>
+                    <span>Explorar</span>
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+                <a href="pensamientos.html" class="nav-item">
+                <span class="nav-icon">💭</span>
+                <span>Pensamientos</span>
+                <span class="nav-badge live-badge">EN VIVO</span>
+            </a>
+                <a href="comunidades.html" class="nav-item">
+                    <span class="nav-icon">🌎</span>
+                    <span>Comunidades</span>
+                </a>
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a href="mensajes.html" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span>Mensajes</span>
+                </a>
+
+                <a href="guardados.html" class="nav-item active">
+                    <span class="nav-icon">🔖</span>
+                    <span>Guardados</span>
+                </a>
+
+                <a href="perfil.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span>Perfil</span>
+                </a>
+
+                <a href="configuracion.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="language-btn" id="languageBtn">
+                    <span>◎</span>
+                    <span>Idioma</span>
+                </button>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <span>↪</span>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <span class="small-label">TU BIBLIOTECA</span>
+                    <h2>Guardados</h2>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="top-action" id="searchButton">
+                        ⌕
+                    </button>
+
+                    <button class="profile-mini" id="profileButton">
+                        <span id="profileInitial">U</span>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO -->
+            <section class="saved-section">
+
+                <div class="page-intro">
+
+                    <div>
+                        <span class="section-label">COLECCIÓN PERSONAL</span>
+
+                        <h1>
+                            Lo que quieres
+                            <span>volver a encontrar.</span>
+                        </h1>
+
+                        <p>
+                            Guarda publicaciones, ideas y conversaciones
+                            interesantes para consultarlas cuando quieras.
+                        </p>
+                    </div>
+
+                    <button class="clear-btn" id="clearAllBtn">
+                        Limpiar guardados
+                    </button>
+
+                </div>
+
+
+                <!-- BARRA DE BÚSQUEDA -->
+                <div class="saved-toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="savedSearch"
+                            placeholder="Buscar entre tus guardados..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="filters">
+
+                        <button
+                            class="filter-btn active"
+                            data-filter="all">
+                            Todos
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-filter="cultures">
+                            Culturas
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-filter="ideas">
+                            Ideas
+                        </button>
+
+                        <button
+                            class="filter-btn"
+                            data-filter="community">
+                            Comunidad
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+                <div class="results-header">
+
+                    <div>
+                        <strong id="savedCount">0</strong>
+                        <span> publicaciones guardadas</span>
+                    </div>
+
+                    <button id="sortButton" class="sort-btn">
+                        Más recientes
+                        <span>⌄</span>
+                    </button>
+
+                </div>
+
+
+                <!-- GRID -->
+                <div class="saved-grid" id="savedGrid">
+                    <!-- Las publicaciones se generan desde JS -->
+                </div>
+
+
+                <!-- ESTADO VACÍO -->
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">
+                        🔖
+                    </div>
+
+                    <h3>Aún no tienes publicaciones guardadas</h3>
+
+                    <p>
+                        Cuando encuentres algo interesante en CORO,
+                        guárdalo para tenerlo aquí.
+                    </p>
+
+                    <a href="feed.html" class="explore-btn">
+                        Explorar el Feed
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Acción realizada</span>
+    </div>
+
+
+    <script src="../js/guardados.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comunidades | CORO</title>
+
+    <link rel="stylesheet" href="../css/comunidades.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">
+                    C
+                </div>
+
+                <div>
+                    <h1>CORO</h1>
+                    <span>Global Community</span>
+                </div>
+            </div>
+
+
+            <nav class="navigation">
+
+                <a href="feed.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="explorar.html" class="nav-item">
+                    <span class="nav-icon">🔎</span>
+                    <span>Explorar</span>
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+                <a href="pensamientos.html" class="nav-item">
+                <span class="nav-icon">💭</span>
+                <span>Pensamientos</span>
+                <span class="nav-badge live-badge">EN VIVO</span>
+            </a>
+                <a href="comunidades.html" class="nav-item active">
+                    <span class="nav-icon">🌎</span>
+                    <span>Comunidades</span>
+                </a>
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a href="mensajes.html" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span>Mensajes</span>
+                </a>
+
+                <a href="guardados.html" class="nav-item">
+                    <span class="nav-icon">🔖</span>
+                    <span>Guardados</span>
+                </a>
+
+                <a href="perfil.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span>Perfil</span>
+                </a>
+
+                <a href="configuracion.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button class="language-button" id="languageButton">
+                    <span>文</span>
+                    <span>Idioma</span>
+                </button>
+
+                <button class="logout-button" id="logoutButton">
+                    <span>↪</span>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN
+        ========================== -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <span>RED GLOBAL</span>
+                    <h2>Comunidades</h2>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="top-icon" id="searchButton">
+                        ⌕
+                    </button>
+
+                    <button class="top-icon notification-button">
+                        ♢
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <a href="perfil.html" class="mini-profile">
+                        <div class="mini-avatar">
+                            C
+                        </div>
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================
+                 HERO
+            ========================== -->
+
+            <section class="communities-hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        CORO GLOBAL NETWORK
+                    </div>
+
+                    <h1>
+                        Encuentra tu
+                        <span>comunidad.</span>
+                    </h1>
+
+                    <p>
+                        Conecta con personas que comparten tus
+                        intereses, idiomas y experiencias alrededor
+                        del mundo.
+                    </p>
+
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="globe">
+                        ◎
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 SEARCH
+            ========================== -->
+
+            <section class="search-section">
+
+                <div class="search-box">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="communitySearch"
+                        placeholder="Buscar comunidades..."
+                        autocomplete="off"
+                    >
+
+                    <button id="clearSearch" class="clear-search">
+                        ×
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FILTERS
+            ========================== -->
+
+            <section class="filters-section">
+
+                <div class="filter-group">
+
+                    <span class="filter-label">
+                        REGIÓN
+                    </span>
+
+                    <div class="filter-buttons" id="regionFilters">
+
+                        <button
+                            class="filter-button active"
+                            data-filter="region"
+                            data-value="Todas"
+                        >
+                            Todas
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="region"
+                            data-value="América"
+                        >
+                            América
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="region"
+                            data-value="Europa"
+                        >
+                            Europa
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="region"
+                            data-value="Asia"
+                        >
+                            Asia
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="region"
+                            data-value="África"
+                        >
+                            África
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="region"
+                            data-value="Oceanía"
+                        >
+                            Oceanía
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <span class="filter-label">
+                        CATEGORÍA
+                    </span>
+
+                    <div class="filter-buttons" id="categoryFilters">
+
+                        <button
+                            class="filter-button active"
+                            data-filter="category"
+                            data-value="Todas"
+                        >
+                            Todas
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="category"
+                            data-value="Cultura"
+                        >
+                            Cultura
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="category"
+                            data-value="Idiomas"
+                        >
+                            Idiomas
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="category"
+                            data-value="Educación"
+                        >
+                            Educación
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="category"
+                            data-value="Tecnología"
+                        >
+                            Tecnología
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-filter="category"
+                            data-value="Arte"
+                        >
+                            Arte
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 RESULTS HEADER
+            ========================== -->
+
+            <section class="results-header">
+
+                <div>
+                    <span class="section-kicker">
+                        DESCUBRE
+                    </span>
+
+                    <h2>
+                        Comunidades para ti
+                    </h2>
+                </div>
+
+                <div class="results-count" id="resultsCount">
+                    6 comunidades
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 COMMUNITY GRID
+            ========================== -->
+
+            <section
+                class="communities-grid"
+                id="communitiesGrid"
+            >
+
+                <!-- Community 1 -->
+
+                <article
+                    class="community-card"
+                    data-region="América"
+                    data-category="Cultura"
+                    data-language="Español"
+                    data-name="Raíces de América"
+                >
+
+                    <div class="community-cover cover-blue">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            RA
+                        </div>
+
+                        <span class="region-badge">
+                            AMÉRICA
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                Raíces de América
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Espacio para compartir culturas,
+                            historias y tradiciones de América.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 24.8K miembros</span>
+
+                            <span>ES</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Cultura</span>
+                            <span>Historia</span>
+                            <span>Español</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="raices-america"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Community 2 -->
+
+                <article
+                    class="community-card"
+                    data-region="Europa"
+                    data-category="Idiomas"
+                    data-language="Inglés"
+                    data-name="European Voices"
+                >
+
+                    <div class="community-cover cover-purple">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            EV
+                        </div>
+
+                        <span class="region-badge">
+                            EUROPA
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                European Voices
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Personas de Europa conectando ideas,
+                            idiomas y experiencias culturales.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 18.3K miembros</span>
+
+                            <span>EN</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Idiomas</span>
+                            <span>Cultura</span>
+                            <span>English</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="european-voices"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Community 3 -->
+
+                <article
+                    class="community-card"
+                    data-region="Asia"
+                    data-category="Tecnología"
+                    data-language="Inglés"
+                    data-name="Asia Digital"
+                >
+
+                    <div class="community-cover cover-cyan">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            AD
+                        </div>
+
+                        <span class="region-badge">
+                            ASIA
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                Asia Digital
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Tecnología, innovación y nuevas ideas
+                            desde diferentes regiones de Asia.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 31.6K miembros</span>
+
+                            <span>EN</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Tecnología</span>
+                            <span>Innovación</span>
+                            <span>English</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="asia-digital"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Community 4 -->
+
+                <article
+                    class="community-card"
+                    data-region="África"
+                    data-category="Educación"
+                    data-language="Inglés"
+                    data-name="African Knowledge"
+                >
+
+                    <div class="community-cover cover-orange">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            AK
+                        </div>
+
+                        <span class="region-badge">
+                            ÁFRICA
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                African Knowledge
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Aprendizaje, conocimiento y experiencias
+                            compartidas desde África.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 12.9K miembros</span>
+
+                            <span>EN</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Educación</span>
+                            <span>Aprendizaje</span>
+                            <span>English</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="african-knowledge"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Community 5 -->
+
+                <article
+                    class="community-card"
+                    data-region="Oceanía"
+                    data-category="Arte"
+                    data-language="Inglés"
+                    data-name="Pacific Creators"
+                >
+
+                    <div class="community-cover cover-green">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            PC
+                        </div>
+
+                        <span class="region-badge">
+                            OCEANÍA
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                Pacific Creators
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Una comunidad para artistas y personas
+                            creativas del Pacífico.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 9.7K miembros</span>
+
+                            <span>EN</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Arte</span>
+                            <span>Creatividad</span>
+                            <span>English</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="pacific-creators"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Community 6 -->
+
+                <article
+                    class="community-card"
+                    data-region="América"
+                    data-category="Idiomas"
+                    data-language="Español"
+                    data-name="Lenguas Vivas"
+                >
+
+                    <div class="community-cover cover-red">
+
+                        <div class="cover-pattern"></div>
+
+                        <div class="community-symbol">
+                            LV
+                        </div>
+
+                        <span class="region-badge">
+                            GLOBAL
+                        </span>
+
+                    </div>
+
+                    <div class="community-content">
+
+                        <div class="community-heading">
+
+                            <h3>
+                                Lenguas Vivas
+                            </h3>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <p>
+                            Un espacio para conocer, valorar y
+                            compartir diferentes lenguas.
+                        </p>
+
+                        <div class="community-meta">
+
+                            <span>● 16.4K miembros</span>
+
+                            <span>ES</span>
+
+                        </div>
+
+                        <div class="community-tags">
+
+                            <span>Idiomas</span>
+                            <span>Lenguas</span>
+                            <span>Global</span>
+
+                        </div>
+
+                        <button
+                            class="join-button"
+                            data-community="lenguas-vivas"
+                        >
+                            <span>+</span>
+                            <span>Unirse</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- EMPTY STATE -->
+
+            <section
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    ⌕
+                </div>
+
+                <h3>
+                    No encontramos comunidades
+                </h3>
+
+                <p>
+                    Prueba con otra búsqueda o cambia los filtros.
+                </p>
+
+                <button id="resetFilters">
+                    Restablecer filtros
+                </button>
+
+            </section>
+
+
+            <!-- =========================
+                 CREATE COMMUNITY
+            ========================== -->
+
+            <section class="create-community">
+
+                <div>
+
+                    <span class="section-kicker">
+                        PARTICIPA
+                    </span>
+
+                    <h2>
+                        ¿No encuentras lo que buscas?
+                    </h2>
+
+                    <p>
+                        CORO puede crecer con nuevas comunidades
+                        creadas por sus miembros.
+                    </p>
+
+                </div>
+
+                <button id="createCommunityButton">
+                    Crear comunidad
+                    <span>→</span>
+                </button>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                <span>
+                    © 2026 CORO Global Community
+                </span>
+
+                <div>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Normas</a>
+                    <a href="#">Ayuda</a>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+        <div class="toast-icon">
+            ✓
+        </div>
+
+        <div>
+            <strong id="toastTitle">
+                Listo
+            </strong>
+
+            <p id="toastMessage">
+                Acción realizada.
+            </p>
+        </div>
+    </div>
+
+
+    <script src="../js/comunidades.js"></script>
+
+</body>
+</html>

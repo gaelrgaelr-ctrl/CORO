@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Perfil | CORO</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/perfil.css"
+    >
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-symbol">
+                C
+            </div>
+
+            <div class="logo-text">
+
+                <strong>CORO</strong>
+
+                <small>
+                    COMUNIDAD GLOBAL
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="mini-profile">
+
+            <div
+                class="mini-avatar"
+                id="miniAvatar"
+            >
+                C
+            </div>
+
+            <div class="mini-info">
+
+                <strong id="miniName">
+                    Usuario CORO
+                </strong>
+
+                <span id="miniCountry">
+                    Comunidad global
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a
+                href="feed.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+
+            <a
+                href="explorar.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">🔎</span>
+                <span>Explorar</span>
+            </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+            <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+            <a
+                href="comunidades.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">🌎</span>
+                <span>Comunidades</span>
+            </a>
+
+            <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                href="mensajes.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">💬</span>
+                <span>Mensajes</span>
+                <span class="nav-badge">3</span>
+            </a>
+
+            <a
+                href="guardados.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">🔖</span>
+                <span>Guardados</span>
+            </a>
+
+            <a
+                href="perfil.html"
+                class="nav-item active"
+            >
+                <span class="nav-icon">👤</span>
+                <span>Perfil</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="configuracion.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">⚙️</span>
+                <span>Configuración</span>
+            </a>
+
+            <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                class="logout-button"
+                id="logoutButton"
+            >
+                <span>↪</span>
+                <span>Cerrar sesión</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+                ☰
+            </button>
+
+            <div class="page-title">
+
+                <span>Perfil</span>
+
+                <small>
+                    Tu espacio en CORO
+                </small>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="topbar-button"
+                    id="searchButton"
+                >
+                    🔎
+                </button>
+
+                <button
+                    class="topbar-button"
+                    id="notificationButton"
+                >
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <a
+                    href="perfil.html"
+                    class="top-avatar"
+                    id="topAvatar"
+                >
+                    C
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             PERFIL
+        ========================== -->
+
+        <section class="profile-container">
+
+
+            <!-- COVER -->
+
+            <div class="profile-cover">
+
+                <div class="cover-decoration decoration-one"></div>
+                <div class="cover-decoration decoration-two"></div>
+                <div class="cover-decoration decoration-three"></div>
+
+            </div>
+
+
+            <!-- INFO PRINCIPAL -->
+
+            <div class="profile-main-card">
+
+
+                <div class="profile-avatar-wrapper">
+
+                    <div
+                        class="profile-avatar"
+                        id="profileAvatar"
+                    >
+                        C
+                    </div>
+
+                </div>
+
+
+                <div class="profile-main-info">
+
+                    <div class="profile-name-row">
+
+                        <div>
+
+                            <h1 id="profileName">
+                                Usuario CORO
+                            </h1>
+
+                            <p id="profileUsername">
+                                @usuario
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="edit-button"
+                            id="editProfileButton"
+                        >
+                            ✎ Editar perfil
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        class="profile-description"
+                        id="profileDescription"
+                    >
+                        Forma parte de la comunidad global
+                        de CORO.
+                    </p>
+
+
+                    <div class="profile-meta">
+
+                        <span>
+                            📍
+                            <strong id="profileCountry">
+                                Comunidad global
+                            </strong>
+                        </span>
+
+                        <span>
+                            🌐
+                            <strong id="profileLanguage">
+                                Español
+                            </strong>
+                        </span>
+
+                        <span>
+                            📅
+                            Miembro desde 2026
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ESTADISTICAS -->
+
+            <div class="stats-card">
+
+                <div class="stat">
+
+                    <strong>
+                        18
+                    </strong>
+
+                    <span>
+                        Publicaciones
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>
+                        246
+                    </strong>
+
+                    <span>
+                        Conexiones
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>
+                        8
+                    </strong>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>
+                        4
+                    </strong>
+
+                    <span>
+                        Idiomas
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRID -->
+
+            <div class="profile-grid">
+
+
+                <!-- COLUMNA IZQUIERDA -->
+
+                <div class="profile-column">
+
+
+                    <!-- IDIOMAS -->
+
+                    <section class="profile-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <span class="section-label">
+                                    IDENTIDAD
+                                </span>
+
+                                <h2>
+                                    Idiomas
+                                </h2>
+
+                            </div>
+
+                            <button
+                                class="small-action"
+                                id="languageButton"
+                            >
+                                Gestionar
+                            </button>
+
+                        </div>
+
+
+                        <div class="language-list">
+
+                            <div class="language-item">
+
+                                <div class="language-info">
+
+                                    <strong id="mainLanguageLabel">
+                                        Español
+                                    </strong>
+
+                                    <span>
+                                        Principal
+                                    </span>
+
+                                </div>
+
+                                <div class="language-bar">
+
+                                    <div
+                                        class="language-progress progress-main"
+                                    ></div>
+
+                                </div>
+
+                                <strong class="language-level">
+                                    100%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="language-item">
+
+                                <div class="language-info">
+
+                                    <strong>
+                                        English
+                                    </strong>
+
+                                    <span>
+                                        Intermedio
+                                    </span>
+
+                                </div>
+
+                                <div class="language-bar">
+
+                                    <div
+                                        class="language-progress progress-middle"
+                                    ></div>
+
+                                </div>
+
+                                <strong class="language-level">
+                                    65%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="language-item">
+
+                                <div class="language-info">
+
+                                    <strong>
+                                        Français
+                                    </strong>
+
+                                    <span>
+                                        Básico
+                                    </span>
+
+                                </div>
+
+                                <div class="language-bar">
+
+                                    <div
+                                        class="language-progress progress-basic"
+                                    ></div>
+
+                                </div>
+
+                                <strong class="language-level">
+                                    30%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COMUNIDADES -->
+
+                    <section class="profile-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <span class="section-label">
+                                    PARTICIPACIÓN
+                                </span>
+
+                                <h2>
+                                    Mis comunidades
+                                </h2>
+
+                            </div>
+
+                            <a
+                                href="comunidades.html"
+                                class="small-action"
+                            >
+                                Ver todas
+                            </a>
+
+                        </div>
+
+
+                        <div class="community-list">
+
+
+                            <div class="community-item">
+
+                                <div class="community-icon blue">
+                                    🌎
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Comunidad Latinoamérica
+                                    </strong>
+
+                                    <span>
+                                        12.4K miembros
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="community-item">
+
+                                <div class="community-icon purple">
+                                    🗣️
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Lenguas y Cultura
+                                    </strong>
+
+                                    <span>
+                                        8.7K miembros
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="community-item">
+
+                                <div class="community-icon green">
+                                    🌱
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Jóvenes por el Futuro
+                                    </strong>
+
+                                    <span>
+                                        6.3K miembros
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+                </div>
+
+
+                <!-- COLUMNA DERECHA -->
+
+                <div class="profile-column">
+
+
+                    <!-- INTERESES -->
+
+                    <section class="profile-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <span class="section-label">
+                                    DESCUBRE
+                                </span>
+
+                                <h2>
+                                    Mis intereses
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="interest-list">
+
+                            <span>
+                                Tecnología
+                            </span>
+
+                            <span>
+                                Idiomas
+                            </span>
+
+                            <span>
+                                Cultura
+                            </span>
+
+                            <span>
+                                Educación
+                            </span>
+
+                            <span>
+                                Música
+                            </span>
+
+                            <span>
+                                Ciencia
+                            </span>
+
+                            <span>
+                                Comunidades
+                            </span>
+
+                            <span>
+                                Medio ambiente
+                            </span>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PUBLICACIONES -->
+
+                    <section class="profile-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <span class="section-label">
+                                    ACTIVIDAD
+                                </span>
+
+                                <h2>
+                                    Publicaciones recientes
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-post">
+
+                            <div class="profile-post-header">
+
+                                <div
+                                    class="small-post-avatar"
+                                    id="postAvatarOne"
+                                >
+                                    C
+                                </div>
+
+                                <div>
+
+                                    <strong id="postNameOne">
+                                        Usuario CORO
+                                    </strong>
+
+                                    <span>
+                                        hace 2 horas
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <p>
+                                Descubriendo nuevas comunidades
+                                y aprendiendo sobre diferentes
+                                culturas. 🌎
+                            </p>
+
+
+                            <div class="profile-post-footer">
+
+                                <span>
+                                    ♡ 42
+                                </span>
+
+                                <span>
+                                    💬 8
+                                </span>
+
+                                <span>
+                                    🔖 5
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-post">
+
+                            <div class="profile-post-header">
+
+                                <div
+                                    class="small-post-avatar"
+                                    id="postAvatarTwo"
+                                >
+                                    C
+                                </div>
+
+                                <div>
+
+                                    <strong id="postNameTwo">
+                                        Usuario CORO
+                                    </strong>
+
+                                    <span>
+                                        ayer
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <p>
+                                Los idiomas nos permiten descubrir
+                                nuevas formas de ver el mundo.
+                            </p>
+
+
+                            <div class="profile-post-footer">
+
+                                <span>
+                                    ♡ 67
+                                </span>
+
+                                <span>
+                                    💬 12
+                                </span>
+
+                                <span>
+                                    🔖 9
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     MODAL EDITAR PERFIL
+========================== -->
+
+<div
+    class="modal-overlay"
+    id="editModal"
+>
+
+    <div class="edit-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    PERFIL
+                </span>
+
+                <h2>
+                    Editar perfil
+                </h2>
+
+            </div>
+
+            <button
+                class="close-modal"
+                id="closeEditModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="editProfileForm">
+
+
+            <div class="edit-avatar">
+
+                <div
+                    class="profile-avatar modal-profile-avatar"
+                    id="modalProfileAvatar"
+                >
+                    C
+                </div>
+
+            </div>
+
+
+            <div class="edit-field">
+
+                <label for="editName">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    id="editName"
+                    maxlength="40"
+                    required
+                >
+
+            </div>
+
+
+            <div class="edit-field">
+
+                <label for="editDescription">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="editDescription"
+                    maxlength="180"
+                    placeholder="Cuéntale algo a la comunidad sobre ti..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="edit-field">
+
+                <label for="editCountry">
+                    País o región
+                </label>
+
+                <input
+                    type="text"
+                    id="editCountry"
+                    maxlength="50"
+                    required
+                >
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelEdit"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    Guardar cambios
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Cambios guardados
+</div>
+
+
+<script src="../js/profile.js"></script>
+
+</body>
+
+</html>

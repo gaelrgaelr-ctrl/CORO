@@ -1,0 +1,48 @@
+/* ==================================================
+   MODERACIÓN — lista de reportes
+================================================== */
+
+.report-list { display: grid; gap: 14px; margin-top: 14px; }
+
+.report-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 10px;
+    box-shadow: 0 5px 20px rgba(var(--c-ink-rgb,7,26,51),0.03);
+}
+
+.report-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 12px; color: var(--gray); }
+
+.report-type {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: hsl(calc(var(--c-h,217) - 4),47%,94%);
+    font-weight: 800;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.report-reason { font-weight: 800; color: #b3261e; }
+
+.report-excerpt {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--border);
+    background: hsl(calc(var(--c-h,217) - 4),47%,97%);
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.report-details { margin: 0; font-size: 13px; color: var(--gray); }
+
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.report-status { font-size: 12px; font-weight: 700; color: #2b7a3d; }
+
+#panel { margin-top: 18px; }

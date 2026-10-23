@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explorar | CORO</title>
+
+    <link rel="stylesheet" href="../css/explorar.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+
+            <div>
+                <h1>CORO</h1>
+                <span>Global Community</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="feed.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="explorar.html" class="nav-item active">
+                <span class="nav-icon">🔎</span>
+                <span>Explorar</span>
+            </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+            <a href="pensamientos.html" class="nav-item">
+                <span class="nav-icon">💭</span>
+                <span>Pensamientos</span>
+                <span class="nav-badge live-badge">EN VIVO</span>
+            </a>
+            <a href="comunidades.html" class="nav-item">
+                <span class="nav-icon">🌎</span>
+                <span>Comunidades</span>
+            </a>
+
+            <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a href="mensajes.html" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span>Mensajes</span>
+            </a>
+
+            <a href="guardados.html" class="nav-item">
+                <span class="nav-icon">🔖</span>
+                <span>Guardados</span>
+            </a>
+
+            <a href="perfil.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Perfil</span>
+            </a>
+
+            <a href="configuracion.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Configuración</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="language-button" id="languageButton">
+                <span>文</span>
+                <span>Idioma</span>
+            </button>
+
+            <button class="logout-button" id="logoutButton">
+                <span>↪</span>
+                <span>Cerrar sesión</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="page-heading">
+                <span>DESCUBRIMIENTO GLOBAL</span>
+                <h2>Explorar</h2>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="top-icon">
+                    ♢
+                    <span class="notification-dot"></span>
+                </button>
+
+                <a href="perfil.html" class="mini-profile">
+                    <div class="mini-avatar">C</div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="explore-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-kicker">
+                    CORO DISCOVERY
+                </span>
+
+                <h1>
+                    Descubre nuevas
+                    <span>perspectivas.</span>
+                </h1>
+
+                <p>
+                    Explora personas, ideas, comunidades e
+                    idiomas que forman parte de nuestra comunidad
+                    global.
+                </p>
+
+                <div class="hero-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="exploreSearch"
+                        placeholder="Buscar personas, temas o comunidades..."
+                        autocomplete="off"
+                    >
+
+                    <button id="searchExploreButton">
+                        Buscar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="visual-ring ring-1"></div>
+                <div class="visual-ring ring-2"></div>
+                <div class="visual-ring ring-3"></div>
+
+                <div class="visual-core">
+                    C
+                </div>
+
+                <div class="floating-node node-1">ES</div>
+                <div class="floating-node node-2">EN</div>
+                <div class="floating-node node-3">JP</div>
+                <div class="floating-node node-4">🌎</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK CATEGORIES -->
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">
+                        CATEGORÍAS
+                    </span>
+
+                    <h2>
+                        Explora por tema
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="Cultura">
+                    <span class="category-icon">◈</span>
+                    <strong>Cultura</strong>
+                    <small>Tradiciones y experiencias</small>
+                </button>
+
+                <button class="category-card" data-category="Idiomas">
+                    <span class="category-icon">文</span>
+                    <strong>Idiomas</strong>
+                    <small>Lenguas y comunicación</small>
+                </button>
+
+                <button class="category-card" data-category="Educación">
+                    <span class="category-icon">▤</span>
+                    <strong>Educación</strong>
+                    <small>Aprendizaje global</small>
+                </button>
+
+                <button class="category-card" data-category="Tecnología">
+                    <span class="category-icon">⌘</span>
+                    <strong>Tecnología</strong>
+                    <small>Ideas e innovación</small>
+                </button>
+
+                <button class="category-card" data-category="Arte">
+                    <span class="category-icon">◇</span>
+                    <strong>Arte</strong>
+                    <small>Creatividad y expresión</small>
+                </button>
+
+                <button class="category-card" data-category="Naturaleza">
+                    <span class="category-icon">⌁</span>
+                    <strong>Naturaleza</strong>
+                    <small>Planeta y comunidades</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="discover-section">
+
+            <div class="section-heading result-heading">
+
+                <div>
+                    <span class="section-kicker">
+                        RESULTADOS
+                    </span>
+
+                    <h2 id="resultTitle">
+                        Tendencias en CORO
+                    </h2>
+                </div>
+
+                <span id="resultCount">
+                    6 resultados
+                </span>
+
+            </div>
+
+
+            <div class="discover-grid" id="discoverGrid">
+
+                <!-- RESULT 1 -->
+
+                <article
+                    class="discover-card"
+                    data-type="community"
+                    data-category="Cultura"
+                    data-search="culturas del mundo world cultures"
+                >
+
+                    <div class="card-top community-card-top">
+                        <span class="result-type">
+                            COMUNIDAD
+                        </span>
+
+                        <span class="result-region">
+                            GLOBAL
+                        </span>
+                    </div>
+
+                    <div class="discover-icon blue">
+                        CW
+                    </div>
+
+                    <h3>
+                        Culturas del Mundo
+                    </h3>
+
+                    <p>
+                        Un espacio para conocer diferentes
+                        culturas y experiencias alrededor del mundo.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>● 42.6K miembros</span>
+                        <span>ES · EN</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="community"
+                    >
+                        Ver comunidad →
+                    </button>
+
+                </article>
+
+
+                <!-- RESULT 2 -->
+
+                <article
+                    class="discover-card"
+                    data-type="topic"
+                    data-category="Idiomas"
+                    data-search="idiomas lenguas language languages"
+                >
+
+                    <div class="card-top">
+                        <span class="result-type">
+                            TEMA
+                        </span>
+
+                        <span class="trend">
+                            EN TENDENCIA
+                        </span>
+                    </div>
+
+                    <div class="discover-icon purple">
+                        文
+                    </div>
+
+                    <h3>
+                        Lenguas del mundo
+                    </h3>
+
+                    <p>
+                        Conversaciones sobre idiomas, aprendizaje
+                        y diversidad lingüística.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>18.2K publicaciones</span>
+                        <span>GLOBAL</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="topic"
+                    >
+                        Explorar tema →
+                    </button>
+
+                </article>
+
+
+                <!-- RESULT 3 -->
+
+                <article
+                    class="discover-card"
+                    data-type="community"
+                    data-category="Educación"
+                    data-search="educacion educación learning aprendizaje"
+                >
+
+                    <div class="card-top">
+                        <span class="result-type">
+                            COMUNIDAD
+                        </span>
+
+                        <span class="result-region">
+                            GLOBAL
+                        </span>
+                    </div>
+
+                    <div class="discover-icon cyan">
+                        ED
+                    </div>
+
+                    <h3>
+                        Educación Global
+                    </h3>
+
+                    <p>
+                        Estudiantes y personas interesadas en
+                        compartir experiencias de aprendizaje.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>27.4K miembros</span>
+                        <span>ES · EN</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="community"
+                    >
+                        Ver comunidad →
+                    </button>
+
+                </article>
+
+
+                <!-- RESULT 4 -->
+
+                <article
+                    class="discover-card"
+                    data-type="person"
+                    data-category="Tecnología"
+                    data-search="tecnologia tecnología innovation innovación"
+                >
+
+                    <div class="card-top">
+                        <span class="result-type">
+                            PERSONAS
+                        </span>
+
+                        <span class="result-region">
+                            ASIA
+                        </span>
+                    </div>
+
+                    <div class="person-row">
+
+                        <div class="person-avatar">
+                            A
+                        </div>
+
+                        <div>
+                            <strong>
+                                Aiko Nakamura
+                            </strong>
+
+                            <span>
+                                Tecnología · Japón
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Interesada en innovación, educación digital
+                        y conexión entre comunidades.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>3.8K seguidores</span>
+                        <span>JP · EN</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="person"
+                    >
+                        Ver perfil →
+                    </button>
+
+                </article>
+
+
+                <!-- RESULT 5 -->
+
+                <article
+                    class="discover-card"
+                    data-type="topic"
+                    data-category="Arte"
+                    data-search="arte art creatividad creativity"
+                >
+
+                    <div class="card-top">
+                        <span class="result-type">
+                            TEMA
+                        </span>
+
+                        <span class="trend">
+                            POPULAR
+                        </span>
+                    </div>
+
+                    <div class="discover-icon orange">
+                        ◇
+                    </div>
+
+                    <h3>
+                        Arte y creatividad
+                    </h3>
+
+                    <p>
+                        Descubre proyectos, ideas y conversaciones
+                        de personas creativas.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>12.7K publicaciones</span>
+                        <span>GLOBAL</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="topic"
+                    >
+                        Explorar tema →
+                    </button>
+
+                </article>
+
+
+                <!-- RESULT 6 -->
+
+                <article
+                    class="discover-card"
+                    data-type="community"
+                    data-category="Naturaleza"
+                    data-search="naturaleza planeta environment nature"
+                >
+
+                    <div class="card-top">
+                        <span class="result-type">
+                            COMUNIDAD
+                        </span>
+
+                        <span class="result-region">
+                            AMÉRICA
+                        </span>
+                    </div>
+
+                    <div class="discover-icon green">
+                        🌎
+                    </div>
+
+                    <h3>
+                        Conexión con la Tierra
+                    </h3>
+
+                    <p>
+                        Conversaciones sobre naturaleza,
+                        comunidades y cuidado del planeta.
+                    </p>
+
+                    <div class="discover-meta">
+                        <span>15.9K miembros</span>
+                        <span>ES · EN</span>
+                    </div>
+
+                    <button
+                        class="discover-action"
+                        data-action="community"
+                    >
+                        Ver comunidad →
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <!-- EMPTY -->
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">
+                    ⌕
+                </div>
+
+                <h3>
+                    No encontramos resultados
+                </h3>
+
+                <p>
+                    Intenta buscar otro término o selecciona
+                    una categoría diferente.
+                </p>
+
+                <button id="resetExplore">
+                    Mostrar todo
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- GLOBAL LANGUAGES -->
+
+        <section class="languages-section">
+
+            <div class="language-intro">
+
+                <span class="section-kicker">
+                    DIVERSIDAD LINGÜÍSTICA
+                </span>
+
+                <h2>
+                    Explora por idioma
+                </h2>
+
+                <p>
+                    CORO reúne personas que se comunican en
+                    diferentes lenguas y variedades lingüísticas.
+                </p>
+
+            </div>
+
+            <div class="language-list">
+
+                <button data-language="Español">
+                    <span>ES</span>
+                    Español
+                </button>
+
+                <button data-language="English">
+                    <span>EN</span>
+                    English
+                </button>
+
+                <button data-language="Português">
+                    <span>PT</span>
+                    Português
+                </button>
+
+                <button data-language="Français">
+                    <span>FR</span>
+                    Français
+                </button>
+
+                <button data-language="日本語">
+                    <span>JP</span>
+                    日本語
+                </button>
+
+                <button data-language="한국어">
+                    <span>KO</span>
+                    한국어
+                </button>
+
+                <button data-language="Náhuatl">
+                    <span>NA</span>
+                    Náhuatl
+                </button>
+
+                <button data-language="Quechua">
+                    <span>QU</span>
+                    Quechua
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <span>
+                © 2026 CORO Global Community
+            </span>
+
+            <div>
+                <a href="#">Privacidad</a>
+                <a href="#">Normas</a>
+                <a href="#">Ayuda</a>
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+
+    <div class="toast-icon">
+        ✓
+    </div>
+
+    <div>
+        <strong id="toastTitle">
+            CORO
+        </strong>
+
+        <p id="toastMessage">
+            Acción realizada.
+        </p>
+    </div>
+
+</div>
+
+
+<script src="../js/explorar.js"></script>
+
+</body>
+</html>

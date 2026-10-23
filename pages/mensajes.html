@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mensajes | CORO</title>
+
+    <link rel="stylesheet" href="../css/mensajes.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+
+            <div>
+                <h1>CORO</h1>
+                <span>Global Community</span>
+            </div>
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="feed.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span class="nav-icon">🔎</span>
+                <span>Explorar</span>
+            </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+            <a href="pensamientos.html" class="nav-item">
+                <span class="nav-icon">💭</span>
+                <span>Pensamientos</span>
+                <span class="nav-badge live-badge">EN VIVO</span>
+            </a>
+            <a href="comunidades.html" class="nav-item">
+                <span class="nav-icon">🌎</span>
+                <span>Comunidades</span>
+            </a>
+
+            <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a href="mensajes.html" class="nav-item active">
+                <span class="nav-icon">💬</span>
+                <span>Mensajes</span>
+            </a>
+
+            <a href="guardados.html" class="nav-item">
+                <span class="nav-icon">🔖</span>
+                <span>Guardados</span>
+            </a>
+
+            <a href="perfil.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Perfil</span>
+            </a>
+
+            <a href="configuracion.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Configuración</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="language-button"
+                id="languageButton"
+            >
+                <span>文</span>
+                <span>Idioma</span>
+            </button>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+            >
+                <span>↪</span>
+                <span>Cerrar sesión</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+                ☰
+            </button>
+
+            <div class="page-heading">
+
+                <span>
+                    COMUNICACIÓN GLOBAL
+                </span>
+
+                <h2>
+                    Mensajes
+                </h2>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    class="top-icon"
+                    id="newMessageButton"
+                >
+                    +
+                </button>
+
+                <button class="top-icon">
+                    ♢
+                    <span class="notification-dot"></span>
+                </button>
+
+                <a href="perfil.html">
+                    <div class="mini-avatar">
+                        C
+                    </div>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             MESSAGES APP
+        ========================== -->
+
+        <section class="messages-container">
+
+
+            <!-- CONVERSATIONS -->
+
+            <aside class="conversation-panel">
+
+                <div class="conversation-header">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            CORO CHAT
+                        </span>
+
+                        <h1>
+                            Conversaciones
+                        </h1>
+
+                    </div>
+
+                    <button
+                        class="compose-button"
+                        id="composeButton"
+                    >
+                        +
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="conversation-search">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="text"
+                        id="conversationSearch"
+                        placeholder="Buscar conversaciones..."
+                    >
+
+                </div>
+
+
+                <!-- FILTER TABS -->
+
+                <div class="message-tabs">
+
+                    <button
+                        class="message-tab active"
+                        data-filter="all"
+                    >
+                        Todas
+                    </button>
+
+                    <button
+                        class="message-tab"
+                        data-filter="unread"
+                    >
+                        No leídas
+                    </button>
+
+                </div>
+
+
+                <!-- LIST -->
+
+                <div
+                    class="conversation-list"
+                    id="conversationList"
+                >
+
+                    <!-- Conversation 1 -->
+
+                    <button
+                        class="conversation-item active"
+                        data-id="aiko"
+                        data-name="Aiko Nakamura"
+                        data-search="aiko nakamura tecnologia japon"
+                    >
+
+                        <div class="avatar avatar-blue">
+                            A
+                        </div>
+
+                        <div class="conversation-info">
+
+                            <div class="conversation-top">
+
+                                <strong>
+                                    Aiko Nakamura
+                                </strong>
+
+                                <time>
+                                    18:42
+                                </time>
+
+                            </div>
+
+                            <div class="conversation-bottom">
+
+                                <span>
+                                    ¡Hola! Me gustó tu publicación...
+                                </span>
+
+                                <b class="unread-badge">
+                                    2
+                                </b>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- Conversation 2 -->
+
+                    <button
+                        class="conversation-item"
+                        data-id="lucas"
+                        data-name="Lucas Silva"
+                        data-search="lucas silva brasil cultura"
+                    >
+
+                        <div class="avatar avatar-green">
+                            L
+                        </div>
+
+                        <div class="conversation-info">
+
+                            <div class="conversation-top">
+
+                                <strong>
+                                    Lucas Silva
+                                </strong>
+
+                                <time>
+                                    17:20
+                                </time>
+
+                            </div>
+
+                            <div class="conversation-bottom">
+
+                                <span>
+                                    ¿Ya viste la comunidad nueva?
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- Conversation 3 -->
+
+                    <button
+                        class="conversation-item"
+                        data-id="maya"
+                        data-name="Maya Chen"
+                        data-search="maya chen asia idiomas"
+                    >
+
+                        <div class="avatar avatar-purple">
+                            M
+                        </div>
+
+                        <div class="conversation-info">
+
+                            <div class="conversation-top">
+
+                                <strong>
+                                    Maya Chen
+                                </strong>
+
+                                <time>
+                                    15:08
+                                </time>
+
+                            </div>
+
+                            <div class="conversation-bottom">
+
+                                <span>
+                                    Gracias por compartirlo.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- Conversation 4 -->
+
+                    <button
+                        class="conversation-item"
+                        data-id="sofia"
+                        data-name="Sofía Herrera"
+                        data-search="sofia herrera mexico educacion"
+                    >
+
+                        <div class="avatar avatar-orange">
+                            S
+                        </div>
+
+                        <div class="conversation-info">
+
+                            <div class="conversation-top">
+
+                                <strong>
+                                    Sofía Herrera
+                                </strong>
+
+                                <time>
+                                    Ayer
+                                </time>
+
+                            </div>
+
+                            <div class="conversation-bottom">
+
+                                <span>
+                                    Nos vemos en la comunidad.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- Conversation 5 -->
+
+                    <button
+                        class="conversation-item"
+                        data-id="noah"
+                        data-name="Noah Williams"
+                        data-search="noah williams usa english"
+                    >
+
+                        <div class="avatar avatar-red">
+                            N
+                        </div>
+
+                        <div class="conversation-info">
+
+                            <div class="conversation-top">
+
+                                <strong>
+                                    Noah Williams
+                                </strong>
+
+                                <time>
+                                    Lun
+                                </time>
+
+                            </div>
+
+                            <div class="conversation-bottom">
+
+                                <span>
+                                    That's a great idea.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- =========================
+                 CHAT
+            ========================== -->
+
+            <section class="chat-panel" id="chatPanel">
+
+
+                <!-- CHAT HEADER -->
+
+                <header class="chat-header">
+
+                    <button type="button" class="chat-back" id="chatBackButton" aria-label="Volver a los chats">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+
+                    <div class="chat-person">
+
+                        <div
+                            class="avatar avatar-blue"
+                            id="chatAvatar"
+                        >
+                            A
+                        </div>
+
+                        <div>
+
+                            <strong id="chatName">
+                                Aiko Nakamura
+                            </strong>
+
+                            <span id="chatStatus">
+                                ● En línea
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-actions">
+
+                        <button id="chatSearchButton">
+                            ⌕
+                        </button>
+
+                        <button id="chatInfoButton">
+                            i
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- DATE -->
+
+                <div class="chat-date">
+                    HOY
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div
+                    class="chat-messages"
+                    id="chatMessages"
+                >
+
+                    <div class="message received">
+
+                        <div class="message-bubble">
+
+                            ¡Hola! 👋
+
+                        </div>
+
+                        <time>
+                            18:38
+                        </time>
+
+                    </div>
+
+
+                    <div class="message received">
+
+                        <div class="message-bubble">
+
+                            Me gustó mucho tu publicación
+                            sobre las comunidades globales.
+
+                        </div>
+
+                        <time>
+                            18:39
+                        </time>
+
+                    </div>
+
+
+                    <div class="message sent">
+
+                        <div class="message-bubble">
+
+                            ¡Gracias! Me alegra que te haya
+                            gustado.
+
+                        </div>
+
+                        <time>
+                            18:40 · ✓✓
+                        </time>
+
+                    </div>
+
+
+                    <div class="message received">
+
+                        <div class="message-bubble">
+
+                            Creo que CORO puede conectar
+                            personas de muchos lugares.
+
+                        </div>
+
+                        <time>
+                            18:41
+                        </time>
+
+                    </div>
+
+
+                    <div class="message received">
+
+                        <div class="message-bubble">
+
+                            ¿Qué comunidad estás explorando?
+
+                        </div>
+
+                        <time>
+                            18:42
+                        </time>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TYPING -->
+
+                <div
+                    class="typing-indicator"
+                    id="typingIndicator"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    Aiko está escribiendo...
+                </div>
+
+
+                <!-- COMPOSER -->
+
+                <form
+                    class="message-composer"
+                    id="messageForm"
+                >
+
+                    <button
+                        type="button"
+                        id="emojiButton"
+                    >
+                        ☺
+                    </button>
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Escribe un mensaje..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="attachButton"
+                    >
+                        +
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="send-button"
+                    >
+                        →
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- =========================
+                 EMPTY / INFO
+            ========================== -->
+
+            <aside
+                class="info-panel"
+                id="infoPanel"
+            >
+
+                <div class="info-profile">
+
+                    <div
+                        class="large-avatar avatar-blue"
+                        id="infoAvatar"
+                    >
+                        A
+                    </div>
+
+                    <h3 id="infoName">
+                        Aiko Nakamura
+                    </h3>
+
+                    <span>
+                        @aiko.global
+                    </span>
+
+                    <p>
+                        Tecnología · Japón
+                    </p>
+
+                </div>
+
+
+                <div class="info-block">
+
+                    <span>
+                        IDIOMAS
+                    </span>
+
+                    <div class="info-tags">
+
+                        <b>
+                            日本語
+                        </b>
+
+                        <b>
+                            English
+                        </b>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-block">
+
+                    <span>
+                        COMUNIDAD
+                    </span>
+
+                    <strong>
+                        Asia Digital
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="profile-button"
+                    id="profileButton"
+                >
+                    Ver perfil
+                </button>
+
+            </aside>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <span>
+                © 2026 CORO Global Community
+            </span>
+
+            <div>
+                <a href="#">Privacidad</a>
+                <a href="#">Normas</a>
+                <a href="#">Ayuda</a>
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+
+    <div class="toast-icon">
+        ✓
+    </div>
+
+    <div>
+
+        <strong id="toastTitle">
+            CORO
+        </strong>
+
+        <p id="toastMessage">
+            Acción realizada.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="../js/mensajes.js"></script>
+
+</body>
+</html>
