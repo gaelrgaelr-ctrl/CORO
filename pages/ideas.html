@@ -292,11 +292,27 @@
             <section class="page-container">
                 <div class="page-hero">
                     <span class="eyebrow">LLUVIA DE IDEAS</span>
-                    <h1>¿Cómo hacemos mejor CORO? Cuéntanos</h1>
-                    <p>Cualquier persona usuaria o integrante del equipo puede proponer mejoras, contar lo que no le funciona y votar las ideas de otras personas. Las más votadas se revisan primero.</p>
+                    <h1>Pizarrón de ideas de CORO</h1>
+                    <p>Pega una nota, dibuja tu idea con pixeles o comenta lo de otras personas. Todo se guarda en el pizarrón y lo ve la comunidad. Si prefieres escribir una propuesta larga y votar, usa la pestaña «Lista de ideas».</p>
                     <div class="hero-globe" aria-hidden="true">💡</div>
                 </div>
-                <div class="cx-wrap">
+                <div class="cx-tabs" role="tablist" aria-label="Secciones de Lluvia de ideas" style="margin-top:20px">
+                    <button type="button" role="tab" class="on" id="tabPz" aria-selected="true" aria-controls="panePz" data-pane="panePz">🧠 Pizarrón</button>
+                    <button type="button" role="tab" id="tabLista" aria-selected="false" aria-controls="paneLista" data-pane="paneLista">📋 Lista de ideas</button>
+                </div>
+                <div id="panePz" role="tabpanel" aria-labelledby="tabPz">
+                    <p class="cx-note" id="pzNote" role="status"></p>
+                    <div class="pz-bar">
+                        <button type="button" class="btn btn-primary" id="pzAddNote">📝 Poner nota</button>
+                        <button type="button" class="btn" id="pzAddDraw">🎨 Dibujar con pixeles</button>
+                        <span class="pz-hint">Arrastra con ✥ para mover tus tarjetas. Desliza el pizarrón para ver todo.</span>
+                    </div>
+                    <div class="pz-scroll" id="pzScroll" tabindex="0" role="region" aria-label="Pizarrón de ideas. Desplázate para ver todas las tarjetas.">
+                        <div class="pz-board" id="pzBoard"></div>
+                    </div>
+                    <p class="empty-state" id="pzEmpty" hidden>El pizarrón está vacío. ¡Pon la primera nota o dibujo!</p>
+                </div>
+                <div class="cx-wrap" id="paneLista" role="tabpanel" aria-labelledby="tabLista" hidden>
                     <p class="cx-note" id="modeNote" role="status"></p>
                     <form class="cx-card" id="ideaForm" novalidate>
                         <h2>✍️ Comparte tu idea</h2>
@@ -326,5 +342,6 @@
         </main>
     </div>
     <script src="../js/ideas.js"></script>
+    <script src="../js/pizarron.js"></script>
 </body>
 </html>

@@ -84,3 +84,9 @@ Si algún día agregas un servicio externo nuevo, agrégalo también en la líne
 
 ### 6.6 Ver las solicitudes de equipos (admin)
 Supabase → **Table Editor** → `equipment_requests`. Cambia la columna `status` (nuevo → en revision → aprobado → entregado).
+
+## Parte 7 — Pizarrón de ideas
+Para que el pizarrón (notas y dibujos de pixeles) se guarde para toda la comunidad:
+1. Supabase → **SQL Editor** → **New query**.
+2. Pega todo el contenido de `supabase/pizarron.sql` y toca **Run** (debe decir Success).
+Sin este paso el pizarrón funciona, pero solo guarda en el dispositivo de cada persona.

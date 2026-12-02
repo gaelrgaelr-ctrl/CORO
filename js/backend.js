@@ -505,6 +505,10 @@
         deleteIdea: async (id) => { unwrap(await client.from("ideas").delete().eq("id", id)); },
         vote: async (ideaId, uid) => { unwrap(await client.from("idea_votes").insert({ idea_id: ideaId, user_id: uid })); },
         unvote: async (ideaId, uid) => { unwrap(await client.from("idea_votes").delete().eq("idea_id", ideaId).eq("user_id", uid)); },
+        listBoard: async () => unwrap(await client.from("board_items").select("*").order("created_at", { ascending: true }).limit(500)),
+        addBoard: async (row) => unwrap(await client.from("board_items").insert(row).select().single()),
+        moveBoard: async (id, x, y) => { unwrap(await client.from("board_items").update({ x, y }).eq("id", id)); },
+        deleteBoard: async (id) => { unwrap(await client.from("board_items").delete().eq("id", id)); },
         sendEquipment: async (row) => { unwrap(await client.from("equipment_requests").insert(row)); },
         myEquipment: async () => unwrap(await client.from("equipment_requests").select("id,kind,item,status,created_at").order("created_at", { ascending: false }).limit(50)),
         equipmentStats: async () => { const r = await client.rpc("equipment_stats"); return unwrap(r); }
@@ -521,6 +525,7 @@
         out.publicaciones = await safe(client.from("posts").select("*").eq("author", uid).limit(2000));
         out.pensamientos = await safe(client.from("thoughts").select("*").eq("author", uid).limit(2000));
         out.ideas = await safe(client.from("ideas").select("*").eq("user_id", uid));
+        out.pizarron = await safe(client.from("board_items").select("*").eq("user_id", uid));
         out.solicitudes_equipos = await safe(client.from("equipment_requests").select("*").eq("user_id", uid));
         return out;
     }
