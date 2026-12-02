@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Cómo protege CORO tus datos y qué puedes controlar.">
+    <title>Privacidad | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content" id="main">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>Privacidad</span>
+                    <small>Tus datos, tus reglas</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+            <section class="page-container">
+                <div class="page-hero">
+                    <span class="eyebrow">TU PRIVACIDAD</span>
+                    <h1>Así cuidamos tus datos, en pocas palabras</h1>
+                    <p>Esta página es solo para que sepas qué hacemos con tu información y qué puedes controlar tú. Lee lo básico en un minuto.</p>
+                    <div class="hero-globe" aria-hidden="true">🔒</div>
+                </div>
+                <div class="cx-wrap">
+                    <div class="cx-grid">
+                        <div class="cx-card"><span class="ico" aria-hidden="true">📥</span><h3>Qué guardamos</h3><ul><li>Tu correo y tu perfil (nombre, país, foto si la subes).</li><li>Lo que publicas, tus mensajes y tus amistades, para que la red funcione.</li></ul></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🚫</span><h3>Qué NO hacemos</h3><ul><li>No vendemos tus datos.</li><li>No usamos publicidad ni rastreadores de terceros.</li><li>No guardamos tus conversaciones con Cora (chat de apoyo).</li></ul></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🛡️</span><h3>Cómo los protegemos</h3><ul><li>Conexión cifrada (HTTPS) en toda la página.</li><li>Tu contraseña se guarda cifrada, nunca en texto simple.</li><li>Reglas de acceso en la base de datos: solo tú ves tus datos privados.</li><li>Encabezados de seguridad que bloquean sitios y scripts no autorizados.</li></ul></div>
+                    </div>
+                    <div class="cx-card"><h2>Servicios externos que tocan tus textos</h2>
+                        <ul>
+                            <li><b>Traducción:</b> si eliges otro idioma, el texto de las publicaciones se envía a un traductor automático (MyMemory / Google) y, para náhuatl y maya, a una IA de Anthropic mediante nuestro servidor.</li>
+                            <li><b>Chat de apoyo (Cora):</b> tus mensajes se envían a una IA de Anthropic para responder. CORO no los guarda. Por eso no escribas datos como contraseñas o números de tarjeta.</li>
+                            <li><b>Noticias:</b> se leen de medios públicos; no enviamos tus datos.</li>
+                        </ul></div>
+                    <div class="cx-card"><h2>Tú tienes el control</h2>
+                        <ul><li><b>Descargar mis datos</b> en un archivo.</li><li><b>Borrar los datos de este dispositivo.</b></li><li><b>Eliminar mi cuenta</b> y todo lo que publiqué.</li></ul>
+                        <p style="margin-top:12px"><a class="btn btn-primary" href="configuracion.html#security" style="display:inline-flex;align-items:center;min-height:48px">Ir a Configuración → Seguridad</a></p></div>
+                    <div class="cx-card"><h2>Consejos para cuidarte</h2>
+                        <ul><li>Usa una contraseña larga y distinta a la de otras páginas.</li><li>Nunca compartas tu contraseña. CORO jamás te la pedirá por mensaje.</li><li>Si usas un celular compartido, cierra sesión al terminar.</li><li>Reporta cualquier publicación o persona que te incomode.</li></ul></div>
+                    <p class="cx-note">Proyecto escolar: esta explicación es un resumen de conocimiento general para las personas usuarias, no un contrato legal.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/page-shell.js"></script>
+</body>
+</html>

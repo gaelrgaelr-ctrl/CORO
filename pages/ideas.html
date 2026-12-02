@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Propón mejoras para CORO y vota las ideas de la comunidad.">
+    <title>Lluvia de ideas | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content" id="main">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>Lluvia de ideas</span>
+                    <small>Tu opinión mejora CORO</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+            <section class="page-container">
+                <div class="page-hero">
+                    <span class="eyebrow">LLUVIA DE IDEAS</span>
+                    <h1>¿Cómo hacemos mejor CORO? Cuéntanos</h1>
+                    <p>Cualquier persona usuaria o integrante del equipo puede proponer mejoras, contar lo que no le funciona y votar las ideas de otras personas. Las más votadas se revisan primero.</p>
+                    <div class="hero-globe" aria-hidden="true">💡</div>
+                </div>
+                <div class="cx-wrap">
+                    <p class="cx-note" id="modeNote" role="status"></p>
+                    <form class="cx-card" id="ideaForm" novalidate>
+                        <h2>✍️ Comparte tu idea</h2>
+                        <label class="form-field"><span>Título corto</span><input type="text" name="title" maxlength="80" autocomplete="off" placeholder="Ej.: Poder poner fotos en los comentarios"></label>
+                        <label class="form-field"><span>Cuéntanos tu idea o lo que podemos mejorar</span><textarea name="body" maxlength="600" placeholder="Explica qué te gustaría y por qué ayudaría…"></textarea></label>
+                        <div class="cx-two">
+                            <label class="form-field"><span>Tema</span><select name="category"><option value="funciones">⚙️ Funciones</option><option value="diseno">🎨 Diseño</option><option value="accesibilidad">♿ Accesibilidad</option><option value="idiomas">🌎 Idiomas</option><option value="seguridad">🔒 Seguridad</option><option value="apoyo">🫶 Apoyo</option><option value="otra">💡 Otra</option></select></label>
+                            <label class="form-field"><span>Participo como</span><select name="role"><option value="usuario">Persona usuaria</option><option value="equipo">Equipo CORO</option></select></label>
+                        </div>
+                        <div class="form-actions"><button type="submit" class="btn btn-primary">Enviar idea</button></div>
+                    </form>
+                    <div class="toolbar">
+                        <div class="chip-row" role="group" aria-label="Filtrar ideas">
+                            <button type="button" class="chip active" data-filter="todas" aria-pressed="true">Todas</button>
+                            <button type="button" class="chip" data-filter="equipo" aria-pressed="false">Del equipo</button>
+                            <button type="button" class="chip" data-filter="funciones" aria-pressed="false">Funciones</button>
+                            <button type="button" class="chip" data-filter="diseno" aria-pressed="false">Diseño</button>
+                            <button type="button" class="chip" data-filter="accesibilidad" aria-pressed="false">Accesibilidad</button>
+                            <button type="button" class="chip" data-filter="idiomas" aria-pressed="false">Idiomas</button>
+                        </div>
+                        <select class="select-input" id="sortSel" aria-label="Ordenar ideas"><option value="votos">Más votadas</option><option value="nuevas">Más nuevas</option></select>
+                    </div>
+                    <div class="cx-wrap" id="ideaList" style="margin-top:0"></div>
+                    <p class="empty-state" id="ideaEmpty" hidden>Todavía no hay ideas aquí. ¡Sé la primera persona en proponer una!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/ideas.js"></script>
+</body>
+</html>

@@ -472,6 +472,67 @@
         throw last || new Error("sin traducción");
     }
 
+
+    /* ---------- chat de apoyo (misma función de Supabase, modo "chat") ---------- */
+    async function aiChat(messages) {
+        if (!enabled || !active()) { throw new Error("sin servidor"); }
+        const body = { mode: "chat", messages: messages.slice(-12).map((m) => ({ role: m.role, content: String(m.content).slice(0, 1500) })) };
+        const names = aiName ? [aiName] : AI_NAMES;
+        let last = null;
+        for (const name of names) {
+            const { data, error } = await client.functions.invoke(name, { body });
+            if (error) {
+                let detail = error.message || "error";
+                try { if (error.context && error.context.status) { let msg = ""; try { const j = await error.context.json(); msg = j.error || ""; } catch (e) { /* ok */ } detail = "HTTP " + error.context.status + (msg ? " · " + msg : ""); } } catch (e) { /* ok */ }
+                last = new Error(detail);
+                if (/HTTP (400|401|429|502)/.test(detail)) { throw last; }
+                continue;
+            }
+            if (data && typeof data.reply === "string" && data.reply) { aiName = name; return { reply: data.reply, flag: data.flag || null }; }
+            last = new Error((data && data.error) || "sin respuesta");
+        }
+        throw last || new Error("sin respuesta");
+    }
+
+    /* ---------- ideas y solicitudes (tablas de Supabase) ---------- */
+    const community = {
+        listIdeas: async () => {
+            const ideas = unwrap(await client.from("ideas").select("*").order("created_at", { ascending: false }).limit(300));
+            const votes = unwrap(await client.from("idea_votes").select("idea_id,user_id").limit(5000));
+            return { ideas, votes };
+        },
+        addIdea: async (row) => unwrap(await client.from("ideas").insert(row).select().single()),
+        deleteIdea: async (id) => { unwrap(await client.from("ideas").delete().eq("id", id)); },
+        vote: async (ideaId, uid) => { unwrap(await client.from("idea_votes").insert({ idea_id: ideaId, user_id: uid })); },
+        unvote: async (ideaId, uid) => { unwrap(await client.from("idea_votes").delete().eq("idea_id", ideaId).eq("user_id", uid)); },
+        sendEquipment: async (row) => { unwrap(await client.from("equipment_requests").insert(row)); },
+        myEquipment: async () => unwrap(await client.from("equipment_requests").select("id,kind,item,status,created_at").order("created_at", { ascending: false }).limit(50)),
+        equipmentStats: async () => { const r = await client.rpc("equipment_stats"); return unwrap(r); }
+    };
+
+    /* ---------- mis datos: descargar y eliminar cuenta ---------- */
+    async function exportMine() {
+        const uid = await userId();
+        const out = { exportado: new Date().toISOString(), usuario: uid, perfil: null, mensajes: [], publicaciones: [], pensamientos: [], ideas: [], solicitudes_equipos: [] };
+        if (!enabled || !uid) { return out; }
+        const safe = async (q) => { try { const r = await q; return r.error ? [] : (r.data || []); } catch (e) { return []; } };
+        out.perfil = (await safe(client.from("profiles").select("*").eq("id", uid)))[0] || null;
+        out.mensajes = await safe(client.from("messages").select("*").or("sender.eq." + uid + ",receiver.eq." + uid).limit(5000));
+        out.publicaciones = await safe(client.from("posts").select("*").eq("author", uid).limit(2000));
+        out.pensamientos = await safe(client.from("thoughts").select("*").eq("author", uid).limit(2000));
+        out.ideas = await safe(client.from("ideas").select("*").eq("user_id", uid));
+        out.solicitudes_equipos = await safe(client.from("equipment_requests").select("*").eq("user_id", uid));
+        return out;
+    }
+    async function deleteAccount() {
+        if (!enabled) { return false; }
+        const { error } = await client.rpc("delete_my_account");
+        if (error) { throw new Error(error.message || "no se pudo eliminar"); }
+        clearLocalSession();
+        try { await client.auth.signOut({ scope: "local" }); } catch (e) { /* ok */ }
+        return true;
+    }
+
     /* ---------- comprobación de sesión en cada página ---------- */
 
     async function verify() {
@@ -496,7 +557,7 @@
             signUp, signIn, signOut, userId, getProfile, pullProfile, updateProfile,
             listProfiles, listRequests, sendRequest, acceptRequest, deleteRelation,
             recentMessages, history, sendMessage, markRead, subscribe,
-            social, syncCommunities, aiTranslate
+            social, syncCommunities, aiTranslate, aiChat, community, exportMine, deleteAccount
         }
     });
 

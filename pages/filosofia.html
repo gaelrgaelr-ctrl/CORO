@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Misión, visión, valores y código de ética de CORO.">
+    <title>Ética y filosofía | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content" id="main">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>Ética y filosofía</span>
+                    <small>Nuestros principios</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+            <section class="page-container">
+                <div class="page-hero">
+                    <span class="eyebrow">FILOSOFÍA Y ÉTICA</span>
+                    <h1>Todas las voces del mundo caben en el CORO</h1>
+                    <p>Una red social para que las lenguas y culturas que casi no se escuchan tengan lugar en la globalización digital. Estos son nuestros principios.</p>
+                    <div class="hero-globe" aria-hidden="true">🧭</div>
+                </div>
+                <div class="cx-wrap prose">
+                    <div class="cx-card"><h2>Por qué existe CORO</h2>
+                        <p>Hay más de 6,700 lenguas en el mundo y cerca del 40 % está en riesgo de desaparecer (UNESCO). Casi la mitad de los sitios web está en inglés. Si internet es donde hoy se construye la globalización, una lengua que no está en internet corre más riesgo de desaparecer.</p>
+                        <blockquote>La globalización no es buena ni mala por sí sola: depende de cómo se diseñe.</blockquote>
+                        <p>Creemos en la <b>glocalización</b>: adaptar lo global a lo local, con una plataforma mundial que habla el idioma y respeta el estilo de cada comunidad.</p></div>
+                    <div class="cx-grid">
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🎯</span><h3>Misión</h3><p>Conectar personas de distintos países y culturas, y dar lugar a las lenguas minoritarias e indígenas en la globalización digital.</p></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🔭</span><h3>Visión</h3><p>Una comunidad donde el idioma de cada persona importa, la tecnología se adapta a ella y nadie se queda fuera por no tener acceso.</p></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">💎</span><h3>Valores</h3><p>Respeto, honestidad, inclusión, cuidado, curiosidad y trabajo en equipo.</p></div>
+                    </div>
+                    <div class="cx-card"><h2>Código de ética de CORO</h2>
+                        <ol class="cx-steps">
+                            <li><b>Respeto sin estereotipos.</b> Representamos a cada cultura después de conocerla, no por suposiciones. Lo local se investiga antes de ponerlo en una plataforma global.</li>
+                            <li><b>Mejor no traducir que inventar.</b> Si no podemos traducir bien una lengua, mostramos el original. Nunca publicamos texto que parezca una lengua pero no lo sea.</li>
+                            <li><b>Las comunidades hablantes primero.</b> Las traducciones al náhuatl y al maya son experimentales; buscamos que las revisen personas hablantes. No hablamos por ninguna comunidad.</li>
+                            <li><b>Honestidad con la tecnología.</b> Marcamos lo que hace la inteligencia artificial y reconocemos sus límites y errores.</li>
+                            <li><b>Privacidad y autonomía digital.</b> Pedimos los datos mínimos, no los vendemos y damos herramientas para descargarlos y borrarlos.</li>
+                            <li><b>Convivencia sin odio.</b> Cuidamos la conversación con reportes y moderación. No se permite acoso, discriminación ni violencia.</li>
+                            <li><b>Acceso para todas las personas.</b> Diseñamos para personas mayores y con discapacidad, y trabajamos para cerrar la brecha digital con el programa CORO Conecta.</li>
+                            <li><b>Educación crítica.</b> Explicamos las noticias preguntando a quién benefician y a quién perjudican.</li>
+                            <li><b>Cuidado emocional responsable.</b> El chat de apoyo es una compañía, no un tratamiento: siempre indica cómo hablar con una persona especialista real.</li>
+                            <li><b>Escucha y mejora continua.</b> Las ideas de la comunidad y del equipo orientan cómo mejoramos CORO.</li>
+                        </ol></div>
+                    <div class="cx-card"><h2>Lo que aprendimos</h2>
+                        <p>La globalización conecta al mundo, pero no de forma pareja: lo que tiene más datos y más hablantes avanza más rápido. La tecnología ayuda, pero necesita a las comunidades hablantes. Nuestras traducciones son un primer paso.</p></div>
+                    <div class="cx-card"><h2>El equipo detrás de CORO</h2>
+                        <p><b>Código e informe:</b> Gael Cruz Rodríguez, Eduardo Cerón Martínez, Felix Oswaldo Rosas Romero, Kevin Arturo Islas Ibarra.</p>
+                        <p><b>Diseño y presentación:</b> Juan Cesar García Flores, Yareli Verónica Hernández Hernández, Yuridia Ramos Salvador.</p>
+                        <p><b>Investigación de culturas:</b> José Luis Jiménez Madrid, Joshua Jovan Garcia Hernández, Gabriel Fabián Pérez Zaragoza, Alexis Uriel Carbajal Reséndiz.</p></div>
+                    <p class="cx-note">Fuentes: UNESCO (Decenio de las Lenguas Indígenas 2022–2032), W3Techs, UIT (Facts and Figures 2025), INEGI/INALI.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/page-shell.js"></script>
+</body>
+</html>

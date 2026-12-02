@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Programa de CORO para regalar equipos a comunidades de escasos recursos. Solicita o dona un equipo.">
+    <title>CORO Conecta | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content" id="main">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>CORO Conecta</span>
+                    <small>Equipos para comunidades</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+            <section class="page-container">
+                <div class="page-hero">
+                    <span class="eyebrow">PROGRAMA CORO CONECTA</span>
+                    <h1>Equipos para comunidades que no tienen cómo conectarse</h1>
+                    <p>Casi 2,200 millones de personas siguen sin internet (UIT, 2025). CORO regala equipos de su empresa a comunidades de escasos recursos. Tú también puedes donar un equipo o pedir uno.</p>
+                    <div class="hero-globe" aria-hidden="true">🎁</div>
+                </div>
+                <div class="cx-wrap">
+                    <div class="cx-kpis" role="group" aria-label="Cifras del programa">
+                        <div class="cx-kpi"><b id="kReq">0</b><span>solicitudes recibidas</span></div>
+                        <div class="cx-kpi"><b id="kDon">0</b><span>equipos ofrecidos</span></div>
+                        <div class="cx-kpi"><b id="kDel">0</b><span>equipos entregados</span></div>
+                    </div>
+                    <div class="cx-grid">
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🌐</span><h3>Por qué lo hacemos</h3><p>Una lengua o una comunidad que no está en internet corre más riesgo de quedarse fuera de la globalización. Dar acceso es parte de cuidar todas las voces.</p></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">💻</span><h3>Qué entregamos</h3><p>Celulares, tabletas, laptops y computadoras en buen estado, de la empresa CORO y de personas que los donan.</p></div>
+                        <div class="cx-card"><span class="ico" aria-hidden="true">🤝</span><h3>A quién va dirigido</h3><p>Comunidades de escasos recursos, escuelas, centros comunitarios y personas mayores. Se da prioridad a comunidades indígenas y rurales.</p></div>
+                    </div>
+                    <div class="cx-card"><h2>Cómo funciona</h2>
+                        <ol class="cx-steps"><li><b>Llenas el formulario</b> de abajo: pides un equipo o ofreces uno.</li><li><b>El equipo CORO revisa</b> la solicitud y te escribe al contacto que dejaste.</li><li><b>Coordinamos la entrega</b> en un punto seguro. Nunca se pide dinero.</li></ol></div>
+                    <div class="cx-card" id="eqCard">
+                        <h2 id="eqTitle">Solicitar un equipo</h2>
+                        <div class="cx-tabs" role="tablist" aria-label="Tipo de formulario">
+                            <button type="button" role="tab" data-kind="solicitud" class="on" aria-selected="true">🙋 Necesito un equipo</button>
+                            <button type="button" role="tab" data-kind="donacion" aria-selected="false">🎁 Quiero donar un equipo</button>
+                        </div>
+                        <form id="eqForm" novalidate>
+                            <div class="cx-two">
+                                <label class="form-field"><span>Equipo</span><select name="item"><option value="">Elige…</option><option>Celular</option><option>Tableta</option><option>Laptop</option><option>Computadora de escritorio</option><option>Módem o internet</option><option>Otro</option></select></label>
+                                <label class="form-field"><span>Cantidad</span><input type="number" name="quantity" min="1" max="50" value="1"></label>
+                            </div>
+                            <label class="form-field" id="eqPlaceLabel"><span>Comunidad o localidad donde se usaría</span><input type="text" name="place" maxlength="120" autocomplete="off" placeholder="Ej.: Villa de Tezontepec, Hidalgo"></label>
+                            <label class="form-field" id="eqWhyLabel"><span>¿Para qué lo necesitan?</span><textarea name="detail" maxlength="600" placeholder="Cuéntanos con tus palabras…"></textarea></label>
+                            <label class="form-field"><span>Teléfono o correo para responderte</span><input type="text" name="contact" maxlength="120" autocomplete="off" placeholder="Ej.: 771 000 0000 o correo@ejemplo.com"></label>
+                            <label class="cx-check"><input type="checkbox" name="consent"><span>Acepto que CORO use mis datos <b>solo</b> para evaluar y coordinar esta solicitud. No se comparten con nadie más ni se usan para publicidad.</span></label>
+                            <div class="form-actions"><button type="submit" class="btn btn-primary">Enviar</button></div>
+                        </form>
+                        <div class="cx-ok" id="eqDone" hidden role="status">✅ ¡Gracias! Recibimos tu formulario. El equipo CORO lo revisará y te contactará.</div>
+                    </div>
+                    <div class="cx-card"><h2>Mis solicitudes y donaciones</h2><div id="myReqs"></div></div>
+                    <p class="cx-note">ℹ️ <b>Programa piloto.</b> Las solicitudes se registran para que el equipo CORO las evalúe. CORO nunca pedirá dinero, contraseñas ni datos bancarios para entregar un equipo.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/conecta.js"></script>
+</body>
+</html>

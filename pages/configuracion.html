@@ -14,7 +14,16 @@
     <script src="../js/theme-boot.js"></script>
     <script src="../js/culture.js"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Configuración | CORO</title>
 
@@ -24,7 +33,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="../css/wise.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
 </head>
 
 <body>
@@ -979,6 +991,34 @@
 
                             </div>
 
+                            <div class="security-card">
+                                <div>
+                                    <strong>Descargar mis datos</strong>
+                                    <span>Guarda en un archivo todo lo que CORO tiene de ti.</span>
+                                </div>
+                                <button class="secondary-btn" id="exportData">Descargar</button>
+                            </div>
+
+                            <div class="security-card">
+                                <div>
+                                    <strong>Cerrar sesión por inactividad</strong>
+                                    <span>Recomendado si compartes tu celular o computadora.</span>
+                                </div>
+                                <select id="idleSel" aria-label="Cerrar sesión por inactividad">
+                                    <option value="0">Nunca</option><option value="5">5 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option>
+                                </select>
+                            </div>
+
+                            <div class="security-card danger-card">
+                                <div>
+                                    <strong>Eliminar mi cuenta</strong>
+                                    <span>Borra tu perfil, mensajes, publicaciones, ideas y solicitudes. No se puede deshacer.</span>
+                                </div>
+                                <button class="delete-btn" id="deleteAccount">Eliminar cuenta</button>
+                            </div>
+
+                            <p class="security-card" style="display:block"><a href="privacidad.html">🔒 Cómo cuidamos tus datos</a></p>
+
                         </div>
 
 
@@ -1007,6 +1047,7 @@
 
 
     <script src="../js/configuracion.js"></script>
+    <script src="../js/privacy-tools.js"></script>
 
 </body>
 

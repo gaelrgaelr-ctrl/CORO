@@ -346,3 +346,105 @@ create table if not exists public.ai_usage (
   primary key (user_id, day)
 );
 alter table public.ai_usage enable row level security;
+
+
+-- ============================================================
+-- APP: lluvia de ideas, programa CORO Conecta (equipos),
+--      chat de apoyo (límite diario) y borrar mi cuenta
+-- Pégalo en Supabase → SQL Editor → Run. Se puede repetir sin problema.
+-- ============================================================
+
+-- ---------- LLUVIA DE IDEAS ----------
+create table if not exists public.ideas (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  author_name text,
+  role        text not null default 'usuario' check (role in ('usuario','equipo')),
+  category    text not null default 'otra',
+  title       text not null check (char_length(title) between 3 and 80),
+  body        text not null check (char_length(body) between 5 and 600),
+  status      text not null default 'nueva' check (status in ('nueva','en revision','planeada','hecha')),
+  created_at  timestamptz not null default now()
+);
+alter table public.ideas enable row level security;
+drop policy if exists "ideas_select" on public.ideas;
+drop policy if exists "ideas_insert" on public.ideas;
+drop policy if exists "ideas_update" on public.ideas;
+drop policy if exists "ideas_delete" on public.ideas;
+create policy "ideas_select" on public.ideas for select to authenticated using (true);
+create policy "ideas_insert" on public.ideas for insert to authenticated with check (user_id = auth.uid());
+create policy "ideas_update" on public.ideas for update to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "ideas_delete" on public.ideas for delete to authenticated using (user_id = auth.uid() or public.is_admin());
+
+create table if not exists public.idea_votes (
+  idea_id uuid not null references public.ideas(id) on delete cascade,
+  user_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  primary key (idea_id, user_id)
+);
+alter table public.idea_votes enable row level security;
+drop policy if exists "iv_select" on public.idea_votes;
+drop policy if exists "iv_insert" on public.idea_votes;
+drop policy if exists "iv_delete" on public.idea_votes;
+create policy "iv_select" on public.idea_votes for select to authenticated using (true);
+create policy "iv_insert" on public.idea_votes for insert to authenticated with check (user_id = auth.uid());
+create policy "iv_delete" on public.idea_votes for delete to authenticated using (user_id = auth.uid());
+
+-- ---------- CORO CONECTA: solicitudes y donaciones de equipos ----------
+-- Contiene datos personales: solo la persona que lo envía y el admin pueden verlo.
+create table if not exists public.equipment_requests (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  kind       text not null check (kind in ('solicitud','donacion')),
+  item       text not null check (char_length(item) <= 60),
+  quantity   int  not null default 1 check (quantity between 1 and 50),
+  detail     text check (char_length(detail) <= 600),
+  place      text check (char_length(place) <= 120),
+  contact    text not null check (char_length(contact) between 5 and 120),
+  consent    boolean not null default false check (consent),
+  status     text not null default 'nuevo' check (status in ('nuevo','en revision','aprobado','entregado','rechazado')),
+  created_at timestamptz not null default now()
+);
+alter table public.equipment_requests enable row level security;
+drop policy if exists "eq_select" on public.equipment_requests;
+drop policy if exists "eq_insert" on public.equipment_requests;
+drop policy if exists "eq_update" on public.equipment_requests;
+drop policy if exists "eq_delete" on public.equipment_requests;
+create policy "eq_select" on public.equipment_requests for select to authenticated using (user_id = auth.uid() or public.is_admin());
+create policy "eq_insert" on public.equipment_requests for insert to authenticated with check (user_id = auth.uid());
+create policy "eq_update" on public.equipment_requests for update to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "eq_delete" on public.equipment_requests for delete to authenticated using (user_id = auth.uid() or public.is_admin());
+
+-- Números públicos (sin datos personales) para el contador de la página
+create or replace function public.equipment_stats()
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'solicitudes', (select count(*) from public.equipment_requests where kind = 'solicitud'),
+    'donaciones',  (select count(*) from public.equipment_requests where kind = 'donacion'),
+    'entregados',  (select count(*) from public.equipment_requests where status = 'entregado')
+  );
+$$;
+revoke all on function public.equipment_stats() from public;
+grant execute on function public.equipment_stats() to authenticated;
+
+-- ---------- CHAT DE APOYO: límite diario por persona (no se guarda el contenido) ----------
+create table if not exists public.chat_usage (
+  user_id uuid not null,
+  day     date not null,
+  n       int  not null default 0,
+  primary key (user_id, day)
+);
+alter table public.chat_usage enable row level security;
+
+-- ---------- BORRAR MI CUENTA Y TODOS MIS DATOS ----------
+-- Al borrar el usuario se borran en cascada su perfil, mensajes, publicaciones, ideas y solicitudes.
+create or replace function public.delete_my_account()
+returns void language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null then raise exception 'inicia sesión'; end if;
+  delete from public.chat_usage where user_id = auth.uid();
+  delete from public.ai_usage   where user_id = auth.uid();
+  delete from auth.users        where id = auth.uid();
+end;
+$$;
+revoke all on function public.delete_my_account() from public;
+grant execute on function public.delete_my_account() to authenticated;

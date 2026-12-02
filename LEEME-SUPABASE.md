@@ -49,3 +49,38 @@ Todo viene dentro de `schema-social.sql`: **vuelve a correrlo completo** en Supa
 4. Sube `Coro-sitio.zip` a Netlify.
 
 Qué hace: cuando alguien con cuenta ve una publicación nueva en náhuatl o maya, la página pide la traducción a la función; se guarda para que cada texto se traduzca una sola vez. Límite: 150 traducciones nuevas por persona al día. Está marcada como experimental. Las demás lenguas indígenas siguen mostrando el texto original.
+
+
+---
+
+## PARTE 6 · CORO como APP + chat de apoyo, ideas y equipos
+
+### 6.1 Instalar CORO como app (no hay que hacer nada en el código)
+Cuando la página esté publicada con **https** (Netlify ya lo da):
+- **Android (Chrome):** abre la página → botón **"Instalar app"** del menú, o ⋮ → *Instalar aplicación*.
+- **iPhone (Safari):** botón *Compartir* → *Añadir a pantalla de inicio*.
+Queda un ícono de CORO en el celular que se abre sin barra del navegador.
+> Para una app de tienda (Google Play) se puede empaquetar esta misma página en pwabuilder.com. No es necesario para usarla.
+
+### 6.2 Tablas nuevas en Supabase
+1. Supabase → **SQL Editor** → *New query*.
+2. Pega **todo** `supabase/schema-social.sql` (o solo la parte final "APP: lluvia de ideas…") → **Run**.
+   Crea: `ideas`, `idea_votes`, `equipment_requests` (datos privados), `chat_usage` y la función **borrar mi cuenta**.
+
+### 6.3 Chat de apoyo "Cora" (usa la MISMA función de traducción)
+1. Supabase → **Edge Functions** → abre la función que ya tienes (la de traducción).
+2. Borra el código y pega el nuevo `supabase/functions/translate/index.ts` → **Deploy**.
+3. Verifica que **Verify JWT** siga apagado (igual que antes).
+No hace falta otra clave: usa el mismo secreto `ANTHROPIC_API_KEY`. Límite: 80 mensajes de chat por persona al día.
+Sin servidor, Cora responde en "modo básico" y **siempre** muestra los teléfonos de ayuda si detecta una crisis.
+
+### 6.4 Especialistas reales
+Abre `js/help-data.js` y agrega, en `specialists`, a las personas profesionales que **hayan aceptado** aparecer (hay un ejemplo comentado).
+Los teléfonos ya incluidos son servicios públicos: Línea de la Vida 800 911 2000, SAPTEL 55 5259 8121, Atención psicológica UNAM 55 5025 0855 y 911.
+
+### 6.5 Seguridad
+El archivo `_headers` activa en Netlify: HTTPS obligatorio, bloqueo de sitios no autorizados (CSP), protección anti-clickjacking y permisos mínimos.
+Si algún día agregas un servicio externo nuevo, agrégalo también en la línea `Content-Security-Policy` de `_headers`.
+
+### 6.6 Ver las solicitudes de equipos (admin)
+Supabase → **Table Editor** → `equipment_requests`. Cambia la columna `status` (nuevo → en revision → aprobado → entregado).

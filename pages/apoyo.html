@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/backend.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/live.js"></script>
+    <script src="../js/friends.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/theme-boot.js"></script>
+    <script src="../js/culture.js"></script>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A1A33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CORO">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-64.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Chat de apoyo emocional con IA y contactos de especialistas reales.">
+    <title>Apoyo emocional | CORO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../css/secciones.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="../css/wise.css">
+    <link rel="stylesheet" href="../css/a11y.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <script src="../js/a11y.js"></script>
+    <script src="../js/app-shell.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-symbol">
+                    C
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        CORO
+                    </strong>
+
+                    <small>
+                        COMUNIDAD GLOBAL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL MINI -->
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar" id="miniAvatar">
+                    C
+                </div>
+
+                <div class="mini-info">
+
+                    <strong id="miniName">
+                        Usuario CORO
+                    </strong>
+
+                    <span id="miniCountry">
+                        Comunidad global
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+
+                <a
+                    href="feed.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span>
+                        Inicio
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="explorar.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔎
+                    </span>
+
+                    <span>
+                        Explorar
+                    </span>
+
+                </a>
+
+                <a
+                    href="aprendemos.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📚
+                    </span>
+                    <span>
+                        Aprendemos
+                    </span>
+                </a>
+
+                <a href="moderacion.html" class="nav-item" data-admin-nav hidden><span class="nav-icon">🛡️</span><span>Moderación</span></a>
+
+                <a
+                    href="noticias.html"
+                    class="nav-item"
+                >
+                    <span class="nav-icon">
+                        📰
+                    </span>
+                    <span>
+                        Noticias
+                    </span>
+                    <span class="nav-badge live-badge">
+                        EN VIVO
+                    </span>
+                </a>
+
+
+
+                <a href="pensamientos.html" class="nav-item"><span class="nav-icon">💭</span><span>Pensamientos</span><span class="nav-badge live-badge">EN VIVO</span></a>
+
+                <a
+                    href="comunidades.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🌎
+                    </span>
+
+                    <span>
+                        Comunidades
+                    </span>
+
+                </a>
+
+
+                <a href="amigos.html" class="nav-item"><span class="nav-icon">👥</span><span>Amigos</span></a>
+
+                <a
+                    href="mensajes.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        💬
+                    </span>
+
+                    <span>
+                        Mensajes
+                    </span>
+
+                    <span class="nav-badge">
+                        3
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="guardados.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        🔖
+                    </span>
+
+                    <span>
+                        Guardados
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="perfil.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        👤
+                    </span>
+
+                    <span>
+                        Perfil
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="configuracion.html"
+                    class="nav-item"
+                >
+
+                    <span class="nav-icon">
+                        ⚙️
+                    </span>
+
+                    <span>
+                        Configuración
+                    </span>
+
+                </a>
+
+
+                <button type="button" class="sidebar-lang-btn" data-open-lang>
+                    <span>文</span>
+                    <span>Idioma</span>
+                    <span class="lang-badge" data-lang-code data-no-i18n>ES</span>
+                </button>
+
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                >
+
+                    <span>
+                        ↪
+                    </span>
+
+                    <span>
+                        Cerrar sesión
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+        <main class="main-content" id="main">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+                <div class="page-title">
+                    <span>Apoyo emocional</span>
+                    <small>Cora y ayuda de personas reales</small>
+                </div>
+                <div class="topbar-actions">
+                    <a href="perfil.html" class="top-avatar" id="topAvatar" aria-label="Mi perfil">C</a>
+                </div>
+            </header>
+            <section class="page-container">
+                <div class="page-hero">
+                    <span class="eyebrow">APOYO EMOCIONAL</span>
+                    <h1>Cora te escucha. Y si necesitas a una persona, te ayudamos a contactarla</h1>
+                    <p>Cora es una acompañante con inteligencia artificial. No sustituye a una psicóloga o psicólogo: cuando hace falta, te muestra teléfonos de especialistas reales.</p>
+                    <div class="hero-globe" aria-hidden="true">🫶</div>
+                </div>
+                <div class="cx-wrap">
+                    <div class="help-card" role="region" aria-label="Si es una emergencia">
+                        <h3>🚨 ¿Es una emergencia?</h3>
+                        <p>Si tú o alguien más está en peligro, llama al <b>911</b>. Si estás pensando en hacerte daño, llama a la <b>Línea de la Vida: 800 911 2000</b> (gratis, 24 horas).</p>
+                        <div class="help-line"><div class="who"><b>Línea de la Vida</b><small>Gratis · 24 horas · atendida por profesionales</small></div><a href="tel:8009112000" aria-label="Llamar a la Línea de la Vida">📞 800 911 2000</a></div>
+                    </div>
+                    <div class="chat-shell">
+                        <div class="quick" role="group" aria-label="Temas rápidos">
+                            <button type="button" data-quick="Me siento muy ansioso o ansiosa">😰 Ansiedad</button>
+                            <button type="button" data-quick="Me siento triste y sin ganas de nada">😔 Tristeza</button>
+                            <button type="button" data-quick="Tengo mucho estrés por la escuela o el trabajo">📚 Estrés</button>
+                            <button type="button" data-quick="Me siento muy solo o sola">🫂 Soledad</button>
+                            <button type="button" data-quick="Quiero hablar con una persona especialista">👩‍⚕️ Quiero hablar con alguien real</button>
+                        </div>
+                        <div class="chat-box">
+                            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversación con Cora"></div>
+                            <form class="chat-form" id="chatForm">
+                                <textarea id="chatInput" rows="1" maxlength="1500" placeholder="Escribe aquí cómo te sientes…" aria-label="Escribe tu mensaje para Cora"></textarea>
+                                <button type="submit" id="chatSend" aria-label="Enviar mensaje">➤</button>
+                            </form>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+                            <p class="cx-note" style="flex:1;min-width:240px;margin:0">🔒 <b>Privado:</b> CORO no guarda esta conversación. Se borra al salir de la página. Cora es una IA y puede equivocarse; no da diagnósticos ni medicinas.</p>
+                            <button type="button" class="btn" id="chatClear">🗑️ Borrar conversación</button>
+                        </div>
+                    </div>
+                    <div id="helpSlot" class="cx-wrap" style="margin-top:0"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/help-data.js"></script>
+    <script src="../js/apoyo.js"></script>
+</body>
+</html>

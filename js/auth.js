@@ -232,9 +232,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (window.CORO && CORO.backend && CORO.backend.enabled) {
 
+            /* protección contra adivinar contraseñas: 5 intentos fallidos = 5 minutos de pausa */
+            let lock = { n: 0, until: 0 };
+            try { lock = JSON.parse(localStorage.getItem("coro_login_lock") || "{}"); } catch (e) { /* ok */ }
+            if (lock.until && Date.now() < lock.until) {
+                loginButton.disabled = false;
+                loginButton.classList.remove("loading");
+                loginButtonText.textContent = loginLabel;
+                showMessage("Demasiados intentos. Espera " + Math.ceil((lock.until - Date.now()) / 60000) + " minuto(s) e inténtalo de nuevo.");
+                return;
+            }
+
             CORO.backend.signIn(email, password)
-                .then(() => { window.location.href = "feed.html"; })
+                .then(() => { try { localStorage.removeItem("coro_login_lock"); } catch (e) { /* ok */ } window.location.href = "feed.html"; })
                 .catch((error) => {
+
+                    try {
+                        const n = ((lock.until && Date.now() >= lock.until) ? 0 : (lock.n || 0)) + 1;
+                        localStorage.setItem("coro_login_lock", JSON.stringify(n >= 5 ? { n: 0, until: Date.now() + 5 * 60000 } : { n, until: 0 }));
+                    } catch (e) { /* ok */ }
 
                     loginButton.disabled = false;
 
