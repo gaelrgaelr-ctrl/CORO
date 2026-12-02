@@ -114,7 +114,7 @@ body { transition: opacity 0.25s ease; }
     max-width: 380px;
     font-size: 13px;
     line-height: 1.55;
-    color: #718096;
+    color: #5e6c80;
 }
 
 .lang-grid {
@@ -196,7 +196,7 @@ body { transition: opacity 0.25s ease; }
     margin-top: 18px;
     font-size: 11px;
     line-height: 1.55;
-    color: #8a97a8;
+    color: #5e6b7e;
 }
 
 @media (max-width: 480px) {
@@ -456,7 +456,7 @@ body { transition: opacity 0.25s ease; }
 .notif-body { flex: 1; min-width: 0; }
 .notif-body strong { display: block; font-size: 13px; margin-bottom: 2px; }
 .notif-body p { font-size: 12px; line-height: 1.5; color: #5d6c80; }
-.notif-body time { display: block; margin-top: 4px; font-size: 10px; color: #9aa8b8; }
+.notif-body time { display: block; margin-top: 4px; font-size: 10px; color: #5b6d82; }
 
 .notif-dot-unread {
     flex: none;
@@ -467,7 +467,7 @@ body { transition: opacity 0.25s ease; }
     background: var(--fx-blue-light);
 }
 
-.notif-empty { padding: 34px 16px; text-align: center; font-size: 13px; color: #8a97a8; }
+.notif-empty { padding: 34px 16px; text-align: center; font-size: 13px; color: #5e6b7e; }
 
 .notification-dot[hidden] { display: none !important; }
 
@@ -786,7 +786,7 @@ html[data-theme="dark"] .profile-cover {
 
 .coro-sheet-card h2 { font-size: 20px; margin-bottom: 6px; padding-right: 36px; }
 
-.coro-sheet-intro { font-size: 13px; line-height: 1.55; color: #718096; margin-bottom: 16px; }
+.coro-sheet-intro { font-size: 13px; line-height: 1.55; color: #5e6c80; margin-bottom: 16px; }
 
 .coro-sheet-close {
     position: absolute;
@@ -985,7 +985,7 @@ html[dir="rtl"] .sidebar { right: 0; left: auto; }
     text-align: left;
     color: var(--c-main, #1769e0);
 }
-.lang-grid .lang-partial-note { grid-column: 1 / -1; margin: -2px 0 2px; font-size: 12px; color: #6b7a8e; text-align: left; line-height: 1.4; }
+.lang-grid .lang-partial-note { grid-column: 1 / -1; margin: -2px 0 2px; font-size: 12px; color: #5e6b7d; text-align: left; line-height: 1.4; }
 .lang-grid [hidden] { display: none !important; }
 .lang-sheet { max-width: 560px; }
 @media (max-width: 600px) { .lang-sheet { max-width: 100%; } }

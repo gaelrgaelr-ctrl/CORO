@@ -67,7 +67,7 @@ button {
 
     --white: #ffffff;
 
-    --gray: #667085;
+    --gray: #626b7f;
 
     --gray-dark: hsl(calc(var(--c-ih,214) + 4),24%,27%);
 
@@ -1969,7 +1969,7 @@ button {
 .copyright {
 
     color:
-        #98a2b3;
+        #5f6c81;
 
 }
 

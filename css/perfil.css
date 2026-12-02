@@ -18,9 +18,9 @@
 
     --text: var(--c-text,#15253b);
 
-    --gray: #718096;
+    --gray: #5e6c80;
 
-    --light-gray: #9aa8b8;
+    --light-gray: #5b6d82;
 
     --border: hsl(calc(var(--c-h,217) - 3),32%,91%);
 
@@ -1590,7 +1590,7 @@ button {
 
     background: hsl(calc(var(--c-h,217) - 7),40%,96%);
 
-    color: #6f7e8f;
+    color: #5f6c7b;
 
     font-size: 21px;
 

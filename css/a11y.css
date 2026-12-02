@@ -51,3 +51,78 @@ html[data-a11y-contrast] #a11yPanel *:not(button):not(input){background-color:#0
 html[style*="zoom"] #a11yPanel,html[style*="zoom"] #a11yFab,html[style*="zoom"] #a11yReaderBar{zoom:calc(1 / var(--az,1))}
 html[style*="zoom"] #a11yPanel{max-height:calc(88vh / var(--az,1))}
 @media (min-width:901px){#a11yFab{left:auto;right:18px;bottom:18px}}
+
+/* ================= Revisión de accesibilidad (visual, motriz, cognitiva) ================= */
+/* Foco siempre visible al usar el teclado, también en campos de formulario */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,
+[tabindex]:focus-visible,[role="button"]:focus-visible,[role="tab"]:focus-visible,label:focus-within>input:focus-visible{
+  outline:3px solid #1d5fd1 !important;outline-offset:2px !important;box-shadow:0 0 0 2px #fff !important}
+.sidebar a:focus-visible,.sidebar button:focus-visible,.app-tabbar a:focus-visible,.app-tabbar button:focus-visible,
+#a11yReaderBar button:focus-visible,#a11yFab:focus-visible,.page-hero a:focus-visible,.page-hero button:focus-visible{
+  outline:3px solid #ffd400 !important;box-shadow:0 0 0 2px #0A1A33 !important}
+input:focus,select:focus,textarea:focus{outline-offset:2px}
+
+/* Botones y enlaces fáciles de tocar (mínimo 44 × 44 px) */
+.nav-item,.sidebar-lang-btn,.logout-button{min-height:44px}
+.mobile-menu,.top-avatar,.close-modal,.card-menu,.more-button,.post-action,.t-like,.clear-btn{min-width:44px;min-height:44px}
+.chip,.filter-button,.filter-btn,.sort-btn,.friend-tab,.settings-tab,.btn,.btn-primary,.btn-primary.sm,.create-action{min-height:44px}
+@media (pointer:coarse){
+  button,[role="button"],[role="tab"],select,summary,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){min-height:45px}
+  .nav-item{min-height:48px}
+}
+
+/* Letra nunca menor a 12 px */
+.nav-badge,.live-badge,em.tag-ex,.example-tag,.t-meta,.app-tabbar a,.app-tabbar button,.a11y-hint,#a11yReaderBar button span{font-size:12px !important}
+.nav-badge{min-width:22px;min-height:22px}
+
+/* Contraste en superficies oscuras y de color */
+#toastMessage,.toast p{color:#d5deec !important}
+.toast-icon,.trend,.t-online,.online-status{color:#0b6b43 !important}
+.copyright,.footer-bottom,.footer-note{color:#b4c0d2 !important}
+.cta .eyebrow,.cta .section-kicker,footer .eyebrow,footer .section-kicker{color:rgba(255,255,255,.78) !important}
+.create-community .section-kicker,.create-community p,.create-community small{color:#0A1A33 !important}
+.me-avatar,.person-avatar,#profileInitial,.profile-avatar span{color:#0A1A33 !important}
+.friend-tab.active{color:#fff !important}
+.settings-tab small,.settings-tab.active small{color:inherit;opacity:.85}
+.feature-card{cursor:default}
+
+/* Lectura más fácil */
+html[data-a11y-font] body,html[data-a11y-font] body *:not(code):not(pre):not(.a11y-sw input){font-family:Verdana,Tahoma,"Trebuchet MS","Segoe UI",system-ui,sans-serif !important;letter-spacing:.03em;word-spacing:.08em}
+html[data-a11y-easy] .hero-globe,html[data-a11y-easy] .welcome-globe,html[data-a11y-easy] .hero-visual,html[data-a11y-easy] .page-hero::after,html[data-a11y-easy] .welcome-banner::after,html[data-a11y-easy] .live-badge,html[data-a11y-easy] .theme-fab,html[data-a11y-easy] .lang-fab{display:none !important}
+html[data-a11y-easy] *,html[data-a11y-easy] *::before,html[data-a11y-easy] *::after{animation:none !important;transition:none !important}
+html[data-a11y-easy] .page-container,html[data-a11y-easy] .main-content>section{max-width:760px !important;margin-left:auto !important;margin-right:auto !important}
+html[data-a11y-easy] p,html[data-a11y-easy] li{font-size:1.08rem !important;line-height:1.85 !important;max-width:68ch}
+html[data-a11y-easy] h1,html[data-a11y-easy] h2,html[data-a11y-easy] h3{line-height:1.3 !important}
+html[data-a11y-easy] .page-hero{padding-top:22px !important;padding-bottom:22px !important}
+#a11yRulerBand{position:fixed;left:0;top:0;width:100vw;height:56px;z-index:99970;pointer-events:none;border-top:3px solid #ffd400;border-bottom:3px solid #ffd400;box-shadow:0 0 0 100vmax rgba(10,26,51,.45);will-change:transform}
+/* Manos y movimiento */
+html[data-a11y-big] button,html[data-a11y-big] [role="button"],html[data-a11y-big] [role="tab"],html[data-a11y-big] select,html[data-a11y-big] summary,html[data-a11y-big] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),html[data-a11y-big] a.nav-item,html[data-a11y-big] .chip{min-height:56px !important;min-width:56px}
+html[data-a11y-big] .nav-item{margin-bottom:6px}
+html[data-a11y-big] .chip,html[data-a11y-big] .filter-btn,html[data-a11y-big] .friend-tab{padding-left:20px;padding-right:20px;margin:3px}
+html[data-a11y-big] input[type="checkbox"],html[data-a11y-big] input[type="radio"]{width:28px;height:28px}
+
+/* Botones sueltos que quedaban chicos */
+.logo,.edit-profile-btn,.join-button,.thought-main,.discover-action,.t-like,.like-button,.filter,.filter-button{min-height:45px}
+.logo{display:inline-flex;align-items:center}
+#searchButton,#profileButton,.top-action,.topbar-button,.profile-mini,.t-like,.like-button{min-width:45px}
+
+/* Letra mínima de 12 px en etiquetas, fechas y datos pequeños */
+.person-tag,.community-tags span,.logo-text small,.mini-info span,.lang-badge,.page-title small,.community-meta span,.discover-meta span,
+.eyebrow,.post-action span,.post-tags span,.rep-col h4,.interest-list span,.region-badge,.category-card small,.result-type,.result-region,
+.discover-action,.profile-post-footer span,.who small,.conversation-top time,.conversation-bottom span,.article-info .tag,.article-meta,
+.section-kicker,.section-label,.small-label,.floating-node,.impact-badge,.news-top .tag,.news-top time,.news-top span,.stat span,
+.page-heading>span,.field label,.create-action span,.like-count,.language-list button,.ps-app,.tag,small,time{font-size:12px !important}
+.filter-label,.trend,#toastMessage,#accountEmail,.edit-profile-btn,#searchExploreButton,#resultCount,.create-action,.count,.person-tag{font-size:12px !important}
+.btn,.more-button,.post-action,.filter-button,.filter-btn,.chip,.message-tab,.post-placeholder,#createCommunityButton{min-height:46px}
+.toggle-password,.compose-button,.message-tab,.more-button,.post-action{min-width:46px}
+#forgotPassword{display:inline-block;padding:14px 6px}
+@media (pointer:coarse){
+  footer a,.footer a,.register-footer a,.login-footer a,.legal a{display:inline-block;padding:14px 8px}
+  button,[role="button"],[role="tab"],select,summary,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){min-height:46px}
+}
+footer .footer-logo,.footer .footer-logo{color:#fff !important}
+a.small-action,.edit-profile-btn{min-height:46px;display:inline-flex;align-items:center}
+.password-toggle,.toggle-password{min-width:46px}
+.chip,.filter-button,.filter-btn,.friend-tab,.message-tab{min-width:46px}
+.toast-icon,#toastIcon{background-color:#1664d5 !important;color:#fff !important}
+@media (pointer:coarse){footer a,.footer a,.register-footer a,.login-footer a,.legal a{padding:16px 8px}}

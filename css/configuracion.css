@@ -17,7 +17,7 @@
     --blue-light: hsl(var(--c-h,217),100%,96%);
 
     --text: hsl(calc(var(--c-ih,214) + 3),44%,14%);
-    --muted: #718096;
+    --muted: #5e6c80;
 
     --border: hsl(calc(var(--c-h,217) - 2),29%,92%);
 
@@ -515,7 +515,7 @@ a {
 
     text-align: left;
 
-    color: #67758a;
+    color: #5e6b7e;
 
     transition: 0.22s ease;
 }
@@ -565,7 +565,7 @@ a {
 
     font-size: 10px;
 
-    color: #97a2b1;
+    color: #5f6c7e;
 }
 
 .settings-tab.active small {

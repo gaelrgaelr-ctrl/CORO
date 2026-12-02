@@ -17,8 +17,8 @@
     --white: #ffffff;
 
     --text: var(--c-text,#15253b);
-    --gray: #718096;
-    --light-gray: #9aa8b8;
+    --gray: #5e6c80;
+    --light-gray: #5b6d82;
 
     --border: hsl(calc(var(--c-h,217) - 3),32%,91%);
 
@@ -853,7 +853,7 @@ button {
 
     background: var(--c-bg,#f4f7fb);
 
-    color: #8997a8;
+    color: #5d6c7e;
 
     text-align: left;
 
@@ -1121,7 +1121,7 @@ button {
 
     background: transparent;
 
-    color: #98a5b4;
+    color: #5d6d7f;
 
     font-size: 21px;
 
@@ -1211,7 +1211,7 @@ button {
 
     background: transparent;
 
-    color: #8b98a8;
+    color: #5e6d7e;
 
     padding:
         7px 10px;
@@ -1381,7 +1381,7 @@ button {
 
     background: hsl(calc(var(--c-h,217) - 7),40%,96%);
 
-    color: #6f7e8f;
+    color: #5f6c7b;
 
     font-size: 22px;
 
@@ -1447,7 +1447,7 @@ button {
 
 .post-modal textarea::placeholder {
 
-    color: #9aa7b5;
+    color: #5c6c7e;
 
 }
 

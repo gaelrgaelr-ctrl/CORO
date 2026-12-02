@@ -7,8 +7,8 @@
     --blue-soft: var(--c-bg,#f4f8fd);
 
     --text: hsl(calc(var(--c-ih,214) + 3),47%,15%);
-    --text-soft: #617086;
-    --muted: #8b98aa;
+    --text-soft: #5d6b80;
+    --muted: #5e6c80;
 
     --border: hsl(calc(var(--c-h,217) - 3),32%,91%);
     --white: #ffffff;

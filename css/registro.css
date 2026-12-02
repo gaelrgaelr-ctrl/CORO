@@ -10,7 +10,7 @@
     --blue-light: hsl(calc(var(--c-h,217) - 6),100%,96%);
     --white: #ffffff;
     --text: hsl(calc(var(--c-ih,214) + 7),38%,15%);
-    --gray: #6b7280;
+    --gray: #646b78;
     --border: hsl(var(--c-h,217),26%,88%);
     --background: var(--c-bg,#f4f7fb);
     --danger: #c62828;
@@ -322,7 +322,7 @@ body {
 }
 
 .form-group input::placeholder {
-    color: #9aa3b2;
+    color: #5f6a7d;
 }
 
 .form-group input:hover,
@@ -364,7 +364,7 @@ body {
 
     margin-top: 6px;
 
-    color: #7a8494;
+    color: #626b79;
 
     font-size: 12px;
     line-height: 1.45;
@@ -613,7 +613,7 @@ body {
 
     text-align: center;
 
-    color: #7d8796;
+    color: #626b79;
 
     font-size: 12px;
 }

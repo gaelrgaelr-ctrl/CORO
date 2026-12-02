@@ -128,7 +128,7 @@
 .composer-row { display: flex; gap: 10px; }
 .composer-row select { flex: 1; min-width: 0; }
 .composer-foot { align-items: center; justify-content: space-between; }
-.counter { font-size: 12px; font-weight: 700; color: #8b98aa; }
+.counter { font-size: 12px; font-weight: 700; color: #5e6c80; }
 .counter.warn { color: #d9622b; }
 .thought-composer .btn-primary {
     padding: 11px 18px; border: none; border-radius: 999px; cursor: pointer;
@@ -155,19 +155,19 @@
 .t-flag { font-size: 20px; line-height: 1.2; }
 .t-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .t-text { font-size: 13.5px; font-weight: 600; line-height: 1.4; word-break: break-word; }
-.t-meta { font-size: 11px; color: #8b98aa; }
+.t-meta { font-size: 11px; color: #5e6c80; }
 .tag-ex {
     font-style: normal; font-weight: 700; font-size: 9.5px; letter-spacing: .04em;
     padding: 1px 6px; border-radius: 99px; background: var(--c-bg,#eef3fb); color: var(--c-strong,#1261c9);
 }
 .t-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .t-like, .t-del {
-    border: none; background: none; cursor: pointer; font: 700 12px/1 inherit; color: #8b98aa; padding: 4px 6px; border-radius: 8px;
+    border: none; background: none; cursor: pointer; font: 700 12px/1 inherit; color: #5e6c80; padding: 4px 6px; border-radius: 8px;
     transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 .t-like:hover, .t-del:hover { background: var(--c-bg,#f0f4fa); transform: scale(1.06); }
 .t-like.on { color: #e0405f; }
-.empty-state { text-align: center; color: #8b98aa; font-size: 13px; }
+.empty-state { text-align: center; color: #5e6c80; font-size: 13px; }
 
 /* En modo oscuro la zona del globo ya es oscura: se restaura */
 html[data-theme="dark"] .globe-stage { filter: invert(1) hue-rotate(180deg); }

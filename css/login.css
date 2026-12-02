@@ -11,7 +11,7 @@
     --blue-light: var(--c-bright,#3185ff);
     --white: #ffffff;
     --text: var(--c-text,#15253b);
-    --gray: #718096;
+    --gray: #5e6c80;
     --border: hsl(calc(var(--c-h,217) - 2),37%,90%);
     --background: var(--c-bg,#f3f7fc);
     --danger: #d64545;
@@ -381,7 +381,7 @@ body {
 }
 
 .input-group input::placeholder {
-    color: #a2adbb;
+    color: #5b6a7d;
 }
 
 .input-group input:focus {
@@ -556,7 +556,7 @@ body {
 
     margin: 27px 0 20px;
 
-    color: #9aa7b7;
+    color: #5b6c80;
 
     font-size: 12px;
 }
@@ -677,7 +677,7 @@ body {
 
     margin-top: 28px;
 
-    color: #a0acbb;
+    color: #5c6c80;
 
     font-size: 10px;
 

@@ -12,11 +12,12 @@
     "use strict";
 
     const KEY = "coro_a11y";
-    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1 };
+    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false };
     const SIZES = [100, 115, 130, 150, 175, 200];
     let S = Object.assign({}, DEFAULTS);
 
     try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin almacenamiento */ }
+    try { if (!localStorage.getItem(KEY) && global.matchMedia("(prefers-reduced-motion: reduce)").matches) { S.motion = true; } } catch (e) { /* ok */ }
 
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ok */ } }
 
@@ -50,8 +51,26 @@
         root.toggleAttribute("data-a11y-links", !!S.links);
         root.toggleAttribute("data-a11y-motion", !!S.motion);
         root.toggleAttribute("data-a11y-touch", !!S.touch);
+        root.toggleAttribute("data-a11y-font", !!S.font);
+        root.toggleAttribute("data-a11y-easy", !!S.easy);
+        root.toggleAttribute("data-a11y-big", !!S.big);
+        syncRuler();
     }
-    document.addEventListener("DOMContentLoaded", () => { if (touchDevice() && S.size !== 100) { setViewport(); } });
+    /* regla de lectura: una franja que sigue al dedo o al mouse y oscurece el resto */
+    let ruler = null, rulerY = -200;
+    function moveRuler(y) { rulerY = y; if (ruler) { ruler.style.transform = "translateY(" + Math.round(y - 28) + "px)"; } }
+    function syncRuler() {
+        if (!document.body) { return; }
+        if (S.ruler && !ruler) {
+            ruler = document.createElement("div"); ruler.id = "a11yRulerBand"; ruler.setAttribute("aria-hidden", "true");
+            document.body.appendChild(ruler); moveRuler(Math.round(innerHeight / 2));
+        } else if (!S.ruler && ruler) { ruler.remove(); ruler = null; }
+    }
+    ["pointermove", "touchmove", "touchstart"].forEach((t) => document.addEventListener(t, (e) => {
+        if (!S.ruler) { return; }
+        const p = (e.touches && e.touches[0]) || e; if (p && typeof p.clientY === "number") { moveRuler(p.clientY); }
+    }, { passive: true }));
+    document.addEventListener("DOMContentLoaded", () => { syncRuler(); if (touchDevice() && S.size !== 100) { setViewport(); } });
     apply();
 
     /* =========================================================
@@ -292,6 +311,16 @@
       <label class="a11y-sw"><input type="checkbox" id="a11yLinks"><span>Subrayar los enlaces</span></label>
       <label class="a11y-sw"><input type="checkbox" id="a11yMotion"><span>Quitar animaciones</span></label>
     </div>
+    <div class="a11y-group" role="group" aria-label="Lectura más fácil">
+      <p class="a11y-h">Lectura más fácil <small>(dislexia, TDAH, autismo, cansancio visual)</small></p>
+      <label class="a11y-sw"><input type="checkbox" id="a11yFont"><span>Letra fácil de leer</span></label>
+      <label class="a11y-sw"><input type="checkbox" id="a11yEasy"><span>Lectura sencilla: menos adornos y una sola columna</span></label>
+      <label class="a11y-sw"><input type="checkbox" id="a11yRuler"><span>Regla de lectura: una franja sigue tu dedo o mouse</span></label>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Manos y movimiento">
+      <p class="a11y-h">Manos y movimiento <small>(temblor, poca precisión)</small></p>
+      <label class="a11y-sw"><input type="checkbox" id="a11yBig"><span>Botones extra grandes y más separados</span></label>
+    </div>
     <button type="button" class="a11y-reset" id="a11yReset">Restablecer todo</button>
     <p class="a11y-hint">Tu teléfono también tiene lectores propios: TalkBack (Android) o VoiceOver (iPhone). CORO está preparado para funcionar con ellos.</p>
   </div>
@@ -311,6 +340,7 @@
             $("a11yPct").textContent = S.size + "%";
             $("a11yContrast").checked = S.contrast; $("a11ySpacing").checked = S.spacing;
             $("a11yLinks").checked = S.links; $("a11yMotion").checked = S.motion;
+            $("a11yFont").checked = S.font; $("a11yEasy").checked = S.easy; $("a11yRuler").checked = S.ruler; $("a11yBig").checked = S.big;
             $("a11yTouch").checked = S.touch; $("a11yRate").value = S.rate;
             $("a11yMinus").disabled = S.size <= SIZES[0]; $("a11yPlus").disabled = S.size >= SIZES[SIZES.length - 1];
         };
@@ -327,6 +357,10 @@
         $("a11ySpacing").addEventListener("change", (e) => change({ spacing: e.target.checked }));
         $("a11yLinks").addEventListener("change", (e) => change({ links: e.target.checked }));
         $("a11yMotion").addEventListener("change", (e) => change({ motion: e.target.checked }));
+        $("a11yFont").addEventListener("change", (e) => change({ font: e.target.checked }));
+        $("a11yEasy").addEventListener("change", (e) => change({ easy: e.target.checked }));
+        $("a11yRuler").addEventListener("change", (e) => change({ ruler: e.target.checked }));
+        $("a11yBig").addEventListener("change", (e) => change({ big: e.target.checked }));
         $("a11yTouch").addEventListener("change", (e) => { change({ touch: e.target.checked }); showBar(e.target.checked); if (e.target.checked) { speak("Modo toque activado. Toca cualquier cosa para escucharla. Tócala otra vez para abrirla."); } });
         $("a11yRate").addEventListener("input", (e) => change({ rate: parseFloat(e.target.value) }));
         $("a11yReset").addEventListener("click", () => { stopReading(); Object.assign(S, DEFAULTS); save(); apply(); sync(); showBar(false); mark(null); });
@@ -375,7 +409,31 @@
             const n = f.placeholder || f.title || f.name; if (n) { f.setAttribute("aria-label", n); }
         });
         document.querySelectorAll("img:not([alt])").forEach((i) => i.setAttribute("alt", ""));
-        document.querySelectorAll(".coro-toast").forEach((t) => { t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); });
+        document.querySelectorAll(".coro-toast,.toast,#toast").forEach((t) => { t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); });
+        /* encabezados en orden: un solo h1 y sin saltos (solo cambia lo que leen los lectores de pantalla) */
+        const hs = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(visible);
+        let h1s = hs.filter((h) => h.tagName === "H1" && h.getAttribute("role") !== "presentation");
+        if (!h1s.length) {
+            const t = document.querySelector(".topbar .page-title span, .topbar-title");
+            if (t && !t.getAttribute("role")) { t.setAttribute("role", "heading"); t.setAttribute("aria-level", "1"); }
+        } else if (h1s.length > 1) { h1s.slice(1).forEach((h) => h.setAttribute("aria-level", "2")); }
+        let prev = 1;
+        hs.forEach((h) => {
+            const lvl = +(h.getAttribute("aria-level") || h.tagName[1]);
+            if (lvl > prev + 1) { h.setAttribute("aria-level", String(prev + 1)); prev = prev + 1; } else { prev = lvl; }
+        });
+        /* ninguna letra menor a 12 px: lo que quede chico se sube a 12 (se revisa una vez por elemento) */
+        document.querySelectorAll("span,small,strong,b,em,time,label,a,button,p,h4,h5,h6,li,div:not(:has(*))").forEach((e) => {
+            if (e.dataset.a11yFs || e.closest("#a11yPanel,#a11yReaderBar,.ps-phone,.ps-screen")) { return; }
+            let own = false; for (const n of e.childNodes) { if (n.nodeType === 3 && n.nodeValue.trim()) { own = true; break; } }
+            if (!own) { return; }
+            e.dataset.a11yFs = "1";
+            if (parseFloat(getComputedStyle(e).fontSize) < 11.9) { e.style.setProperty("font-size", "12px", "important"); }
+        });
+        document.querySelectorAll("select:not([aria-label]):not([aria-labelledby])").forEach((f) => {
+            if ((f.labels && f.labels.length) || f.closest("label")) { return; }
+            if (/lang/i.test(f.id + f.name)) { f.setAttribute("aria-label", "Idioma"); }
+        });
         document.querySelectorAll(".modal-overlay").forEach((m) => { if (!m.getAttribute("role")) { m.setAttribute("role", "dialog"); } });
     }
 
