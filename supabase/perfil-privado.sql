@@ -1,5 +1,5 @@
 -- =====================================================================
--- CORO · PERFIL PERSONALIZABLE CON PRIVACIDAD POR DATO
+-- CORO · PERFIL PERSONALIZABLE CON PRIVACIDAD POR DATO (incluye foto de perfil)
 -- Cada dato del perfil tiene su propio nivel de visibilidad:
 --   'me'      solo yo            (valor por defecto: todo es privado)
 --   'friends' mis amistades
@@ -24,6 +24,12 @@ create table if not exists public.profile_details (
   updated_at timestamptz not null default now()
 );
 
+-- Foto de perfil: pequeña (JPEG 192x192 reducido en el navegador, sin datos de ubicación de la cámara)
+alter table public.profile_details add column if not exists avatar text;
+alter table public.profile_details drop constraint if exists profile_details_avatar_chk;
+alter table public.profile_details add constraint profile_details_avatar_chk
+  check (avatar is null or (avatar like 'data:image/jpeg;base64,%' and char_length(avatar) <= 70000));
+
 -- Limpia y valida lo que se guarda (niveles permitidos, etiquetas cortas, amistades reales)
 create or replace function public.profile_details_clean() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -32,7 +38,7 @@ declare
   tags text[] := '{}';
 begin
   new.updated_at := now();
-  foreach f in array array['full_name','age','occupation','city','pronouns','about','interests'] loop
+  foreach f in array array['avatar','full_name','age','occupation','city','pronouns','about','interests'] loop
     lvl := coalesce(new.vis->>f, 'me');
     if lvl not in ('me','friends','some','all') then lvl := 'me'; end if;
     v := v || jsonb_build_object(f, lvl);
@@ -80,7 +86,7 @@ begin
   if not found then return '{}'::jsonb; end if;
   j := to_jsonb(d);
   fr := public.are_friends(me, target);
-  foreach f in array array['full_name','age','occupation','city','pronouns','about','interests'] loop
+  foreach f in array array['avatar','full_name','age','occupation','city','pronouns','about','interests'] loop
     lvl := coalesce(d.vis->>f, 'me');
     ok := (me = target)
        or lvl = 'all'

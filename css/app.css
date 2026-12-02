@@ -257,3 +257,18 @@ html[data-theme="dark"] .pz-sw { filter: invert(1) hue-rotate(180deg); }
 .pd-actions{display:flex;gap:10px;flex-wrap:wrap}.pd-actions button{min-height:48px}
 .pd-msg{min-height:1.4em;font-weight:700;color:#14532d}
 .pd-prev{margin:8px 0 8px 18px;padding:0;line-height:1.7}.pd-prev .off{opacity:.6}.pd-hint{font-size:14px;color:#3d4f6b}
+/* foto de perfil */
+.has-photo{background-size:cover !important;background-position:center !important;color:transparent !important;font-size:0 !important}
+.person-avatar.has-photo,.pd-photo-prev{background-size:cover;background-position:center}
+
+.pd-check{background:#f1f8f1;border:1px solid #bfd9bf;border-radius:14px;padding:14px;margin-bottom:12px;color:#14301a}
+.pd-check ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:8px 0;padding:0}
+.pd-warn{background:#fff4e0;border:1px solid #e6b85c;border-radius:12px;padding:10px 12px;margin:8px 0;color:#5c3b00;line-height:1.5}
+.pd-ok{color:#14532d;font-weight:700;margin:6px 0 0}
+.pd-photo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pd-photo-prev{width:96px;height:96px;border-radius:50%;background:#eaf1ff;display:flex;align-items:center;justify-content:center;font-size:44px;flex:none;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.2);background-size:cover;background-position:center}
+.pd-photo-btns{display:flex;gap:8px;flex-wrap:wrap}.pd-photo-btns button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #0A1A33;background:#fff;color:#0A1A33;font-weight:800;cursor:pointer}
+.pd-photo-big{width:120px;height:120px;border-radius:50%;background-size:cover;background-position:center;margin:0 auto 10px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.pd-extras{max-width:640px;margin-top:20px;border:1px solid #d5ddea;border-radius:16px;padding:14px;background:#fff}
+.pd-extras h3{margin:0 0 8px}.pd-extras select{width:100%;min-height:46px;border:2px solid #c9d3e3;border-radius:12px;padding:0 10px;font:inherit;background:#fff;color:#0A1A33}.pd-extras button{margin-top:12px;min-height:48px}
+.edit-photo-link{display:block;margin-top:10px;font-weight:800;color:#1b4fb5;text-align:center;min-height:44px;line-height:44px}

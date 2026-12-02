@@ -518,6 +518,7 @@
     const profileDetails = {
         get: async () => { const uid = await userId(); if (!uid) { return null; } return unwrap(await client.from("profile_details").select("*").eq("user_id", uid).maybeSingle()); },
         save: async (row) => { const uid = await userId(); if (!uid) { throw new Error("Sin sesión"); } row.user_id = uid; row.updated_at = new Date().toISOString(); return unwrap(await client.from("profile_details").upsert(row).select().single()); },
+        remove: async () => { const uid = await userId(); if (!uid) { return; } unwrap(await client.from("profile_details").delete().eq("user_id", uid)); },
         view: async (target) => unwrap(await client.rpc("get_profile_details", { target }))
     };
 

@@ -38,6 +38,7 @@
         const av = el("div", "person-avatar", (u.name || "?").charAt(0).toUpperCase());
         av.style.background = "hsl(" + u.hue + ",58%,52%)";
         av.setAttribute("aria-hidden", "true");
+        if (st === "friend" && CORO.avatar && !u.seeded) { CORO.avatar.of(u.id).then((d) => { if (d) { av.style.backgroundImage = "url(" + d + ")"; av.classList.add("has-photo"); } }); }
 
         const info = el("div", "person-info");
         const name = el("strong", "person-name", u.name);

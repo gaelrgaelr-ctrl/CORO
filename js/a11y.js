@@ -383,7 +383,16 @@
   <button type="button" id="rbNext" aria-label="Siguiente">▶<span>Siguiente</span></button>
   <button type="button" id="rbClose" aria-label="Cerrar lector">✕<span>Cerrar</span></button>
 </div>`);
-        document.body.append(fab, panel, bar);
+        /* Dock fijo (abajo a la derecha, por encima de la etiqueta de Netlify): ♿ y acceso directo a Cora */
+        const dock = el('<div id="coroDock"></div>');
+        const logged = sessionStorage.getItem("coro_logged_in") === "true";
+        const onPage = (n) => new RegExp("/pages/" + n).test(location.pathname);
+        if (logged && !onPage("apoyo") && !onPage("login") && !onPage("registro")) {
+            const base = /\/pages\//.test(location.pathname) ? "" : "pages/";
+            dock.appendChild(el('<a id="coraFab" href="' + base + 'apoyo.html#chat" aria-label="Hablar con Cora, tu acompañante de apoyo emocional"><span aria-hidden="true">💬</span><b>Cora</b></a>'));
+        }
+        dock.appendChild(fab);
+        document.body.append(dock, panel, bar);
 
         const $ = (id) => document.getElementById(id);
         const sync = () => {
@@ -606,6 +615,14 @@
         }, 1200);
     }
     document.addEventListener("DOMContentLoaded", () => setTimeout(maybeOfferSetup, 800));
+    /* foto de perfil y cierre por inactividad (solo con sesión iniciada) */
+    function loadIdentity() {
+        if (sessionStorage.getItem("coro_logged_in") !== "true" || (global.CORO && global.CORO.avatar) || document.querySelector('script[src*="identity.js"]')) { return; }
+        const sc = document.createElement("script");
+        sc.src = (/\/pages\//.test(location.pathname) ? "../" : "") + "js/identity.js";
+        document.head.appendChild(sc);
+    }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", loadIdentity); } else { loadIdentity(); }
 
     /* =========================================================
        ARIA AUTOMÁTICO (TalkBack / VoiceOver)

@@ -12,6 +12,8 @@
     const slot = document.getElementById("helpSlot");
     const esc = CORO.esc;
 
+    if (location.hash === "#chat" && input) { setTimeout(() => { input.scrollIntoView({ block: "center" }); input.focus(); }, 400); }
+
     let history = [];       // { role, content }
     let busy = false;
 

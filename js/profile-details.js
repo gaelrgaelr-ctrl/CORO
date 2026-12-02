@@ -8,6 +8,7 @@
     const online = () => !!(be && be.active && be.active() && be.profileDetails);
     const LKEY = "coro_profile_details";
     const FIELDS = [
+        { k: "avatar", label: "Foto de perfil", type: "photo" },
         { k: "full_name", label: "Nombre completo", type: "text", max: 80, ph: "Como quieres que te conozcan" },
         { k: "age", label: "Edad", type: "number", ph: "Ej. 21" },
         { k: "occupation", label: "A qué te dedicas", type: "text", max: 80, ph: "Estudiante, diseñadora, ..." },
@@ -35,23 +36,33 @@
         if (!mount) { return; }
         const fr = friendsList();
         mount.innerHTML = `
+            <div class="pd-check" id="pdCheck" role="region" aria-label="Revisión de privacidad" aria-live="polite"></div>
             <div class="pd-note" role="note"><b>Tú decides.</b> Cada dato empieza en <b>🔒 Solo yo</b>. Elige quién puede verlo: nadie, amigos específicos, todos tus amigos o todo CORO. Tu correo nunca se muestra. Puedes cambiar o borrar todo cuando quieras.</div>
             <form id="pdForm" class="pd-form" novalidate>
             ${FIELDS.map((f) => `
                 <div class="pd-field" data-k="${f.k}">
                     <label class="pd-label" for="pd_${f.k}">${f.label}</label>
-                    ${f.type === "area" ? `<textarea id="pd_${f.k}" maxlength="${f.max}" rows="3" placeholder="${esc(f.ph || "")}">${esc(data[f.k] || "")}</textarea>`
+                    ${f.type === "photo" ? `<div class="pd-photo"><div class="pd-photo-prev" id="pdPhotoPrev" role="img" aria-label="Tu foto de perfil"></div><div class="pd-photo-btns"><button type="button" id="pdPhotoPick">📷 Elegir foto</button><button type="button" id="pdPhotoDel">Quitar foto</button><input type="file" id="pdPhotoFile" accept="image/*" hidden></div></div><small class="pd-hint">Se recorta cuadrada y se reduce en tu dispositivo; se borran los datos ocultos de la cámara (ubicación y fecha).</small>`
+                    : f.type === "area" ? `<textarea id="pd_${f.k}" maxlength="${f.max}" rows="3" placeholder="${esc(f.ph || "")}">${esc(data[f.k] || "")}</textarea>`
                     : f.type === "tags" ? `<div class="pd-tags" id="pd_tags"></div><div class="pd-tagadd"><input id="pd_${f.k}" type="text" maxlength="24" placeholder="Escribe un gusto y pulsa Enter (máx. 15)"><button type="button" id="pdAddTag">Agregar</button></div>`
                     : `<input id="pd_${f.k}" type="${f.type === "number" ? "number" : "text"}" ${f.type === "number" ? 'min="13" max="120" inputmode="numeric"' : `maxlength="${f.max}"`} placeholder="${esc(f.ph || "")}" value="${esc(data[f.k] == null ? "" : data[f.k])}">`}
                     <div class="pd-vis"><label for="vis_${f.k}">¿Quién lo ve?</label>
                         <select id="vis_${f.k}" data-vis="${f.k}">${LEVELS.map((l) => `<option value="${l[0]}" ${((data.vis[f.k] || "me") === l[0]) ? "selected" : ""}>${l[1]}</option>`).join("")}</select></div>
                     <div class="pd-some" data-some="${f.k}" hidden></div>
                 </div>`).join("")}
+                <p id="pdWarn" class="pd-warn" role="alert" hidden></p>
                 <div class="pd-actions"><button type="submit" class="btn-primary">Guardar perfil</button><button type="button" id="pdPreview" class="btn-ghost">👁 Ver cómo me ve un amigo</button></div>
                 <p id="pdMsg" class="pd-msg" role="status" aria-live="polite"></p>
-            </form>`;
+            </form>
+            <div class="pd-extras" id="pdExtras"></div>`;
         FIELDS.forEach((f) => someBox(f.k, fr));
-        drawTags();
+        drawTags(); drawPhoto(); extras(); checkup(); warnings();
+        mount.querySelectorAll("input,select,textarea").forEach((x) => x.addEventListener("input", () => { checkup(); warnings(); }));
+        mount.querySelectorAll("select").forEach((x) => x.addEventListener("change", checkup));
+        const pf = document.getElementById("pdPhotoFile");
+        document.getElementById("pdPhotoPick").addEventListener("click", () => pf.click());
+        pf.addEventListener("change", async () => { try { const d = await C.avatar.fromFile(pf.files[0]); C.avatar.setMine(d); drawPhoto(); msg("Foto lista. Elige quién la ve y pulsa Guardar perfil."); } catch (e) { msg(e.message); } pf.value = ""; });
+        document.getElementById("pdPhotoDel").addEventListener("click", () => { C.avatar.setMine(""); drawPhoto(); msg("Foto quitada. Pulsa Guardar perfil para borrarla también del servidor."); });
         mount.querySelectorAll("[data-vis]").forEach((s) => s.addEventListener("change", () => { data.vis[s.dataset.vis] = s.value; someBox(s.dataset.vis, fr); }));
         const ti = document.getElementById("pd_interests");
         const addTag = () => { const v = ti.value.trim().replace(/^#/, "").slice(0, 24); if (!v) { return; } if (data.interests.length >= 15) { msg("Máximo 15 etiquetas."); return; } if (!data.interests.some((x) => x.toLowerCase() === v.toLowerCase())) { data.interests.push(v); } ti.value = ""; drawTags(); };
@@ -59,6 +70,44 @@
         document.getElementById("pdAddTag").addEventListener("click", addTag);
         document.getElementById("pdForm").addEventListener("submit", (e) => { e.preventDefault(); save(); });
         document.getElementById("pdPreview").addEventListener("click", preview);
+    }
+    function drawPhoto() { const p = document.getElementById("pdPhotoPrev"); if (!p) { return; } const u = C.avatar ? C.avatar.mine() : ""; p.style.backgroundImage = u ? "url(" + u + ")" : ""; p.textContent = u ? "" : "🙂"; }
+
+    /* Revisión de privacidad: resumen en vivo de qué se comparte y con quién */
+    function checkup() {
+        const box = document.getElementById("pdCheck"); if (!box) { return; }
+        const row = collect(), cnt = { me: 0, some: 0, friends: 0, all: 0 }, pub = [];
+        FIELDS.forEach((f) => { const has = f.type === "tags" ? row.interests.length : (row[f.k] != null && row[f.k] !== ""); if (!has) { return; } cnt[row.vis[f.k]]++; if (row.vis[f.k] === "all") { pub.push(f.label); } });
+        const total = cnt.me + cnt.some + cnt.friends + cnt.all;
+        box.innerHTML = total ? `<b>🛡 Revisión de privacidad</b><ul><li>🔒 Solo tú: <b>${cnt.me}</b></li><li>👥 Amigos específicos: <b>${cnt.some}</b></li><li>🤝 Tus amigos: <b>${cnt.friends}</b></li><li>🌎 Todo CORO: <b>${cnt.all}</b></li></ul>${pub.length ? `<p class="pd-warn">⚠️ Cualquier persona en CORO puede ver: <b>${pub.map(esc).join(", ")}</b>. Si no quieres, cámbialo a «Tus amigos» o «Solo yo».</p>` : '<p class="pd-ok">✅ Nada de tu perfil es visible para toda la comunidad.</p>'}` : "<b>🛡 Revisión de privacidad</b><p>Cuando llenes datos aquí verás un resumen de quién los puede ver.</p>";
+    }
+    /* Avisos si escribes datos muy sensibles en texto libre */
+    function warnings() {
+        const box = document.getElementById("pdWarn"); if (!box) { return; }
+        const txt = ["full_name", "occupation", "city", "about"].map((k) => (document.getElementById("pd_" + k) || {}).value || "").join(" \n ");
+        const w = [];
+        if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(txt)) { w.push("un correo electrónico"); }
+        if (/(\+?\d[\s().-]?){8,}/.test(txt)) { w.push("un número de teléfono"); }
+        if (/\b(calle|av\.?|avenida|colonia|col\.|c\.p\.|cp\s?\d{5}|número|no\.)\s/i.test(txt)) { w.push("una dirección"); }
+        box.hidden = !w.length; box.textContent = w.length ? "⚠️ Parece que escribiste " + w.join(", ") + ". Piénsalo bien: no pongas datos con los que alguien te pueda localizar o contactar fuera de CORO." : "";
+    }
+    /* Extras de seguridad: cierre por inactividad y borrar datos extra */
+    function extras() {
+        const box = document.getElementById("pdExtras"); if (!box) { return; }
+        const m = C.avatar ? C.avatar.idleMinutes() : 0;
+        box.innerHTML = `<h3>🔐 Seguridad de tu cuenta</h3>
+            <label class="pd-label" for="pdIdle">Cerrar mi sesión si no uso CORO durante…</label>
+            <select id="pdIdle">${[[0, "Nunca (solo si yo salgo)"], [5, "5 minutos"], [15, "15 minutos"], [30, "30 minutos"], [60, "1 hora"]].map((o) => `<option value="${o[0]}" ${o[0] === m ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
+            <p class="pd-hint">Recomendado si usas una computadora compartida (escuela, café internet).</p>
+            <button type="button" id="pdWipe" class="btn-ghost">🗑 Borrar mis datos extra y mi foto</button>`;
+        document.getElementById("pdIdle").addEventListener("change", (e) => { C.avatar && C.avatar.setIdle(+e.target.value); C.toast && C.toast("Listo", +e.target.value ? "Se cerrará tu sesión tras " + e.target.value + " min sin actividad." : "Sin cierre automático."); });
+        document.getElementById("pdWipe").addEventListener("click", () => C.confirm("¿Borrar tu nombre completo, edad, ocupación, ciudad, gustos y foto? Tu cuenta no se borra.", { ok: "Borrar" }).then(async (yes) => {
+            if (!yes) { return; }
+            try { if (online() && be.profileDetails.remove) { await be.profileDetails.remove(); } } catch (e) { /* ok */ }
+            try { localStorage.removeItem(LKEY); } catch (e) { /* ok */ }
+            C.avatar && C.avatar.setMine("");
+            data = { vis: {}, allow: {}, interests: [] }; render(); C.toast && C.toast("Datos borrados", "Tu perfil extra quedó vacío.");
+        }));
     }
     function msg(t) { const m = document.getElementById("pdMsg"); if (m) { m.textContent = t; } }
     function drawTags() {
@@ -80,6 +129,7 @@
             row.vis[f.k] = data.vis[f.k] || "me";
             if (row.vis[f.k] === "some") { row.allow[f.k] = data.allow[f.k] || []; }
             if (f.type === "tags") { return; }
+            if (f.type === "photo") { row.avatar = (C.avatar && C.avatar.mine()) || null; return; }
             const v = document.getElementById("pd_" + f.k).value.trim();
             row[f.k] = f.type === "number" ? (v ? Math.max(13, Math.min(120, parseInt(v, 10) || 0)) || null : null) : (v || null);
         });
@@ -97,7 +147,7 @@
     function preview() {
         const row = collect(), parts = [];
         FIELDS.forEach((f) => {
-            const l = row.vis[f.k], v = f.type === "tags" ? row.interests.map((t) => "#" + t).join(" ") : row[f.k];
+            const l = row.vis[f.k], v = f.type === "tags" ? row.interests.map((t) => "#" + t).join(" ") : f.type === "photo" ? (row.avatar ? "(tu foto)" : "") : row[f.k];
             if (v == null || v === "" ) { return; }
             const shown = l === "all" || l === "friends" || (l === "some" && (row.allow[f.k] || []).length);
             parts.push(`<li class="${shown ? "on" : "off"}"><b>${f.label}:</b> ${shown ? esc(v) : "<i>oculto</i>"} <small>(${LVL_TXT[l]})</small></li>`);
@@ -110,12 +160,16 @@
         let d = null;
         try { if (online()) { d = await be.profileDetails.view(u.id); } } catch (e) { d = null; }
         d = d || {};
-        const rows = FIELDS.filter((f) => d[f.k] != null && d[f.k] !== "" && !(Array.isArray(d[f.k]) && !d[f.k].length))
+        const rows = FIELDS.filter((f) => f.type !== "photo" && d[f.k] != null && d[f.k] !== "" && !(Array.isArray(d[f.k]) && !d[f.k].length))
             .map((f) => `<li><b>${f.label}:</b> ${f.type === "tags" ? d[f.k].map((t) => "#" + esc(t)).join(" ") : esc(d[f.k])}</li>`).join("");
-        const html = `<p><b>${esc(u.name)}</b> <small>@${esc(u.handle || "")}</small></p>${rows ? `<ul class="pd-prev">${rows}</ul>` : '<p class="pd-hint">Esta persona no comparte más datos contigo por ahora.</p>'}`;
+        const html = `${d.avatar ? `<div class="pd-photo-big" style="background-image:url(${d.avatar})" role="img" aria-label="Foto de ${esc(u.name)}"></div>` : ""}<p><b>${esc(u.name)}</b> <small>@${esc(u.handle || "")}</small></p>${rows ? `<ul class="pd-prev">${rows}</ul>` : '<p class="pd-hint">Esta persona no comparte más datos contigo por ahora.</p>'}`;
         C.sheet && C.sheet({ title: "Perfil", cancel: "Cerrar", build: (c) => { const d = document.createElement("div"); d.innerHTML = html; c.appendChild(d); } });
     }
     C.profileView = viewOf;
 
-    if (mount) { load().then(render); }
+    if (mount) {
+        load().then(render);
+        const q = new URLSearchParams(location.search).get("s");
+        if (q) { setTimeout(() => { const t = document.querySelector('.settings-tab[data-section="' + q.replace(/[^a-z]/g, "") + '"]'); if (t) { t.click(); } }, 400); }
+    }
 })(window);
