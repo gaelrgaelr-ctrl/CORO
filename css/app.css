@@ -242,3 +242,18 @@ body.is-app { overscroll-behavior-y: contain; }
 html[data-theme="dark"] .pz-card,
 html[data-theme="dark"] .pz-cvwrap,
 html[data-theme="dark"] .pz-sw { filter: invert(1) hue-rotate(180deg); }
+
+/* Mi perfil y privacidad */
+.pd-note{background:#eaf1ff;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.5;color:#0A1A33}
+.pd-form{display:grid;gap:14px;max-width:640px}
+.pd-field{border:1px solid #d5ddea;border-radius:16px;padding:14px;background:#fff}
+.pd-label{display:block;font-weight:800;margin-bottom:6px;color:#0A1A33}
+.pd-field input[type=text],.pd-field input[type=number],.pd-field textarea,.pd-field select{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:2px solid #c9d3e3;border-radius:12px;font:inherit;background:#fff;color:#0A1A33}
+.pd-vis{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}.pd-vis label{font-size:14px;font-weight:700}.pd-vis select{width:auto;flex:1;min-width:200px}
+.pd-some{margin-top:8px;display:grid;gap:6px}.pd-chk{display:flex;gap:8px;align-items:center;min-height:44px}.pd-chk input{width:22px;height:22px}
+.pd-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pd-tag{background:#eaf1ff;border-radius:999px;padding:6px 6px 6px 12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.pd-tag button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:18px}
+.pd-tagadd{display:flex;gap:8px}.pd-tagadd button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #0A1A33;background:#fff;font-weight:800;cursor:pointer}
+.pd-actions{display:flex;gap:10px;flex-wrap:wrap}.pd-actions button{min-height:48px}
+.pd-msg{min-height:1.4em;font-weight:700;color:#14532d}
+.pd-prev{margin:8px 0 8px 18px;padding:0;line-height:1.7}.pd-prev .off{opacity:.6}.pd-hint{font-size:14px;color:#3d4f6b}

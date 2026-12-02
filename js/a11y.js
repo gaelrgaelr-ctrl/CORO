@@ -12,7 +12,7 @@
     "use strict";
 
     const KEY = "coro_a11y";
-    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false, voice: false, cb: "" };
+    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false, voice: false, cb: "", fab: true };
     const SIZES = [100, 115, 130, 150, 175, 200];
     let S = Object.assign({}, DEFAULTS);
 
@@ -54,6 +54,7 @@
         root.toggleAttribute("data-a11y-font", !!S.font);
         root.toggleAttribute("data-a11y-easy", !!S.easy);
         root.toggleAttribute("data-a11y-big", !!S.big);
+        root.toggleAttribute("data-a11y-nofab", S.fab === false);
         if (S.cb) { ensureCbFilters(); root.setAttribute("data-a11y-cb", S.cb); } else { root.removeAttribute("data-a11y-cb"); }
         syncRuler();
     }
@@ -310,6 +311,15 @@
 <section id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle" hidden>
   <header><h2 id="a11yTitle">Accesibilidad</h2><button type="button" class="a11y-x" id="a11yClose" aria-label="Cerrar">×</button></header>
   <div class="a11y-body">
+    <div class="a11y-group" role="group" aria-label="Asistente de ajustes">
+      <p class="a11y-h">Asistente <small>(te va guiando paso a paso)</small></p>
+      <div class="a11y-row wrap">
+        <button type="button" class="a11y-big" id="a11yWizard">✨ Ajustar texto, botones y colores</button>
+        <button type="button" id="a11yColorTest">🎨 Test de colores</button>
+      </div>
+      <label class="a11y-sw"><input type="checkbox" id="a11yFabSw"><span>Mostrar el botón ♿ en la pantalla</span></label>
+      <p class="a11y-hint">Si lo ocultas, siempre puedes cambiar todo en Configuración → Accesibilidad.</p>
+    </div>
     <div class="a11y-group" role="group" aria-label="Tamaño del texto">
       <p class="a11y-h">Tamaño del texto</p>
       <div class="a11y-row">
@@ -380,16 +390,22 @@
             $("a11yPct").textContent = S.size + "%";
             $("a11yContrast").checked = S.contrast; $("a11ySpacing").checked = S.spacing;
             $("a11yLinks").checked = S.links; $("a11yMotion").checked = S.motion;
-            $("a11yCb").value = S.cb || ""; $("a11yVoiceSw").checked = !!S.voice;
+            $("a11yFabSw").checked = S.fab !== false; $("a11yCb").value = S.cb || ""; $("a11yVoiceSw").checked = !!S.voice;
             $("a11yFont").checked = S.font; $("a11yEasy").checked = S.easy; $("a11yRuler").checked = S.ruler; $("a11yBig").checked = S.big;
             $("a11yTouch").checked = S.touch; $("a11yRate").value = S.rate;
             $("a11yMinus").disabled = S.size <= SIZES[0]; $("a11yPlus").disabled = S.size >= SIZES[SIZES.length - 1];
         };
         const change = (patch) => { Object.assign(S, patch); save(); apply(); sync(); };
         const open = () => { panel.hidden = false; fab.setAttribute("aria-expanded", "true"); sync(); $("a11yClose").focus(); };
-        const close = () => { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.focus(); };
+        const close = () => { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); if (!mount) { fab.focus(); } };
 
-        fab.addEventListener("click", open);
+        const mount = document.getElementById("a11ySettingsMount");
+        if (mount) {                                   /* en Configuración el panel vive dentro de la página, no flota */
+            mount.appendChild(panel.querySelector(".a11y-body"));
+            panelSync = sync; sync();
+            fab.addEventListener("click", () => { const t = document.querySelector('.settings-tab[data-section="accesibilidad"]'); if (t) { t.click(); t.scrollIntoView({ block: "center" }); } mount.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        } else { fab.addEventListener("click", open); }
+        panelSync = sync;
         $("a11yClose").addEventListener("click", close);
         panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); } });
         $("a11yPlus").addEventListener("click", () => { const i = SIZES.indexOf(S.size); change({ size: SIZES[Math.min(SIZES.length - 1, (i < 0 ? 0 : i) + 1)] }); });
@@ -399,6 +415,9 @@
         $("a11yLinks").addEventListener("change", (e) => change({ links: e.target.checked }));
         $("a11yMotion").addEventListener("change", (e) => change({ motion: e.target.checked }));
         $("a11yCb").addEventListener("change", (e) => change({ cb: e.target.value }));
+        $("a11yFabSw").addEventListener("change", (e) => change({ fab: e.target.checked }));
+        $("a11yWizard").addEventListener("click", () => { close(); loadSetup().then((m) => m && m.wizard()); });
+        $("a11yColorTest").addEventListener("click", () => { close(); loadSetup().then((m) => m && m.colorTest()); });
         $("a11yVoiceSw").addEventListener("change", (e) => { change({ voice: e.target.checked }); if (e.target.checked) { voiceStart(true); } else { voiceStop(); } });
         if (!SR) { $("a11yVoiceSw").disabled = true; $("a11yVoiceInfo").textContent = "Este navegador no permite el control por voz. Prueba con Chrome o Edge."; }
         $("a11yFont").addEventListener("change", (e) => change({ font: e.target.checked }));
@@ -525,7 +544,8 @@
         voiceBar.querySelector(".v-off").addEventListener("click", () => { change({ voice: false }); voiceStop(); });
         voiceBar.querySelector(".v-act").addEventListener("click", () => voiceStart(true));
     }
-    let change = (patch) => { Object.assign(S, patch); save(); apply(); const c = document.getElementById("a11yVoiceSw"); if (c) { c.checked = !!S.voice; } };
+    let panelSync = null;
+    let change = (patch) => { Object.assign(S, patch); save(); apply(); if (panelSync) { panelSync(); } };
 
     function voiceStart(userGesture) {
         if (!SR) { return; }
@@ -554,6 +574,38 @@
         speak("Control por voz apagado.");
     }
     document.addEventListener("DOMContentLoaded", () => { if (S.voice && SR) { setTimeout(() => voiceStart(false), 600); } });
+
+    /* =========================================================
+       ASISTENTE Y TEST DE COLORES (se descargan solo cuando se necesitan)
+    ========================================================= */
+    let setupP = null;
+    function loadSetup() {
+        if (global.CORO && global.CORO.a11ySetup) { return Promise.resolve(global.CORO.a11ySetup); }
+        if (!setupP) {
+            setupP = new Promise((resolve) => {
+                const sc = document.createElement("script");
+                sc.src = (/\/pages\//.test(location.pathname) ? "../" : "") + "js/a11y-setup.js";
+                sc.onload = () => resolve(global.CORO.a11ySetup || null);
+                sc.onerror = () => { setupP = null; resolve(null); };
+                document.head.appendChild(sc);
+            });
+        }
+        return setupP;
+    }
+    /* primera vez: se ofrece ajustar CORO (después de la bienvenida, sin obligar) */
+    function maybeOfferSetup() {
+        let asked = true; try { asked = !!localStorage.getItem("coro_a11y_asked"); } catch (e) { return; }
+        if (asked || sessionStorage.getItem("coro_logged_in") !== "true" || !/\/pages\/(?!login|registro)/.test(location.pathname)) { return; }
+        let tries = 0;
+        const iv = setInterval(() => {
+            tries++;
+            if (document.querySelector(".coro-sheet.open, .coro-confirm.open, .a11y-wiz")) { if (tries < 30) { return; } }
+            clearInterval(iv);
+            if (tries >= 30 && document.querySelector(".coro-sheet.open")) { return; }
+            loadSetup().then((m) => m && m.offer());
+        }, 1200);
+    }
+    document.addEventListener("DOMContentLoaded", () => setTimeout(maybeOfferSetup, 800));
 
     /* =========================================================
        ARIA AUTOMÁTICO (TalkBack / VoiceOver)
@@ -618,5 +670,5 @@
     }
     if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 
-    global.CORO = Object.assign(global.CORO || {}, { a11y: { speak, stop: stopReading, readAll, settings: () => Object.assign({}, S) } });
+    global.CORO = Object.assign(global.CORO || {}, { a11y: { speak, stop: stopReading, readAll, settings: () => Object.assign({}, S), set: (p) => change(p), ensureCb: ensureCbFilters, reset: () => { stopReading(); Object.assign(S, DEFAULTS); save(); apply(); if (panelSync) { panelSync(); } }, ask: () => loadSetup().then((m) => m && m.wizard()), colorTest: () => loadSetup().then((m) => m && m.colorTest()) } });
 })(window);

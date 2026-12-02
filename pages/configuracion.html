@@ -324,6 +324,44 @@
 
                         <button
                             class="settings-tab"
+                            data-section="miperfil">
+
+                            <span>✎</span>
+
+                            <div>
+                                <strong>
+                                    Mi perfil y privacidad
+                                </strong>
+
+                                <small>
+                                    Datos y quién los ve
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
+                            data-section="accesibilidad">
+
+                            <span>♿</span>
+
+                            <div>
+                                <strong>
+                                    Accesibilidad
+                                </strong>
+
+                                <small>
+                                    Texto, colores y lector
+                                </small>
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="settings-tab"
                             data-section="language">
 
                             <span>◎</span>
@@ -822,7 +860,45 @@
                         </div>
 
 
+                                                <!-- =========================
+                             MI PERFIL Y PRIVACIDAD
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="miperfil">
+
+                            <div class="content-header">
+                                <span class="section-label">PERFIL</span>
+                                <h2>Mi perfil y privacidad</h2>
+                                <p>Agrega datos sobre ti y decide, dato por dato, quién puede verlos. Todo empieza como privado.</p>
+                            </div>
+
+                            <div id="profileDetailsMount"></div>
+
+                        </div>
+
+
                         <!-- =========================
+                             ACCESIBILIDAD
+                        ========================== -->
+
+                        <div
+                            class="settings-content"
+                            id="accesibilidad">
+
+                            <div class="content-header">
+                                <span class="section-label">ACCESIBILIDAD</span>
+                                <h2>Que CORO se adapte a ti</h2>
+                                <p>Tamaño del texto y de los botones, colores para daltonismo, lector en voz alta, control por voz y más. Los cambios se guardan en este dispositivo.</p>
+                            </div>
+
+                            <div id="a11ySettingsMount" class="a11y-settings"></div>
+
+                        </div>
+
+
+<!-- =========================
                              IDIOMA
                         ========================== -->
 
@@ -1049,6 +1125,7 @@
     <script src="../js/configuracion.js"></script>
     <script src="../js/privacy-tools.js"></script>
 
+    <script src="../js/profile-details.js"></script>
 </body>
 
 </html>

@@ -58,6 +58,7 @@
         String(u.tags || "").split(" ").filter(Boolean).slice(0, 3).forEach((t) => tags.appendChild(el("span", "person-tag", "#" + t)));
 
         const actions = el("div", "person-actions");
+        actions.appendChild(button("Ver perfil", "btn-ghost sm", () => { if (CORO.profileView) { CORO.profileView(u); } }));
 
         if (st === "friend") {
             actions.append(

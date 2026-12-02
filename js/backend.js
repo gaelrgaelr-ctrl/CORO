@@ -514,6 +514,13 @@
         equipmentStats: async () => { const r = await client.rpc("equipment_stats"); return unwrap(r); }
     };
 
+    /* ---------- datos extra del perfil y quién los ve (profile_details + RPC get_profile_details) ---------- */
+    const profileDetails = {
+        get: async () => { const uid = await userId(); if (!uid) { return null; } return unwrap(await client.from("profile_details").select("*").eq("user_id", uid).maybeSingle()); },
+        save: async (row) => { const uid = await userId(); if (!uid) { throw new Error("Sin sesión"); } row.user_id = uid; row.updated_at = new Date().toISOString(); return unwrap(await client.from("profile_details").upsert(row).select().single()); },
+        view: async (target) => unwrap(await client.rpc("get_profile_details", { target }))
+    };
+
     /* ---------- mis datos: descargar y eliminar cuenta ---------- */
     async function exportMine() {
         const uid = await userId();
@@ -525,6 +532,7 @@
         out.publicaciones = await safe(client.from("posts").select("*").eq("author", uid).limit(2000));
         out.pensamientos = await safe(client.from("thoughts").select("*").eq("author", uid).limit(2000));
         out.ideas = await safe(client.from("ideas").select("*").eq("user_id", uid));
+        out.perfil_detalles = (await safe(client.from("profile_details").select("*").eq("user_id", uid)))[0] || null;
         out.pizarron = await safe(client.from("board_items").select("*").eq("user_id", uid));
         out.solicitudes_equipos = await safe(client.from("equipment_requests").select("*").eq("user_id", uid));
         return out;
@@ -562,7 +570,7 @@
             signUp, signIn, signOut, userId, getProfile, pullProfile, updateProfile,
             listProfiles, listRequests, sendRequest, acceptRequest, deleteRelation,
             recentMessages, history, sendMessage, markRead, subscribe,
-            social, syncCommunities, aiTranslate, aiChat, community, exportMine, deleteAccount
+            social, syncCommunities, aiTranslate, aiChat, community, profileDetails, exportMine, deleteAccount
         }
     });
 
