@@ -161,3 +161,22 @@ body.is-app { overscroll-behavior-y: contain; }
 /* privacidad en configuración */
 .priv-actions { display: grid; gap: 10px; }
 .priv-actions .btn { text-align: left; min-height: 48px; }
+
+/* ---------- Menú lateral que se adapta a cualquier pantalla ---------- */
+.sidebar { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; -webkit-overflow-scrolling: touch; }
+.sidebar > * { flex-shrink: 0; }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); border-radius: 6px; }
+.sidebar-bottom { padding-bottom: 8px; }
+@media (max-height: 1000px) {
+    .sidebar { padding-top: 14px; padding-bottom: 10px; }
+    .sidebar .nav-item { height: 40px; }
+    .sidebar .navigation { gap: 2px; }
+}
+@media (max-height: 700px) {
+    .sidebar .nav-item { height: 36px; font-size: 12.5px; }
+    .sidebar .install-btn { padding: 8px 12px; }
+}
+@media (max-width: 850px) {
+    .sidebar { width: min(300px, 86vw); padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}

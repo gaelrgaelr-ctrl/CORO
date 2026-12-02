@@ -1,7 +1,7 @@
 /* CORO — service worker: permite instalar la app y usarla sin conexión (lo ya visitado).
    Estrategia: con internet siempre baja lo más nuevo; sin internet usa la copia guardada.
    Nunca guarda datos de la cuenta ni respuestas del servidor (Supabase, traducciones, chat). */
-const VERSION = "coro-v1";
+const VERSION = "coro-v2";
 const CORE = [
   "/offline.html", "/index.html", "/css/base.css", "/css/wise.css", "/css/fx.css", "/css/a11y.css", "/css/app.css",
   "/js/i18n.js", "/js/shared.js", "/js/a11y.js", "/js/app-shell.js",
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") { return; }
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
-  if (!same && !CDN.test(req.url)) { return; }              // Supabase, noticias, traducción: directo a internet
+  if (!same) { return; }                                     // todo lo de afuera (Supabase, librerías, noticias, fuentes): directo a internet
 
   if (!same) {                                               // librerías y fuentes: primero la copia guardada
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
