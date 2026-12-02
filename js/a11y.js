@@ -12,7 +12,7 @@
     "use strict";
 
     const KEY = "coro_a11y";
-    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false };
+    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false, voice: false, cb: "" };
     const SIZES = [100, 115, 130, 150, 175, 200];
     let S = Object.assign({}, DEFAULTS);
 
@@ -54,8 +54,32 @@
         root.toggleAttribute("data-a11y-font", !!S.font);
         root.toggleAttribute("data-a11y-easy", !!S.easy);
         root.toggleAttribute("data-a11y-big", !!S.big);
+        if (S.cb) { ensureCbFilters(); root.setAttribute("data-a11y-cb", S.cb); } else { root.removeAttribute("data-a11y-cb"); }
         syncRuler();
     }
+    /* ayuda para daltonismo: filtros de color (matrices que mueven la diferencia que no se distingue a otros canales) */
+    const CB_MATRIX = {
+        prot: "1 0 0 0 0  0.4789 0.4769 0.0442 0 0  0.5973 -0.6887 1.0914 0 0  0 0 0 1 0",
+        deut: "1 0 0 0 0  0.1628 0.7250 0.1122 0 0  0.4547 -0.6454 1.1907 0 0  0 0 0 1 0",
+        trit: "0.7412 -0.4072 0.6660 0 0  0.0751 0.5852 0.3397 0 0  0 0 1 0 0  0 0 0 1 0"
+    };
+    function ensureCbFilters() {
+        if (document.getElementById("a11yCbSvg")) { return; }
+        const NS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("id", "a11yCbSvg"); svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+        svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+        svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+        Object.keys(CB_MATRIX).forEach((k) => {
+            const f = document.createElementNS(NS, "filter");
+            f.setAttribute("id", "a11yCb-" + k); f.setAttribute("color-interpolation-filters", "sRGB");
+            const m = document.createElementNS(NS, "feColorMatrix");
+            m.setAttribute("type", "matrix"); m.setAttribute("values", CB_MATRIX[k]);
+            f.appendChild(m); svg.appendChild(f);
+        });
+        (document.body || document.documentElement).appendChild(svg);
+    }
+
     /* regla de lectura: una franja que sigue al dedo o al mouse y oscurece el resto */
     let ruler = null, rulerY = -200;
     function moveRuler(y) { rulerY = y; if (ruler) { ruler.style.transform = "translateY(" + Math.round(y - 28) + "px)"; } }
@@ -317,6 +341,22 @@
       <label class="a11y-sw"><input type="checkbox" id="a11yEasy"><span>Lectura sencilla: menos adornos y una sola columna</span></label>
       <label class="a11y-sw"><input type="checkbox" id="a11yRuler"><span>Regla de lectura: una franja sigue tu dedo o mouse</span></label>
     </div>
+    <div class="a11y-group" role="group" aria-label="Colores">
+      <p class="a11y-h">Ayuda para daltonismo <small>(rojo, verde o azul difíciles de distinguir)</small></p>
+      <label class="a11y-rate"><span>Corrección de color</span>
+        <select id="a11yCb" class="a11y-select" aria-label="Corrección de color para daltonismo">
+          <option value="">Ninguna</option>
+          <option value="prot">Protanopia (cuesta ver el rojo)</option>
+          <option value="deut">Deuteranopia (cuesta ver el verde)</option>
+          <option value="trit">Tritanopia (cuesta ver el azul)</option>
+        </select></label>
+      <p class="a11y-hint">Elige la opción con la que se vean más distintos los colores. Es una ayuda, no un diagnóstico.</p>
+    </div>
+    <div class="a11y-group" role="group" aria-label="Control por voz">
+      <p class="a11y-h">Control por voz <small>(para manos con poca movilidad o baja visión)</small></p>
+      <label class="a11y-sw"><input type="checkbox" id="a11yVoiceSw"><span>Controlar CORO hablando</span></label>
+      <p class="a11y-hint" id="a11yVoiceInfo">Di, por ejemplo: «ir a mensajes», «bajar», «toca publicar» o «ayuda». El reconocimiento de voz lo hace el servicio de voz de tu navegador; CORO no guarda tu voz.</p>
+    </div>
     <div class="a11y-group" role="group" aria-label="Manos y movimiento">
       <p class="a11y-h">Manos y movimiento <small>(temblor, poca precisión)</small></p>
       <label class="a11y-sw"><input type="checkbox" id="a11yBig"><span>Botones extra grandes y más separados</span></label>
@@ -340,6 +380,7 @@
             $("a11yPct").textContent = S.size + "%";
             $("a11yContrast").checked = S.contrast; $("a11ySpacing").checked = S.spacing;
             $("a11yLinks").checked = S.links; $("a11yMotion").checked = S.motion;
+            $("a11yCb").value = S.cb || ""; $("a11yVoiceSw").checked = !!S.voice;
             $("a11yFont").checked = S.font; $("a11yEasy").checked = S.easy; $("a11yRuler").checked = S.ruler; $("a11yBig").checked = S.big;
             $("a11yTouch").checked = S.touch; $("a11yRate").value = S.rate;
             $("a11yMinus").disabled = S.size <= SIZES[0]; $("a11yPlus").disabled = S.size >= SIZES[SIZES.length - 1];
@@ -357,6 +398,9 @@
         $("a11ySpacing").addEventListener("change", (e) => change({ spacing: e.target.checked }));
         $("a11yLinks").addEventListener("change", (e) => change({ links: e.target.checked }));
         $("a11yMotion").addEventListener("change", (e) => change({ motion: e.target.checked }));
+        $("a11yCb").addEventListener("change", (e) => change({ cb: e.target.value }));
+        $("a11yVoiceSw").addEventListener("change", (e) => { change({ voice: e.target.checked }); if (e.target.checked) { voiceStart(true); } else { voiceStop(); } });
+        if (!SR) { $("a11yVoiceSw").disabled = true; $("a11yVoiceInfo").textContent = "Este navegador no permite el control por voz. Prueba con Chrome o Edge."; }
         $("a11yFont").addEventListener("change", (e) => change({ font: e.target.checked }));
         $("a11yEasy").addEventListener("change", (e) => change({ easy: e.target.checked }));
         $("a11yRuler").addEventListener("change", (e) => change({ ruler: e.target.checked }));
@@ -383,6 +427,133 @@
         const b = document.getElementById("rbAgain"); if (!b) { return; }
         b.querySelector("span").textContent = reading ? "Leyendo…" : "Repetir";
     }
+
+
+    /* =========================================================
+       CONTROL POR VOZ
+    ========================================================= */
+    const SR = global.SpeechRecognition || global.webkitSpeechRecognition;
+    let rec = null, voiceOn = false, voiceBar = null, errCount = 0, lastHeard = "";
+    const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim();
+    const PAGES = [
+        [/\b(inicio|principal|feed)\b/, "feed.html", "Inicio"], [/\bexplor/, "explorar.html", "Explorar"], [/\baprendemos\b/, "aprendemos.html", "Aprendemos"],
+        [/\bnoticias?\b/, "noticias.html", "Noticias"], [/\bpensamientos?\b/, "pensamientos.html", "Pensamientos"], [/\bcomunidades\b/, "comunidades.html", "Comunidades"],
+        [/\bamig/, "amigos.html", "Amigos"], [/\bmensajes?\b/, "mensajes.html", "Mensajes"], [/\bguardados?\b/, "guardados.html", "Guardados"], [/\bperfil\b/, "perfil.html", "Perfil"],
+        [/\bapoyo\b|\bcora\b|\bayuda emocional\b/, "apoyo.html", "Apoyo emocional"], [/\b(lluvia de ideas|pizarron|ideas)\b/, "ideas.html", "Lluvia de ideas"],
+        [/\bconecta\b/, "conecta.html", "CORO Conecta"], [/\b(etica|filosofia)\b/, "filosofia.html", "Ética y filosofía"], [/\bprivacidad\b/, "privacidad.html", "Privacidad"],
+        [/\b(configuracion|ajustes)\b/, "configuracion.html", "Configuración"], [/\b(tutorial|tutoriales|como usar)\b/, "tutorial.html", "Tutoriales"]
+    ];
+    const inPages = () => /\/pages\//.test(location.pathname);
+    const DANGER = /elimin|borrar|cerrar sesion|salir|delete|vaciar|quitar cuenta/;
+
+    function say(msg, heard) {
+        if (!voiceBar) { return; }
+        voiceBar.querySelector(".v-msg").textContent = msg;
+        if (heard !== undefined) { voiceBar.querySelector(".v-heard").textContent = heard ? "Escuché: «" + heard + "»" : ""; }
+    }
+
+    function clickables() {
+        return [...document.querySelectorAll("a[href],button,[role=button],[role=tab],summary,label.a11y-sw,input[type=checkbox],input[type=radio]")].filter((e) => visible(e) && !e.closest("#a11yVoice") && !e.disabled);
+    }
+    function clickByName(q) {
+        const want = norm(q); if (!want) { return false; }
+        let best = null, bestScore = 0;
+        clickables().forEach((e) => {
+            const n = norm(nameOf(e)); if (!n) { return; }
+            let sc = 0;
+            if (n === want) { sc = 100; } else if (n.includes(want)) { sc = 60 - Math.min(40, n.length - want.length); } else if (want.includes(n) && n.length > 3) { sc = 30; }
+            if (sc > bestScore) { bestScore = sc; best = e; }
+        });
+        if (!best) { return false; }
+        if (DANGER.test(norm(nameOf(best)))) { say("Por seguridad, eso hazlo tocando el botón tú mismo.", ""); speak("Por seguridad, eso hazlo tocando el botón tú mismo."); return true; }
+        mark(best); try { best.scrollIntoView({ block: "center" }); } catch (e) { /* ok */ } best.click();
+        say("Listo: " + (nameOf(best) || q).slice(0, 40));
+        return true;
+    }
+
+    function handleVoice(raw) {
+        const t = norm(raw); if (!t) { return; }
+        lastHeard = raw; say("Procesando…", raw);
+        const done = (m, spk) => { say(m, raw); if (spk) { speak(spk); } };
+        let m;
+        if (/^(ayuda|que puedo decir|comandos)$/.test(t)) { return done("Di: ir a mensajes · bajar · subir · atrás · toca (nombre del botón) · escribe (texto) · leer página · letra más grande · apagar voz", "Puedes decir: ir a mensajes, bajar, subir, atrás, toca y el nombre de un botón, escribe y un texto, leer página, letra más grande, o apagar voz."); }
+        if (/^(apagar voz|desactivar voz|apaga el microfono|deja de escuchar)$/.test(t)) { change({ voice: false }); voiceStop(); return; }
+        if (/^(baja|bajar|abajo|mas abajo|desplaza abajo)$/.test(t)) { scrollBy({ top: innerHeight * 0.8, behavior: S.motion ? "auto" : "smooth" }); return done("Bajando"); }
+        if (/^(sube|subir|arriba|mas arriba|desplaza arriba)$/.test(t)) { scrollBy({ top: -innerHeight * 0.8, behavior: S.motion ? "auto" : "smooth" }); return done("Subiendo"); }
+        if (/^(hasta arriba|inicio de la pagina|principio)$/.test(t)) { scrollTo({ top: 0 }); return done("Al principio"); }
+        if (/^(hasta abajo|final de la pagina)$/.test(t)) { scrollTo({ top: document.body.scrollHeight }); return done("Al final"); }
+        if (/^(atras|regresa|regresar|volver|ve atras)$/.test(t)) { done("Regresando"); history.back(); return; }
+        if (/^(recarga|recargar|actualiza|actualizar)( la pagina)?$/.test(t)) { done("Recargando"); location.reload(); return; }
+        if (/^(lee|leer|lee la pagina|leer pagina|leer esta pagina|leer la pagina)$/.test(t)) { done("Leyendo la página"); readAll(false); return; }
+        if (/^(para|parar|silencio|detente|calla|callate|deja de leer)$/.test(t)) { stopReading(); return done("Detenido"); }
+        if (/(letra|texto) (mas grande|grande)|aumenta(r)? (la )?(letra|texto)|agranda/.test(t)) { change({ size: SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(S.size)) + 1)] }); return done("Letra más grande: " + S.size + "%"); }
+        if (/(letra|texto) (mas pequena|mas chica|pequena|chica)|reduce(r)? (la )?(letra|texto)|achica/.test(t)) { change({ size: SIZES[Math.max(0, SIZES.indexOf(S.size) - 1)] }); return done("Letra más pequeña: " + S.size + "%"); }
+        if (/^(activa |quita |pon )?(alto )?contraste( alto)?$/.test(t)) { change({ contrast: !/^quita/.test(t) }); return done(S.contrast ? "Alto contraste activado" : "Alto contraste desactivado"); }
+        if (/^(abre |abrir )?accesibilidad$/.test(t)) { const f = document.getElementById("a11yFab"); if (f) { f.click(); } return done("Panel de accesibilidad"); }
+        if (/^(cierra|cerrar|cancelar|cancela)( ventana| panel)?$/.test(t)) {
+            const x = document.getElementById("a11yClose"); const p = document.getElementById("a11yPanel");
+            if (p && !p.hidden && x) { x.click(); } else { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }
+            return done("Cerrado");
+        }
+        if ((m = t.match(/^(?:escribe|escribir|dicta|dictar) (.+)$/))) {
+            const a = document.activeElement;
+            if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/checkbox|radio|button|submit/.test(a.type || "")) {
+                const txt = raw.replace(/^\s*(escribe|escribir|dicta|dictar)\s+/i, "");
+                a.value = (a.value ? a.value + " " : "") + txt; a.dispatchEvent(new Event("input", { bubbles: true }));
+                return done("Escrito");
+            }
+            return done("Primero toca el cuadro donde quieres escribir.", "Primero toca el cuadro donde quieres escribir.");
+        }
+        if ((m = t.match(/^(?:toca|tocar|toque|pulsa|pulsar|presiona|presionar|haz clic en|clic en|abre|abrir|selecciona|elige) (.+)$/))) {
+            const target = m[1].replace(/^(el |la |los |las |en |boton |enlace )+/, "");
+            const pg = PAGES.find((x) => x[0].test(norm(target)));
+            if (clickByName(target)) { return; }
+            if (pg) { done("Abriendo " + pg[2]); location.href = (inPages() ? "" : "pages/") + pg[1]; return; }
+            return done("No encontré «" + target + "» en esta pantalla.", "No encontré ese botón en esta pantalla.");
+        }
+        const nav = t.replace(/^(ir a|ve a|vamos a|llevame a|llevame|abre|quiero ir a|ir al|ve al) /, "");
+        const pg = PAGES.find((x) => x[0].test(nav));
+        if (pg && (nav !== t || nav.split(" ").length <= 3)) { done("Yendo a " + pg[2], "Abriendo " + pg[2]); setTimeout(() => { location.href = (inPages() ? "" : "pages/") + pg[1]; }, 700); return; }
+        if (clickByName(t)) { return; }
+        done("No entendí. Di «ayuda» para ver qué puedes decir.");
+    }
+
+    function ensureVoiceBar() {
+        if (voiceBar) { return; }
+        voiceBar = el('<div id="a11yVoice" role="status" aria-live="polite"><span class="v-dot" aria-hidden="true">🎙</span><span class="v-text"><b class="v-msg">Escuchando… di «ayuda»</b><small class="v-heard"></small></span><button type="button" class="v-act" hidden>Activar micrófono</button><button type="button" class="v-off" aria-label="Apagar control por voz">Apagar</button></div>');
+        document.body.appendChild(voiceBar);
+        voiceBar.querySelector(".v-off").addEventListener("click", () => { change({ voice: false }); voiceStop(); });
+        voiceBar.querySelector(".v-act").addEventListener("click", () => voiceStart(true));
+    }
+    let change = (patch) => { Object.assign(S, patch); save(); apply(); const c = document.getElementById("a11yVoiceSw"); if (c) { c.checked = !!S.voice; } };
+
+    function voiceStart(userGesture) {
+        if (!SR) { return; }
+        ensureVoiceBar(); voiceOn = true; voiceBar.hidden = false;
+        voiceBar.querySelector(".v-act").hidden = true;
+        if (!rec) {
+            rec = new SR(); rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 1;
+            rec.onresult = (e) => { errCount = 0; const r = e.results[e.results.length - 1]; if (r && r.isFinal) { handleVoice(r[0].transcript); } };
+            rec.onerror = (e) => {
+                if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+                    voiceOn = false; say("Falta permiso para usar el micrófono.", ""); voiceBar.querySelector(".v-act").hidden = false;
+                } else if (e.error === "network") {
+                    voiceOn = false; change({ voice: false });
+                    say("Tu navegador no permite el reconocimiento de voz (Brave lo bloquea). Prueba con Chrome o Edge.", "");
+                } else if (e.error !== "no-speech" && e.error !== "aborted") { errCount++; }
+            };
+            rec.onend = () => { if (voiceOn && S.voice && errCount < 5) { setTimeout(() => { try { rec.start(); } catch (e) { /* ya escuchando */ } }, 350); } };
+        }
+        rec.lang = LOCALE[(document.documentElement.lang || "es").slice(0, 2)] || "es-MX";
+        try { rec.start(); say("Escuchando… di «ayuda»", ""); if (userGesture) { speak("Control por voz activado. Di ayuda para saber qué puedes decir."); } } catch (e) { /* ya estaba escuchando */ }
+    }
+    function voiceStop() {
+        voiceOn = false;
+        try { rec && rec.stop(); } catch (e) { /* ok */ }
+        if (voiceBar) { voiceBar.hidden = true; }
+        speak("Control por voz apagado.");
+    }
+    document.addEventListener("DOMContentLoaded", () => { if (S.voice && SR) { setTimeout(() => voiceStart(false), 600); } });
 
     /* =========================================================
        ARIA AUTOMÁTICO (TalkBack / VoiceOver)
