@@ -49,6 +49,8 @@
     display: block;
 }
 
+.article-cover[data-cat="Cursos breves"],
+.reader-cover[data-cat="Cursos breves"] { background: linear-gradient(135deg, #0f4c81, #2f9bd6); }
 .article-cover[data-cat="Cultura"],
 .reader-cover[data-cat="Cultura"] { background: linear-gradient(135deg, #8a3b6e, #e0709a); }
 .article-cover[data-cat="Idiomas"],

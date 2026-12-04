@@ -1,7 +1,7 @@
 /* CORO — service worker: permite instalar la app y usarla sin conexión (lo ya visitado).
    Estrategia: con internet siempre baja lo más nuevo; sin internet usa la copia guardada.
    Nunca guarda datos de la cuenta ni respuestas del servidor (Supabase, traducciones, chat). */
-const VERSION = "coro-v2";
+const VERSION = "coro-v3";
 const CORE = [
   "/offline.html", "/index.html", "/css/base.css", "/css/wise.css", "/css/fx.css", "/css/a11y.css", "/css/app.css",
   "/js/i18n.js", "/js/shared.js", "/js/a11y.js", "/js/app-shell.js",

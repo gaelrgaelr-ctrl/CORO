@@ -1,5 +1,5 @@
 /* CORO Lite — service worker: la app abre sin internet. Nunca guarda datos de la cuenta ni respuestas del servidor. */
-const V = "lite-v1";
+const V = "lite-v2";
 const SHELL = ["./", "lite.css", "lite.js", "lecciones.json", "manifest.webmanifest", "icons/icon-192.png", "../js/config.js"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

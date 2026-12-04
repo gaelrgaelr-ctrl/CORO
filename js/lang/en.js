@@ -1201,6 +1201,7 @@ CORO_I18N.add("en",{
 "No hay temas que coincidan con tu búsqueda.": "No topics match your search.",
 "Salud": "Health",
 "Derechos": "Rights",
+"Cursos breves": "Short courses",
 "Nuevo tema": "New topic",
 "Editar tema": "Edit topic",
 "Video": "Video",

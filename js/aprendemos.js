@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const CATEGORIES = [
         "Economía", "Cultura", "Idiomas",
         "Tecnología", "Medio ambiente", "Sociedad",
-        "Historia", "Ciencia", "Salud", "Educación", "Arte", "Derechos"
+        "Historia", "Ciencia", "Salud", "Educación", "Arte", "Derechos",
+        "Cursos breves"
     ];
 
     const CATEGORY_ICON = {
@@ -33,7 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Salud": "🩺",
         "Educación": "🎓",
         "Arte": "🎨",
-        "Derechos": "⚖️"
+        "Derechos": "⚖️",
+        "Cursos breves": "🧑‍💻"
     };
 
     const KINDS = {
@@ -50,6 +52,285 @@ document.addEventListener("DOMContentLoaded", () => {
      *   (línea en blanco) → nuevo párrafo
      */
     const SEED_ARTICLES = [
+        {
+            id: "curso-prog-1",
+            title: "Programación desde cero · 1. Qué es programar",
+            category: "Cursos breves",
+            summary: "Curso breve (3 lecciones). Un programa es una lista de instrucciones; aprende a pensar como una computadora.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Programar es escribir instrucciones para que una computadora haga algo. La computadora no piensa por sí sola: hace exactamente lo que le dices, paso por paso y en orden.
+
+## Algoritmo
+
+Un algoritmo es una receta: una lista ordenada de pasos para lograr algo. Por ejemplo, para preparar un chocolate caliente:
+
+- Calentar la leche.
+- Agregar el chocolate.
+- Mezclar.
+- Servir.
+
+Si cambias el orden o te saltas un paso, el resultado cambia. Con los programas pasa lo mismo.
+
+## Practica
+
+Escribe en tu cuaderno el algoritmo para lavarte las manos, con todos los pasos. Pídele a alguien que lo siga al pie de la letra, sin adivinar nada. Verás por qué en programación hay que ser muy claro.
+
+## Lo que sigue
+
+En la lección 2 verás cómo guardar datos y cómo tomar decisiones.`
+        },
+        {
+            id: "curso-prog-2",
+            title: "Programación desde cero · 2. Variables y decisiones",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 2 de 3). Guarda datos en variables y haz que el programa decida con if.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Una variable es una caja con nombre donde guardas un dato. Los ejemplos de esta lección están en JavaScript, un lenguaje que funciona en cualquier navegador.
+
+## Variables
+
+let nombre = "Ana";
+let edad = 17;
+
+La primera caja se llama nombre y guarda un texto. La segunda se llama edad y guarda un número.
+
+## Decisiones
+
+Con if le dices al programa qué hacer según se cumpla o no una condición:
+
+if (edad >= 18) {
+  mensaje = "Eres mayor de edad";
+} else {
+  mensaje = "Eres menor de edad";
+}
+
+## Practica
+
+Escribe una condición que diga «Hace calor» si la temperatura es mayor que 30 y «Está agradable» en caso contrario. Puedes probar tu código abriendo la consola del navegador (tecla F12).`
+        },
+        {
+            id: "curso-prog-3",
+            title: "Programación desde cero · 3. Repetir con ciclos",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 3 de 3). Haz que una tarea se repita sin escribirla muchas veces.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`A veces hay que hacer lo mismo muchas veces. En lugar de copiar el código, usas un ciclo.
+
+## El ciclo for
+
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+
+Se lee así: empieza con i en 1, mientras i sea menor o igual a 5 haz lo de adentro y después suma 1 a i. El resultado es 1, 2, 3, 4, 5.
+
+## Para qué sirve
+
+- Mostrar una lista de publicaciones.
+- Sumar los precios de un carrito.
+- Revisar uno por uno los datos de un formulario.
+
+## Practica
+
+Haz un ciclo que muestre la tabla del 2: 2, 4, 6, hasta 20. Cuando lo logres, ya conoces las tres ideas base de casi todos los programas: variables, decisiones y ciclos.`
+        },
+        {
+            id: "curso-web-1",
+            title: "Tu primera página web · 1. HTML, la estructura",
+            category: "Cursos breves",
+            summary: "Curso breve (3 lecciones). Crea una página con títulos, texto, imágenes y enlaces.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`HTML es el lenguaje que le dice al navegador qué hay en una página: títulos, párrafos, imágenes y enlaces. Se escribe con etiquetas entre signos < >.
+
+## Lo que necesitas
+
+Un editor de texto (el Bloc de notas sirve) y un navegador. Guarda tu archivo con el nombre pagina.html.
+
+## Las etiquetas básicas
+
+- h1: el título principal.
+- p: un párrafo de texto.
+- img: una imagen.
+- a: un enlace a otra página.
+
+Una página mínima se escribe así:
+
+<h1>Mi primera página</h1>
+<p>Hola, esta es mi página.</p>
+<a href="https://coro-github.netlify.app">Visita CORO</a>
+
+## Practica
+
+Haz una página sobre ti con un título, dos párrafos y un enlace. Ábrela haciendo doble clic en el archivo.`
+        },
+        {
+            id: "curso-web-2",
+            title: "Tu primera página web · 2. CSS, el estilo",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 2 de 3). Cambia colores, tamaños y espacios con CSS.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`CSS le dice al navegador cómo se debe ver cada cosa: colores, tamaño de letra, espacios y más.
+
+## Una regla de CSS
+
+h1 {
+  color: navy;
+  font-size: 40px;
+}
+
+Primero va el selector (a qué elemento se aplica) y entre llaves las propiedades, cada una con su valor.
+
+## Propiedades útiles
+
+- color: el color del texto.
+- background: el color o fondo de un elemento.
+- font-size: el tamaño de la letra.
+- margin y padding: espacios por fuera y por dentro.
+
+## Accesibilidad
+
+Usa letras suficientemente grandes y colores con buen contraste entre el texto y el fondo. Así tu página la podrá leer más gente, incluidas las personas con baja visión.
+
+## Practica
+
+Ponle fondo claro a tu página, cambia el color de tu título y agranda el texto de los párrafos.`
+        },
+        {
+            id: "curso-web-3",
+            title: "Tu primera página web · 3. Publícala en internet",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 3 de 3). Pasa tu página de tu computadora a un enlace que cualquiera pueda abrir.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Una página que solo existe en tu computadora no la puede ver nadie más. Publicarla es subir tus archivos a un servicio que los muestre en internet.
+
+## Opciones
+
+- GitHub Pages: publica los archivos de un repositorio de GitHub.
+- Netlify: puedes publicar tu carpeta y te da un enlace.
+
+Los dos tienen planes gratuitos, pero con límites de uso. Revisa sus condiciones antes de depender de ellos.
+
+## Pasos generales
+
+- Ten tu carpeta con index.html (ese nombre es el de la página principal).
+- Crea una cuenta en el servicio que elijas.
+- Sube la carpeta siguiendo sus instrucciones.
+- Abre el enlace que te dan y compruébalo desde tu celular.
+
+## Cuidado
+
+No subas contraseñas, datos personales de otras personas ni nada que no quieras que sea público: lo que publicas, cualquiera lo puede ver.`
+        },
+        {
+            id: "curso-app-1",
+            title: "De página a app · 1. Qué es una PWA",
+            category: "Cursos breves",
+            summary: "Curso breve (3 lecciones). Una página web que se instala y funciona como app.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Una PWA (aplicación web progresiva) es una página web que se puede instalar en el celular y abrir como si fuera una app, con su icono en la pantalla de inicio.
+
+## Qué necesita
+
+- Una dirección segura (HTTPS).
+- Un archivo llamado manifest, que describe la app: nombre, iconos y colores.
+- Un service worker, un pequeño programa que guarda archivos para que la app abra rápido y funcione aun con mala señal.
+
+## Ventajas
+
+- Se hace una sola vez y funciona en Android, iPhone y computadora.
+- Se actualiza sola cuando actualizas la página.
+- Pesa mucho menos que una app tradicional, algo importante para quien tiene pocos datos.
+
+## Ejemplo
+
+CORO y CORO Lite son PWA. Por eso las puedes instalar desde el navegador.`
+        },
+        {
+            id: "curso-app-2",
+            title: "De página a app · 2. El manifiesto y los iconos",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 2 de 3). Describe tu app con un archivo y prepara sus iconos.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`El manifiesto es un archivo de texto que le explica al celular cómo se llama tu app y cómo debe verse.
+
+## Un manifiesto sencillo
+
+{
+  "name": "Mi App",
+  "short_name": "MiApp",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1f4fa8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
+
+## Qué significa
+
+- display standalone: se abre sin la barra del navegador.
+- theme_color: el color de la barra superior del celular.
+- icons: los iconos. Se piden al menos de 192 y 512 píxeles.
+
+## Consejo de diseño
+
+Haz un icono simple, que se entienda aunque se vea muy pequeño, y deja margen alrededor para que Android pueda recortarlo en círculo sin cortar el dibujo.`
+        },
+        {
+            id: "curso-app-3",
+            title: "De página a app · 3. Del navegador al celular",
+            category: "Cursos breves",
+            summary: "Curso breve (lección 3 de 3). Instala tu PWA y conoce cómo se empaqueta como app de Android.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Cuando tu página ya cumple los requisitos, el navegador ofrece instalarla.
+
+## Instalar desde el navegador
+
+- En Android: abre la página y busca la opción «Instalar app» o «Agregar a pantalla de inicio» en el menú.
+- En computadora: aparece un icono de instalación en la barra de direcciones.
+
+## Convertirla en un archivo APK
+
+También puedes empaquetar tu PWA como una app de Android con herramientas como PWABuilder. El resultado es un archivo .apk que se instala igual que cualquier app.
+
+Para que se vea a pantalla completa, sin la barra del navegador, tu sitio debe publicar un archivo llamado assetlinks.json que demuestre que la página y la app son del mismo dueño.
+
+## Cuidado con las llaves
+
+La app se firma con una llave. Guárdala bien y nunca la compartas: sin ella no podrás actualizar tu app.
+
+## Practica
+
+Instala una PWA que uses, como CORO, y compara cómo se ve con y sin la barra del navegador.`
+        },
         {
             id: "empresa-cultura-corporativa",
             title: "¿Qué es la cultura corporativa y por qué estudiarla?",
