@@ -1,8 +1,26 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "app.netlify.coro_github.twa",
-    "sha256_cert_fingerprints": ["80:43:93:06:EC:AF:52:39:AE:AA:7D:43:31:05:2D:92:E6:C9:C7:A1:A3:0D:A9:13:D6:15:63:15:3E:0C:B6:FB"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.coro_github.twa",
+      "sha256_cert_fingerprints": [
+        "80:43:93:06:EC:AF:52:39:AE:AA:7D:43:31:05:2D:92:E6:C9:C7:A1:A3:0D:A9:13:D6:15:63:15:3E:0C:B6:FB"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.coro_github.lite",
+      "sha256_cert_fingerprints": [
+        "9B:16:35:69:4B:83:F6:5D:82:C8:3E:EF:A9:BC:B9:DA:80:8A:4C:70:E1:94:0E:E4:D6:31:BD:BE:CE:F7:F4:58"
+      ]
+    }
   }
-}]
+]
