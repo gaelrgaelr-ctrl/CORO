@@ -1,1 +1,8 @@
-[]
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.netlify.coro_github.twa",
+    "sha256_cert_fingerprints": ["80:43:93:06:EC:AF:52:39:AE:AA:7D:43:31:05:2D:92:E6:C9:C7:A1:A3:0D:A9:13:D6:15:63:15:3E:0C:B6:FB"]
+  }
+}]
