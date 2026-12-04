@@ -217,3 +217,4 @@ html[style*="zoom"] #coroDock{zoom:calc(1 / var(--az,1))}
 html[style*="zoom"] #coroDock #a11yFab{zoom:1}
 html[data-a11y-nofab] #coroDock #a11yFab{display:none !important}
 .a11y-wiz-open #coroDock{display:none}
+body:has(#postModal.active) #coroDock,body:has(.coro-sheet.open) #coroDock{display:none}

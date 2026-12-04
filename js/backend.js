@@ -313,6 +313,16 @@
         return client.storage.from("lesson-videos").getPublicUrl(path).data.publicUrl;
     }
 
+    /* video de una publicación (cualquier persona con sesión; hasta 25 MB) */
+    async function uploadPostVideo(file) {
+        const uid = await userId();
+        const ext = file.type === "video/webm" ? "webm" : file.type === "video/quicktime" ? "mov" : "mp4";
+        const path = uid + "/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+        const { error } = await client.storage.from("post-videos").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+        if (error) { throw fail(error); }
+        return client.storage.from("post-videos").getPublicUrl(path).data.publicUrl;
+    }
+
     async function deleteVideoByUrl(url) {
         const m = String(url || "").match(/\/lesson-videos\/(.+?)(?:\?.*)?$/);
         if (!m) { return; }
@@ -333,11 +343,12 @@
 
     const social = {
         /* publicaciones */
-        listPosts: async (limit) => unwrap(await client.from("posts").select("*").order("created_at", { ascending: false }).limit(limit || 60)),
+        listPosts: async (limit) => unwrap(await client.from("posts").select("*").order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(limit || 60)),
         getPost: async (id) => unwrap(await client.from("posts").select("*").eq("id", id).maybeSingle()),
         createPost: async (p) => unwrap(await client.from("posts").insert({
-            body: p.body || "", images: p.images || [], lang: p.lang || "es", community: p.community || null
+            body: p.body || "", images: p.images || [], lang: p.lang || "es", community: p.community || null, video: p.video || null
         }).select().single()),
+        setPinned: async (id, on) => { unwrap(await client.rpc("set_post_pinned", { p_id: id, p_on: !!on })); },
         deletePost: async (id) => { unwrap(await client.from("posts").delete().eq("id", id)); },
         postLikes: (ids) => inChunks("post_likes", "post_id,user_id", "post_id", ids),
         likePost: (id, on) => setLike("post_likes", "post_id", id, on),
@@ -410,6 +421,7 @@
         getRow: async (table, id) => unwrap(await client.from(table).select("*").eq("id", id).maybeSingle()),
 
         uploadImage,
+        uploadPostVideo,
         uploadVideo,
         deleteVideoByUrl
     };

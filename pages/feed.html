@@ -473,6 +473,21 @@
                         <button
                             type="button"
                             class="create-action"
+                            id="videoPostButton"
+                        >
+
+                            <span>
+                                🎬
+                            </span>
+
+                            Video
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="create-action"
                             id="languagePostButton"
                         >
 
@@ -1033,10 +1048,12 @@
             <textarea
                 id="postText"
                 maxlength="600"
-                placeholder="Comparte tu opinión o una imagen con la comunidad…"
+                placeholder="Comparte tu opinión, una imagen o un video con la comunidad…"
             ></textarea>
 
             <div class="image-previews" id="imagePreviews"></div>
+            <div class="video-preview" id="videoPreview" hidden></div>
+            <input type="file" id="videoInput" accept="video/mp4,video/webm,video/quicktime" hidden>
 
             <input
                 type="file"
@@ -1067,6 +1084,13 @@
                         id="attachImageButton"
                     >
                         🖼️ Añadir imagen
+                    </button>
+                    <button
+                        type="button"
+                        class="attach-button"
+                        id="attachVideoButton"
+                    >
+                        🎬 Añadir video
                     </button>
                     <span id="characterCount">
                     0 / 500

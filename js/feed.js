@@ -437,6 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
         postModal.classList.add("active");
         pendingImages = [];
         renderPreviews();
+        clearVideo();
         resetComposerOptions();
 
         if (postText) {
@@ -548,6 +549,8 @@ document.addEventListener("DOMContentLoaded", () => {
             place: row.place || "Comunidad global",
             text: row.body || "",
             images: Array.isArray(row.images) ? row.images : [],
+            video: /^https:\/\//.test(row.video || "") ? row.video : "",
+            pinned: !!row.pinned,
             lang: row.lang || "es",
             community: row.community || "",
             createdAt: row.created_at
@@ -563,6 +566,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const MAX_COMMENT = 300;
 
     let pendingImages = [];
+    let pendingVideo = null;           /* { file, url } */
+    const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
+    const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+    const videoInput = document.getElementById("videoInput");
+    const videoPreview = document.getElementById("videoPreview");
+    const attachVideoButton = document.getElementById("attachVideoButton");
+    const videoPostButton = document.getElementById("videoPostButton");
 
     const imageInput =
         document.getElementById("imageInput");
@@ -733,6 +743,54 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // ---------------------------------------------------------
+    // VIDEO EN EL COMPOSITOR (1 por publicación, hasta 25 MB)
+    // ---------------------------------------------------------
+
+    function clearVideo() {
+        if (pendingVideo && pendingVideo.url) { URL.revokeObjectURL(pendingVideo.url); }
+        pendingVideo = null;
+        if (videoPreview) { videoPreview.hidden = true; videoPreview.innerHTML = ""; }
+        if (attachImageButton) { attachImageButton.disabled = pendingImages.length >= MAX_IMAGES; }
+    }
+
+    function setVideo(file) {
+        if (!file) { return; }
+        if (!REMOTE) {
+            showToast("Los videos necesitan conexión", "Entra con tu cuenta y con internet para publicar videos.");
+            return;
+        }
+        if (!VIDEO_TYPES.includes(file.type)) {
+            showToast("Video no válido", "Usa un video MP4, WebM o MOV.");
+            return;
+        }
+        if (file.size > MAX_VIDEO_BYTES) {
+            showToast("El video pesa mucho", "El máximo es 25 MB (unos 30 a 60 segundos del celular). Prueba con uno más corto.");
+            return;
+        }
+        clearVideo();
+        pendingVideo = { file: file, url: URL.createObjectURL(file) };
+        videoPreview.hidden = false;
+        videoPreview.innerHTML = "";
+        const v = document.createElement("video");
+        v.src = pendingVideo.url; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+        v.setAttribute("aria-label", "Vista previa del video");
+        const rm = document.createElement("button");
+        rm.type = "button"; rm.className = "image-preview-remove"; rm.setAttribute("aria-label", "Quitar video"); rm.textContent = "×";
+        rm.addEventListener("click", clearVideo);
+        videoPreview.append(v, rm);
+    }
+
+    if (videoInput) {
+        videoInput.addEventListener("change", () => { setVideo(videoInput.files[0]); videoInput.value = ""; });
+    }
+    if (attachVideoButton && videoInput) {
+        attachVideoButton.addEventListener("click", () => videoInput.click());
+    }
+    if (videoPostButton && videoInput) {
+        videoPostButton.addEventListener("click", () => { openModal(); videoInput.click(); });
+    }
+
     // Pegar imágenes desde el portapapeles
     if (postText) {
 
@@ -813,6 +871,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const own = !data.authorId || data.authorId === ME;
 
         post.dataset.own = own ? "true" : "false";
+        if (data.pinned) { post.classList.add("is-pinned"); }
         post.__data = data;
 
         const tags = (
@@ -845,12 +904,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     <button type="button" class="more-button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false">⋯</button>
                     <div class="post-menu-list" role="menu" hidden>
                         <button type="button" role="menuitem" data-action="copy">Copiar enlace</button>
+                        ${CORO.isAdmin() && isRemoteId(data.id) ? `<button type="button" role="menuitem" data-action="pin">${data.pinned ? "📌 Quitar fijado" : "📌 Fijar arriba"}</button>` : ""}
                         <button type="button" role="menuitem" data-action="delete" class="danger">Eliminar publicación</button>
                     </div>
                 </div>
             </div>
 
+            ${data.pinned ? '<div class="post-pinned" role="note">📌 Publicación fijada</div>' : ""}
             <div class="post-content"></div>
+            <div class="post-video-box"></div>
             <div class="post-images"></div>
             ${tags ? `<div class="post-tags">${tags}</div>` : ""}
 
@@ -891,6 +953,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!content.children.length) {
             content.remove();
+        }
+
+        // Video (se crea con DOM; solo enlaces https)
+        const videoBox = post.querySelector(".post-video-box");
+        if (data.video && /^https:\/\//.test(data.video)) {
+            const v = document.createElement("video");
+            v.src = data.video; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+            v.setAttribute("aria-label", "Video de la publicación de " + data.author);
+            v.className = "post-video";
+            videoBox.appendChild(v);
+        } else {
+            videoBox.remove();
         }
 
         // Imágenes (se crean con DOM, nunca como texto HTML)
@@ -964,10 +1038,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const text = postText.value.trim();
 
-        if (!text && pendingImages.length === 0) {
+        if (!text && pendingImages.length === 0 && !pendingVideo) {
             showToast(
                 "Escribe algo",
-                "Agrega una opinión o una imagen antes de publicar."
+                "Agrega una opinión, una imagen o un video antes de publicar."
             );
             postText.focus();
             return;
@@ -991,6 +1065,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             pendingImages = [];
             renderPreviews();
+            clearVideo();
 
             element.classList.add("post-fresh");
             element.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1019,8 +1094,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         urls.push(await SB.social.uploadImage(image));
                     }
 
+                    let videoUrl = null;
+                    if (pendingVideo) {
+                        showToast("Subiendo video…", "No cierres la página, puede tardar un poco.");
+                        videoUrl = await SB.social.uploadPostVideo(pendingVideo.file);
+                    }
+
                     const row = await SB.social.createPost({
-                        body: text, images: urls, lang: lang, community: community
+                        body: text, images: urls, lang: lang, community: community, video: videoUrl
                     });
 
                     finish(rowToData(row));
@@ -1923,6 +2004,17 @@ document.addEventListener("DOMContentLoaded", () => {
             if (item.dataset.action === "delete") {
                 deleteUserPost(post);
             }
+
+            if (item.dataset.action === "pin") {
+                const id = post.dataset.postId, on = !post.classList.contains("is-pinned");
+                try {
+                    await SB.social.setPinned(id, on);
+                    applyPinned(post, on);
+                    showToast(on ? "Publicación fijada" : "Ya no está fijada", on ? "Aparece arriba para todas las personas." : "Volvió a su lugar.");
+                } catch (error) {
+                    showToast("No se pudo fijar", error.message || "Inténtalo de nuevo.");
+                }
+            }
         });
     }
 
@@ -2193,6 +2285,20 @@ document.addEventListener("DOMContentLoaded", () => {
         return rows;
     }
 
+    /* marca o quita el "fijado" de una publicación ya dibujada */
+    function applyPinned(post, on) {
+        post.classList.toggle("is-pinned", on);
+        let note = post.querySelector(".post-pinned");
+        if (on && !note) {
+            note = document.createElement("div");
+            note.className = "post-pinned"; note.setAttribute("role", "note"); note.textContent = "📌 Publicación fijada";
+            post.querySelector(".post-header").after(note);
+        } else if (!on && note) { note.remove(); }
+        const pin = post.querySelector('[data-action="pin"]');
+        if (pin) { pin.textContent = on ? "📌 Quitar fijado" : "📌 Fijar arriba"; }
+        if (on && postsContainer.firstElementChild !== post) { postsContainer.prepend(post); }
+    }
+
     function repaintLikes() {
         document.querySelectorAll(".like-button").forEach((button) => {
             if (button.__repaint) { button.__repaint(); }
@@ -2233,6 +2339,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 postsContainer.prepend(element);
                 setupPostButtons();
                 element.classList.add("post-fresh");
+
+            } else if (payload.eventType === "UPDATE" && payload.new) {
+
+                const el = document.getElementById(payload.new.id);
+                if (el && el.classList.contains("post-card")) { applyPinned(el, !!payload.new.pinned); }
 
             } else if (payload.eventType === "DELETE" && payload.old) {
 
