@@ -10,7 +10,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "prefer_related_applications": false,
   "orientation": "portrait",
-  "background_color": "#0A1A33",
+  "background_color": "#F2F5FA",
   "theme_color": "#0A1A33",
   "categories": ["social", "education"],
   "icons": [
