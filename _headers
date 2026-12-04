@@ -11,3 +11,11 @@
   Cache-Control: no-cache
 /manifest.webmanifest
   Content-Type: application/manifest+json
+
+/lite/sw.js
+  Cache-Control: no-cache
+/lite/manifest.webmanifest
+  Content-Type: application/manifest+json
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

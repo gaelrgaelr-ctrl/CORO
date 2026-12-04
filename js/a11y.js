@@ -12,7 +12,7 @@
     "use strict";
 
     const KEY = "coro_a11y";
-    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false, voice: false, cb: "", fab: true };
+    const DEFAULTS = { size: 100, contrast: false, spacing: false, links: false, motion: false, touch: false, rate: 1, font: false, easy: false, ruler: false, big: false, voice: false, cb: "", fab: true, saver: false };
     const SIZES = [100, 115, 130, 150, 175, 200];
     let S = Object.assign({}, DEFAULTS);
 
@@ -317,6 +317,8 @@
         <button type="button" class="a11y-big" id="a11yWizard">✨ Ajustar texto, botones y colores</button>
         <button type="button" id="a11yColorTest">🎨 Test de colores</button>
       </div>
+      <label class="a11y-sw"><input type="checkbox" id="a11ySaverSw"><span>Ahorro de datos (las fotos se cargan al tocarlas)</span></label>
+      <p class="a11y-hint">¿Poca señal o pocos datos? Usa <a href="LITEURL">CORO Lite</a>, una versión ligera que también funciona sin conexión.</p>
       <label class="a11y-sw"><input type="checkbox" id="a11yFabSw"><span>Mostrar el botón ♿ en la pantalla</span></label>
       <p class="a11y-hint">Si lo ocultas, siempre puedes cambiar todo en Configuración → Accesibilidad.</p>
     </div>
@@ -399,7 +401,7 @@
             $("a11yPct").textContent = S.size + "%";
             $("a11yContrast").checked = S.contrast; $("a11ySpacing").checked = S.spacing;
             $("a11yLinks").checked = S.links; $("a11yMotion").checked = S.motion;
-            $("a11yFabSw").checked = S.fab !== false; $("a11yCb").value = S.cb || ""; $("a11yVoiceSw").checked = !!S.voice;
+            $("a11yFabSw").checked = S.fab !== false; $("a11ySaverSw").checked = !!S.saver; $("a11yCb").value = S.cb || ""; $("a11yVoiceSw").checked = !!S.voice;
             $("a11yFont").checked = S.font; $("a11yEasy").checked = S.easy; $("a11yRuler").checked = S.ruler; $("a11yBig").checked = S.big;
             $("a11yTouch").checked = S.touch; $("a11yRate").value = S.rate;
             $("a11yMinus").disabled = S.size <= SIZES[0]; $("a11yPlus").disabled = S.size >= SIZES[SIZES.length - 1];
@@ -425,6 +427,8 @@
         $("a11yMotion").addEventListener("change", (e) => change({ motion: e.target.checked }));
         $("a11yCb").addEventListener("change", (e) => change({ cb: e.target.value }));
         $("a11yFabSw").addEventListener("change", (e) => change({ fab: e.target.checked }));
+        $("a11ySaverSw").addEventListener("change", (e) => { change({ saver: e.target.checked }); if (e.target.checked) { loadSaver(); } else { location.reload(); } });
+        panel.querySelectorAll('a[href="LITEURL"]').forEach((a) => { a.href = (/\/pages\//.test(location.pathname) ? "../" : "") + "lite/"; });
         $("a11yWizard").addEventListener("click", () => { close(); loadSetup().then((m) => m && m.wizard()); });
         $("a11yColorTest").addEventListener("click", () => { close(); loadSetup().then((m) => m && m.colorTest()); });
         $("a11yVoiceSw").addEventListener("change", (e) => { change({ voice: e.target.checked }); if (e.target.checked) { voiceStart(true); } else { voiceStop(); } });
@@ -615,6 +619,21 @@
         }, 1200);
     }
     document.addEventListener("DOMContentLoaded", () => setTimeout(maybeOfferSetup, 800));
+    /* ahorro de datos: lo pide la persona, o el teléfono lo pide, o la conexión es muy lenta */
+    function loadSaver() {
+        if (document.querySelector('script[src*="datasaver.js"]')) { return; }
+        const sc = document.createElement("script"); sc.src = (/\/pages\//.test(location.pathname) ? "../" : "") + "js/datasaver.js"; document.head.appendChild(sc);
+    }
+    function slowLink() { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))); }
+    function initSaver() {
+        if (S.saver) { loadSaver(); return; }
+        if (slowLink() && !localStorage.getItem("coro_lite_hint") && sessionStorage.getItem("coro_logged_in") === "true") {
+            try { localStorage.setItem("coro_lite_hint", "1"); } catch (e) { /* ok */ }
+            setTimeout(() => { global.CORO && global.CORO.toast && global.CORO.toast("Tu conexión parece lenta", "Prueba CORO Lite (menos datos) o activa «Ahorro de datos» en el botón ♿."); }, 2500);
+        }
+    }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initSaver); } else { initSaver(); }
+
     /* foto de perfil y cierre por inactividad (solo con sesión iniciada) */
     function loadIdentity() {
         if (sessionStorage.getItem("coro_logged_in") !== "true" || (global.CORO && global.CORO.avatar) || document.querySelector('script[src*="identity.js"]')) { return; }

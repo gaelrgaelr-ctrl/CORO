@@ -7,6 +7,8 @@
   "scope": "/",
   "id": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "prefer_related_applications": false,
   "orientation": "portrait",
   "background_color": "#0A1A33",
   "theme_color": "#0A1A33",
@@ -17,6 +19,7 @@
     { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "CORO Lite (pocos datos)", "url": "/lite/", "icons": [{ "src": "/lite/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Inicio", "url": "/pages/feed.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Mensajes", "url": "/pages/mensajes.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Apoyo emocional", "url": "/pages/apoyo.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }

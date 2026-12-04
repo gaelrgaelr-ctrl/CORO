@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1A33">
+<meta name="description" content="CORO Lite: la comunidad con pocos datos y sin conexión.">
+<title>CORO Lite</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="lite.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><h1>CORO <span>Lite</span></h1><span id="net" class="net" role="status" aria-live="polite"></span></header>
+<main id="main" tabindex="-1"><p class="muted">Cargando…</p></main>
+<nav id="nav" class="tabs" aria-label="Secciones" hidden>
+  <a href="#/inicio" data-t="inicio"><b aria-hidden="true">🏠</b>Inicio</a>
+  <a href="#/escribir" data-t="escribir"><b aria-hidden="true">✏️</b>Escribir</a>
+  <a href="#/aprender" data-t="aprender"><b aria-hidden="true">📚</b>Aprender</a>
+  <a href="#/apoyo" data-t="apoyo"><b aria-hidden="true">🤝</b>Apoyo</a>
+  <a href="#/ajustes" data-t="ajustes"><b aria-hidden="true">⚙️</b>Ajustes</a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="padding:20px">CORO Lite necesita JavaScript. Si tu teléfono no lo permite, llama a la Línea de la Vida: 800 911 2000.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>
