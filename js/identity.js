@@ -66,12 +66,25 @@
     ["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => document.addEventListener(ev, resetIdle, { passive: true }));
     const setIdle = (m) => { try { localStorage.setItem(IKEY, String(m)); } catch (e) { /* ok */ } resetIdle(); };
 
+    /* ---------- recordatorio de descanso (opcional) ---------- */
+    const BKEY = "coro_break_min";
+    const breakMinutes = () => { try { return Math.max(0, parseInt(localStorage.getItem(BKEY) || "0", 10) || 0); } catch (e) { return 0; } };
+    const setBreak = (m) => { try { localStorage.setItem(BKEY, String(m)); sessionStorage.setItem("coro_break_ref", String(Date.now())); } catch (e) { /* ok */ } };
+    setInterval(() => {
+        const m = breakMinutes(); if (!m) { return; }
+        let ref = 0; try { ref = parseInt(sessionStorage.getItem("coro_break_ref") || "0", 10); if (!ref) { ref = Date.now(); sessionStorage.setItem("coro_break_ref", String(ref)); } } catch (e) { return; }
+        if (Date.now() - ref >= m * 60000) {
+            try { sessionStorage.setItem("coro_break_ref", String(Date.now())); } catch (e) { /* ok */ }
+            C.toast && C.toast("Hora de descansar 🌿", "Llevas " + m + " minutos en CORO. Estira el cuerpo, descansa la vista y toma agua.");
+        }
+    }, 30000);
+
     /* al entrar, si el servidor tiene mi foto y este dispositivo no, se trae */
     async function sync() {
         try { if (online() && !mine()) { const r = await be().profileDetails.get(); if (r && r.avatar) { setMine(r.avatar); } } } catch (e) { /* ok */ }
     }
 
-    C.avatar = { mine, setMine, fromFile, of, apply, idleMinutes, setIdle };
+    C.avatar = { mine, setMine, fromFile, of, apply, idleMinutes, setIdle, breakMinutes, setBreak };
     document.addEventListener("DOMContentLoaded", () => { apply(); watch(); resetIdle(); setTimeout(sync, 800); });
     if (document.readyState !== "loading") { apply(); watch(); resetIdle(); setTimeout(sync, 800); }
 })(window);

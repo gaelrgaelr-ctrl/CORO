@@ -51,6 +51,267 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     const SEED_ARTICLES = [
         {
+            id: "empresa-cultura-corporativa",
+            title: "¿Qué es la cultura corporativa y por qué estudiarla?",
+            category: "Sociedad",
+            summary: "Cómo trabaja una organización: cómo decide, cómo se relacionan las personas y cómo resuelve problemas.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`La cultura corporativa es el conjunto de creencias, valores y costumbres que explican cómo se trabaja en una organización. No está solo en un manual: se nota en lo que la gente hace cuando nadie la vigila.
+
+## Por qué estudiarla
+
+- Cómo se toman las decisiones: ¿manda una sola persona, se vota o se platica en equipo?
+- Cómo se relacionan las personas: con confianza y apoyo, o con distancia y miedo a equivocarse.
+- Cómo se resuelven los problemas: se busca culpables o se busca soluciones.
+- Ética y responsabilidad social: qué hace la organización por su gente y por la sociedad.
+
+## Motivación
+
+- Extrínseca: viene de fuera, como salario, bonos o premios.
+- Intrínseca: viene de dentro, como sentir que tu trabajo importa o disfrutar lo que haces.
+
+Una cultura sana combina las dos, pero la motivación intrínseca es la que dura más.
+
+## Y en CORO
+
+CORO también es una organización con cultura propia. Puedes ver sus principios en la sección «Ética y filosofía».`
+        },
+        {
+            id: "empresa-tipos-cultura",
+            title: "Los 4 tipos de cultura corporativa",
+            category: "Sociedad",
+            summary: "Clan, adhocracia, mercado y jerarquía: cuatro formas de organizarse y qué las distingue.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Los investigadores Kim Cameron y Robert Quinn describieron cuatro tipos de cultura. Casi ninguna organización es solo uno: suele predominar uno o dos.
+
+## Clan: apoyo mutuo
+
+Parece una familia. Importan la lealtad, el trabajo en equipo y el cuidado de las personas.
+
+## Adhocracia: enfoque en innovación
+
+Se valora el riesgo, la creatividad y probar cosas nuevas. Es común en empresas tecnológicas y startups.
+
+## Mercado: resultados y competitividad
+
+Lo importante es cumplir metas, ganar clientes y superar a la competencia.
+
+## Jerarquía: reglas y niveles de autoridad
+
+Hay procesos claros, cada quien sabe quién manda y todo está controlado. Da estabilidad, pero cambia con lentitud.
+
+## Para pensar
+
+- ¿Qué tipo de cultura tiene tu escuela, tu trabajo o tu equipo?
+- ¿Cuál te hace sentir mejor?
+
+En la sección «Ética y filosofía» hay un pequeño test para averiguarlo.`
+        },
+        {
+            id: "empresa-filosofia-smart",
+            title: "Misión, visión, valores y objetivos SMART",
+            category: "Educación",
+            summary: "La filosofía de una organización y cómo convertirla en metas que se puedan cumplir.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`La filosofía de una organización tiene tres partes:
+
+- Misión: la razón de ser. ¿Para qué existimos?
+- Visión: hacia dónde vamos. ¿Cómo queremos ser en el futuro?
+- Valores: cómo nos comportamos mientras tanto.
+
+## De las ideas a las metas: objetivos SMART
+
+Una meta vaga como «crecer» no sirve. Un objetivo SMART es:
+
+- Específico: dice exactamente qué se quiere lograr.
+- Medible: se puede contar.
+- Alcanzable: es posible con lo que hay.
+- Relevante: ayuda a cumplir la misión.
+- Temporal: tiene fecha límite.
+
+## Ejemplo
+
+«Que 100 personas usen CORO durante el primer mes y que al menos 5 comunidades publiquen cada semana.»
+
+## Inténtalo
+
+Escribe la misión de tu grupo de amigos, de tu equipo o de tu futuro negocio, y una meta SMART para este mes.`
+        },
+        {
+            id: "empresa-modelos-cambio",
+            title: "Cómo cambian las organizaciones: Lewin, Kotter y ADKAR",
+            category: "Sociedad",
+            summary: "Tres modelos para entender el cambio: el de las empresas y el de las personas.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Cambiar es difícil porque casi todos preferimos lo conocido. Estos tres modelos ayudan a entenderlo.
+
+## Kurt Lewin: 3 etapas
+
+- Descongelamiento: se acepta que lo de antes ya no funciona.
+- Cambio o movimiento: se prueba la nueva forma de hacer las cosas.
+- Recongelamiento: el cambio se vuelve costumbre.
+
+## John Kotter: 8 pasos para transformar una organización
+
+- Crear sentido de urgencia.
+- Formar una coalición que guíe el cambio.
+- Crear una visión.
+- Comunicar la visión.
+- Eliminar obstáculos y dar poder a la gente para actuar.
+- Generar triunfos a corto plazo.
+- Mantener el impulso.
+- Anclar el cambio en la cultura.
+
+## ADKAR: el cambio desde las personas
+
+- Awareness (conciencia): entender por qué hay que cambiar.
+- Desire (deseo): querer participar.
+- Knowledge (conocimiento): saber cómo cambiar.
+- Ability (habilidad): poder hacerlo en la práctica.
+- Reinforcement (refuerzo): que el cambio se mantenga.
+
+## Ejemplo con CORO
+
+Para que una comunidad pase de WhatsApp a CORO: se explica el motivo (conciencia), se muestran sus beneficios (deseo), se ofrecen tutoriales (conocimiento), se practica con ayuda (habilidad) y se acompaña con recordatorios y logros (refuerzo).`
+        },
+        {
+            id: "empresa-etica-digital",
+            title: "Ética digital: 6 problemas de las empresas hoy",
+            category: "Derechos",
+            summary: "Privacidad, inteligencia artificial, vigilancia, inclusión, descanso y propiedad intelectual.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Las empresas que trabajan con tecnología enfrentan problemas éticos nuevos. Estos son seis importantes.
+
+## 1. Privacidad y protección de datos personales
+
+Las personas deben saber qué datos se guardan, para qué y quién los ve.
+
+## 2. Uso responsable de la inteligencia artificial
+
+La IA puede equivocarse o tener sesgos. Debe avisar que es IA y no sustituir a una persona profesional.
+
+## 3. Vigilancia y control de las personas trabajadoras
+
+Vigilar cada minuto del trabajo, con cámaras o programas espía, daña la confianza.
+
+## 4. Discriminación y falta de inclusión
+
+Nadie debe quedar fuera por su idioma, su género, su origen o una discapacidad.
+
+## 5. Explotación laboral y derecho al descanso
+
+Descansar es un derecho, no un premio. Trabajar sin límites afecta la salud.
+
+## 6. Propiedad intelectual y plagio tecnológico
+
+Copiar el trabajo de otra persona sin permiso, aunque sea fácil, es plagio.
+
+## Responsabilidad social
+
+Además de ganar dinero, una organización debe cuidar a las personas y al entorno donde trabaja.
+
+## Y en CORO
+
+En «Ética y filosofía» puedes ver qué hace CORO frente a cada uno de estos problemas.`
+        },
+        {
+            id: "empresa-marca-imagen",
+            title: "Imagen y marca: cómo se ve una organización",
+            category: "Economía",
+            summary: "Branding, cómo se registra una marca en México y la diferencia entre imagen interna y externa.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`La imagen de una organización es lo que otras personas piensan de ella. Se construye con el nombre, el logo, los colores y, sobre todo, con la forma en que actúa. A esto se le llama branding.
+
+## Imagen externa e interna
+
+- Externa: cómo la ven clientes, usuarios y la sociedad.
+- Interna: cómo la viven quienes trabajan en ella: el trato, el salario, los bonos y las oportunidades.
+
+Si las dos no coinciden, la imagen se rompe.
+
+## Proteger la marca
+
+En México, el IMPI (Instituto Mexicano de la Propiedad Industrial) es la institución donde se registran marcas y otros derechos de propiedad industrial. Registrarla evita que alguien más use el mismo nombre para confundir a la gente.
+
+## Para pensar
+
+Si tuvieras que describir tu escuela en tres palabras, ¿cuáles serían? Esa es su imagen.`
+        },
+        {
+            id: "empresa-schein-denison",
+            title: "Cómo medir una cultura: Schein y Denison",
+            category: "Sociedad",
+            summary: "Dos formas de analizar lo que una organización muestra y lo que de verdad cree.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Para entender una cultura hay que mirar más allá de lo que se ve a simple vista.
+
+## Edgar Schein: tres niveles
+
+- Artefactos: lo que se ve y se escucha, como el logo, la ropa, los espacios y las costumbres.
+- Valores declarados: lo que la organización dice que le importa.
+- Supuestos básicos: lo que se da por hecho sin discutirlo. Es el nivel más profundo y el más difícil de cambiar.
+
+Si lo declarado y lo que realmente se hace no coinciden, el verdadero valor está en los supuestos.
+
+## Modelo Denison: cuatro rasgos
+
+- Involucramiento: las personas participan y se sienten parte.
+- Consistencia: hay reglas claras y se cumplen.
+- Adaptabilidad: la organización cambia cuando el entorno cambia.
+- Misión: hay un rumbo claro y compartido.
+
+## Ejercicio
+
+Elige un grupo que conozcas y califica del 1 al 5 cada rasgo. ¿Cuál es el más débil?`
+        },
+        {
+            id: "empresa-hofstede",
+            title: "Las 6 dimensiones culturales de Geert Hofstede",
+            category: "Cultura",
+            summary: "Por qué personas de distintos países trabajan y se relacionan de forma diferente.",
+            author: "Equipo CORO",
+            date: "2026-12-04",
+            seed: true,
+            body:
+`Geert Hofstede estudió a miles de personas en muchos países y encontró diferencias en cómo se organizan las culturas. Propuso seis dimensiones.
+
+- Distancia al poder: qué tanto se acepta que el poder esté repartido de forma desigual.
+- Individualismo frente al colectivismo: si importa más la persona o el grupo.
+- Masculinidad frente a feminidad: si se valora más la competencia y el éxito, o el cuidado y la calidad de vida.
+- Evitación de la incertidumbre: qué tanto incomodan las situaciones inciertas.
+- Orientación a largo plazo: si se piensa más en el futuro o en las tradiciones y el presente.
+- Indulgencia frente a la restricción: si se permite disfrutar libremente o se controla con normas.
+
+## Una advertencia
+
+Son promedios y tendencias, no etiquetas para juzgar a una persona. Dos personas del mismo país pueden ser muy diferentes.
+
+## Por qué importa en la globalización
+
+Una empresa global no puede tratar igual a todos los países. Debe adaptarse, y eso es la glocalización. Por eso CORO deja que cada persona elija su idioma y decida quién ve sus datos.`
+        },
+        {
             id: "ejemplo-que-es-globalizacion",
             title: "¿Qué entendemos por globalización?",
             category: "Sociedad",

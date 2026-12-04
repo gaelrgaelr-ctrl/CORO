@@ -99,8 +99,12 @@
             <label class="pd-label" for="pdIdle">Cerrar mi sesión si no uso CORO durante…</label>
             <select id="pdIdle">${[[0, "Nunca (solo si yo salgo)"], [5, "5 minutos"], [15, "15 minutos"], [30, "30 minutos"], [60, "1 hora"]].map((o) => `<option value="${o[0]}" ${o[0] === m ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
             <p class="pd-hint">Recomendado si usas una computadora compartida (escuela, café internet).</p>
+            <label class="pd-label" for="pdBreak">Recordarme descansar cada…</label>
+            <select id="pdBreak">${[[0, "No recordarme"], [30, "30 minutos"], [45, "45 minutos"], [60, "1 hora"]].map((o) => `<option value="${o[0]}" ${o[0] === (C.avatar ? C.avatar.breakMinutes() : 0) ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
+            <p class="pd-hint">Tu bienestar importa: CORO no quiere que te quedes más tiempo del que tú decidas.</p>
             <button type="button" id="pdWipe" class="btn-ghost">🗑 Borrar mis datos extra y mi foto</button>`;
         document.getElementById("pdIdle").addEventListener("change", (e) => { C.avatar && C.avatar.setIdle(+e.target.value); C.toast && C.toast("Listo", +e.target.value ? "Se cerrará tu sesión tras " + e.target.value + " min sin actividad." : "Sin cierre automático."); });
+        document.getElementById("pdBreak").addEventListener("change", (e) => { C.avatar && C.avatar.setBreak(+e.target.value); C.toast && C.toast("Listo", +e.target.value ? "Te avisaré cada " + e.target.value + " minutos." : "Sin recordatorios."); });
         document.getElementById("pdWipe").addEventListener("click", () => C.confirm("¿Borrar tu nombre completo, edad, ocupación, ciudad, gustos y foto? Tu cuenta no se borra.", { ok: "Borrar" }).then(async (yes) => {
             if (!yes) { return; }
             try { if (online() && be.profileDetails.remove) { await be.profileDetails.remove(); } } catch (e) { /* ok */ }
